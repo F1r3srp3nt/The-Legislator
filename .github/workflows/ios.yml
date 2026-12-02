@@ -16,6 +16,9 @@ jobs:
   ios:
     runs-on: macos-latest
     timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash # explicit: adds -o pipefail, so `xcodebuild ... | tail` fails when xcodebuild fails
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1' # the mobile jobs do not need the Electron binary
     steps:
@@ -35,8 +38,8 @@ jobs:
       - run: npx cap sync ios
       - name: Build for devices (Release, unsigned — no signing credentials available)
         run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath ios/build-device CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tail -20
-      - name: Build for the iOS Simulator (Release, unsigned) — for the inspection check
-        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build-release-sim CODE_SIGNING_ALLOWED=NO build | tail -20
+      - name: Build for the iOS Simulator (Release, ad-hoc "Sign to Run Locally") — for the inspection check
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build-release-sim CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= build | tail -20
       - name: Release builds do not enable WebView inspection in their bundled config
         run: |
           for f in ios/build-device/Build/Products/Release-iphoneos/App.app/capacitor.config.json ios/build-release-sim/Build/Products/Release-iphonesimulator/App.app/capacitor.config.json; do
@@ -52,8 +55,20 @@ jobs:
         # Runs AFTER the Release builds. Edits the generated copy in ios/App/App (git-ignored), never
         # capacitor.config.json, so only this Debug test build is inspectable.
         run: node -e 'const f="ios/App/App/capacitor.config.json";const c=JSON.parse(require("fs").readFileSync(f));c.ios={...c.ios,webContentsDebuggingEnabled:true};require("fs").writeFileSync(f,JSON.stringify(c,null,2))'
-      - name: Build for the iOS Simulator (Debug, unsigned)
-        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO build | tail -40
+      - name: Build for the iOS Simulator (Debug, ad-hoc "Sign to Run Locally")
+        # Simulator builds are ad-hoc signed (identity "-", no certificate or team), as Xcode does by
+        # default. A build with CODE_SIGNING_ALLOWED=NO carries no entitlements: the Keychain then fails
+        # with -34018 and Web Inspector lists no pages, which is what the 34d62b6 and 61cdd2b runs hit.
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= build | tail -40
+      - name: Simulator builds carry entitlements; only Debug allows debugging
+        run: |
+          for a in ios/build/Build/Products/Debug-iphonesimulator/App.app ios/build-release-sim/Build/Products/Release-iphonesimulator/App.app; do
+            echo "== $a"; codesign -dv "$a" 2>&1 | grep -E "Signature|Identifier|TeamIdentifier" || true
+            codesign -d --entitlements - --xml "$a" 2>/dev/null > "$RUNNER_TEMP/ent.plist" || true
+            otool -X -s __TEXT __entitlements "$a/App" >/dev/null 2>&1 && echo "(binary has a simulated-entitlements section)"
+            plutil -p "$RUNNER_TEMP/ent.plist" 2>/dev/null || echo "(no signed entitlements)"
+          done
+          if codesign -d --entitlements - --xml ios/build-release-sim/Build/Products/Release-iphonesimulator/App.app 2>/dev/null | plutil -extract get-task-allow raw - 2>/dev/null | grep -q true; then echo "Release build allows get-task-allow"; exit 1; fi
       - name: Boot a simulator, install and launch
         id: sim
         run: |

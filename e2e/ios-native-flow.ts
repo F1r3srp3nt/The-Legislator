@@ -43,8 +43,10 @@ export async function iosNativeWorkflow(driver: Browser, opts: { serverUrl: stri
     throw new Error(`timed out waiting for ${what}; visible labels: ${labels.join(' | ')}`);
   };
   const el = (predicate: string) => driver.$(`-ios predicate string:${predicate}`);
+  /** Closes the keyboard with the form accessory bar's Done button (WKWebView inputs), if shown. */
   const hideKeyboard = async () => {
-    await driver.execute('mobile: hideKeyboard', { keys: ['Done', 'done', 'Return'] }).catch(() => undefined);
+    const done = await el('type == "XCUIElementTypeButton" AND (label == "Done" OR name == "Done")');
+    if (await done.isDisplayed().catch(() => false)) await done.click().catch(() => undefined);
   };
   /** Taps an element, scrolling the WebView until it is on screen. */
   const tap = async (predicate: string, what: string, timeout = 60_000) => {

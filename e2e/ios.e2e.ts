@@ -34,7 +34,7 @@ const driver = await remote({
   hostname: '127.0.0.1',
   port: 4723,
   logLevel: 'warn',
-  connectionRetryTimeout: 600_000,
+  connectionRetryTimeout: 1_200_000, // the first session builds WebDriverAgent
   capabilities: {
     platformName: 'iOS',
     'appium:automationName': 'XCUITest',
