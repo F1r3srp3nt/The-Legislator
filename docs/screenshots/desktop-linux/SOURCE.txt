@@ -1,0 +1,3 @@
+Ubuntu 24.04 x64 under Xvfb (GitHub ubuntu-24.04), packaged unsigned linux-unpacked build.
+Tested commit: dc52e8bab320865f8243d28767510228aed32e3e (desktop workflow run 46830621423; PR merge ref 9402ed46).
+Captured by e2e/desktop.e2e.ts (Playwright attached to the packaged Electron app). The folder dialog is stubbed; everything else is the real app.
