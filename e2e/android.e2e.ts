@@ -20,13 +20,23 @@ try {
   adb('install', '-r', apk);
   // The emulator reaches the host as 10.0.2.2 (cleartext permitted in debug builds only).
   const serverUrl = `http://10.0.2.2:${port}`;
-  adb('shell', 'am', 'force-stop', PKG);
-  adb('shell', 'am', 'start', '-W', '-n', `${PKG}/.MainActivity`);
   const [device] = await android.devices({ omitDriverInstall: true });
   if (!device) throw new Error('no Android device');
   console.log(`[android-e2e] device ${device.model()} serial ${device.serial()}`);
-  const webview = await device.webView({ pkg: PKG }, { timeout: 60_000 });
-  const page = await webview.page();
+  // Launch and attach to the app's WebView. On a cold emulator the first attach can land on a page
+  // that never renders; relaunch and re-attach (at most three attempts) before giving up.
+  let page;
+  for (let attempt = 1; attempt <= 3 && !page; attempt++) {
+    adb('shell', 'am', 'force-stop', PKG);
+    adb('shell', 'am', 'start', '-W', '-n', `${PKG}/.MainActivity`);
+    const webview = await device.webView({ pkg: PKG }, { timeout: 60_000 });
+    const p = await webview.page();
+    await p.waitForLoadState('load', { timeout: 30_000 }).catch(() => undefined);
+    const ready = await p.waitForSelector('#srv, #app h1, .login', { timeout: 45_000 }).then(() => true, () => false);
+    console.log(`[android-e2e] attempt ${attempt}: webview ${p.url()} ready=${ready}`);
+    if (ready) page = p;
+  }
+  if (!page) throw new Error('the app WebView never rendered the UI');
   await mobileWorkflow(
     {
       exec: (fn, arg) => page.evaluate(fn, arg as never),
