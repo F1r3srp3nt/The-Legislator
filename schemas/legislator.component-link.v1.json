@@ -1,0 +1,42 @@
+{
+  "$id": "https://schemas.legislator.hcg.invalid/legislator.component-link.v1.json",
+  "title": "legislator.component-link.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "from": {
+      "type": "string"
+    },
+    "to": {
+      "type": "string"
+    },
+    "relation": {
+      "type": "string",
+      "enum": [
+        "calls",
+        "stores_in",
+        "authenticates_with",
+        "pays_through",
+        "sends_data_to",
+        "embeds",
+        "other"
+      ]
+    },
+    "dataCategories": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "from",
+    "to",
+    "relation"
+  ]
+}

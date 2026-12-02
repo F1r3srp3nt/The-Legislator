@@ -1,0 +1,242 @@
+{
+  "$id": "https://schemas.legislator.hcg.invalid/legislator.finding.v1.json",
+  "title": "legislator.finding.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "observationId": {
+      "type": "string"
+    },
+    "checkId": {
+      "type": "string"
+    },
+    "family": {
+      "type": "string",
+      "enum": [
+        "F01-privacy-information",
+        "F02-collection-vs-disclosure",
+        "F03-ai-disclosure",
+        "F04-third-party-recipients",
+        "F05-deletion",
+        "F06-storage-exposure",
+        "F07-reviews-testimonials",
+        "F08-cancellation",
+        "F09-trial-renewal",
+        "F10-ai-safety",
+        "X-accessibility",
+        "X-security",
+        "X-ai-governance",
+        "X-payment-security",
+        "X-supply-chain"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "suspected_violation",
+        "potential_risk",
+        "recommendation",
+        "manual_legal_assessment_required",
+        "confirmed_violation"
+      ]
+    },
+    "categoryRationale": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "product": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "string"
+    },
+    "component": {
+      "type": "string"
+    },
+    "observedBehaviour": {
+      "type": "string"
+    },
+    "expectedRequirement": {
+      "type": "string"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "type": "string"
+          },
+          "ruleVersion": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "title": {
+            "type": "string"
+          },
+          "jurisdiction": {
+            "type": "string"
+          },
+          "sourceCategory": {
+            "type": "string"
+          },
+          "ruleStatus": {
+            "type": "string"
+          },
+          "provision": {
+            "type": "string"
+          },
+          "sourceUrl": {
+            "type": "string"
+          },
+          "applicability": {
+            "type": "string",
+            "enum": [
+              "applicable",
+              "not_applicable",
+              "unknown"
+            ]
+          },
+          "applicabilityRationale": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "ruleId",
+          "ruleVersion",
+          "title",
+          "jurisdiction",
+          "sourceCategory",
+          "ruleStatus",
+          "provision",
+          "sourceUrl",
+          "applicability",
+          "applicabilityRationale"
+        ]
+      }
+    },
+    "evidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "collectedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "build": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string"
+        },
+        "artifact": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref",
+        "commit",
+        "artifact"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "remediation": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verificationSteps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "owner": {
+      "default": "",
+      "type": "string"
+    },
+    "reviewState": {
+      "default": "open",
+      "type": "string",
+      "enum": [
+        "open",
+        "in_review",
+        "accepted",
+        "dismissed",
+        "remediation_in_progress",
+        "retest_pending",
+        "verified_fixed",
+        "regressed"
+      ]
+    },
+    "fingerprint": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "observationId",
+    "checkId",
+    "family",
+    "title",
+    "category",
+    "categoryRationale",
+    "severity",
+    "confidence",
+    "product",
+    "environment",
+    "component",
+    "observedBehaviour",
+    "expectedRequirement",
+    "requirements",
+    "evidenceIds",
+    "collectedAt",
+    "build",
+    "limitations",
+    "remediation",
+    "verificationSteps",
+    "fingerprint"
+  ]
+}

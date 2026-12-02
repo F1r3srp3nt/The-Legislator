@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "legislator.rulepack/v1",
+  "id": "us-ut",
+  "version": "2026.12.0",
+  "title": "United States — Utah",
+  "jurisdiction": "US-UT",
+  "description": "Utah statutes.",
+  "rules": [
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "US-UT.AIPA.GENAI-DISCLOSURE",
+      "title": "Utah AI disclosure duties (consumer transactions and regulated occupations)",
+      "summary": "Disclose generative AI use when asked in consumer transactions; prominent disclosure in high-risk interactions within regulated occupations. Codification moved in 2025 (SB 226).",
+      "category": "legislation",
+      "jurisdiction": "US-UT",
+      "checkFamily": "F03-ai-disclosure",
+      "status": "unverified",
+      "statusNote": "Section numbering conflict (bill text § 13-75-103 vs codified Title 13 Ch. 77 § 103); repeal date reported 2027-07-01 (SB 332).",
+      "source": {
+        "amendments": [
+          {
+            "title": "SB 226 (2025) repealed § 13-2-12",
+            "date": "2025-05-07"
+          }
+        ],
+        "title": "Utah Artificial Intelligence Policy Act (as amended 2025)",
+        "authority": "Utah Legislature",
+        "url": "https://le.utah.gov/xcode/Title13/Chapter77/C13-77-S103_2025050720250507.html",
+        "provision": "Utah Code § 13-77-103 (verify)"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "US-UT"
+            },
+            {
+              "any": [
+                {
+                  "fact": "ai.chatbot",
+                  "is": "yes"
+                },
+                {
+                  "fact": "ai.generatesSyntheticContent",
+                  "is": "yes"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.ai.disclosure",
+          "manual.ai.in-product-disclosure"
+        ]
+      },
+      "remediation": {
+        "guidance": "Answer truthfully when asked whether the user interacts with AI.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Codification and current status unverified."
+      }
+    }
+  ]
+}

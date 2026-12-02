@@ -1,0 +1,54 @@
+{
+  "$id": "https://schemas.legislator.hcg.invalid/legislator.component.v1.json",
+  "title": "legislator.component.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "website",
+        "native_app",
+        "api",
+        "identity_provider",
+        "database",
+        "storage",
+        "payment_service",
+        "external_vendor",
+        "ai_model",
+        "other"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "default": "unknown",
+      "type": "string",
+      "enum": [
+        "production",
+        "staging",
+        "test",
+        "development",
+        "unknown"
+      ]
+    },
+    "location": {
+      "default": "",
+      "type": "string"
+    },
+    "notes": {
+      "default": "",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "name"
+  ]
+}

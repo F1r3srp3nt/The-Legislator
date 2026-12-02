@@ -1,0 +1,565 @@
+{
+  "schemaVersion": "legislator.rulepack/v1",
+  "id": "us-federal",
+  "version": "2026.12.0",
+  "title": "United States — federal",
+  "jurisdiction": "US",
+  "description": "Federal statutes and FTC rules. There is no general federal privacy statute; FTC Act § 5 deception/unfairness is the primary basis.",
+  "rules": [
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [
+        "Deception requires a material misrepresentation — legal analysis needed."
+      ],
+      "consequences": [
+        {
+          "type": "civil_penalty",
+          "description": "Civil penalty in federal court for knowing violations.",
+          "maximum": {
+            "amount": 53088,
+            "currency": "USD",
+            "unit": "per violation (inflation-adjusted, 16 CFR 1.98(d); unchanged for 2026 per 91 FR 58446)"
+          },
+          "conditions": "Civil penalties under § 45(m)(1)(A) apply to knowing violations of trade regulation rules; for § 5 alone, penalties generally follow violation of a final order (§ 45(l)) or § 45(m)(1)(B) conditions. Not automatic.",
+          "sourceUrl": "https://www.federalregister.gov/documents/2026/09/15/2026-18853/civil-penalty-inflation-adjustments",
+          "provision": "15 U.S.C. § 45(m)(1)(A); 16 CFR 1.98(d)",
+          "sourceDate": "2026-09-15",
+          "verification": "verified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "US.FTC-ACT.5.PRIVACY-REPRESENTATIONS",
+      "title": "Data practices consistent with privacy representations (FTC Act § 5)",
+      "summary": "Collecting or sharing data contrary to published privacy representations can be a deceptive practice.",
+      "category": "legislation",
+      "jurisdiction": "US",
+      "checkFamily": "F02-collection-vs-disclosure",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Federal Trade Commission Act § 5",
+        "authority": "U.S. Congress / FTC",
+        "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title15-section45&num=0&edition=prelim",
+        "provision": "15 U.S.C. § 45(a)"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "US"
+            },
+            {
+              "fact": "personalData.processes",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.disclosure.form-data-categories",
+          "repo.disclosure.permissions"
+        ],
+        "manualOnly": [
+          "Materiality and deception analysis"
+        ]
+      },
+      "remediation": {
+        "guidance": "Make privacy representations accurate and complete for actual collection.",
+        "verificationSteps": [
+          "Legal review of statements vs observed collection."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [
+        {
+          "type": "civil_penalty",
+          "description": "Civil penalty in federal court for knowing violations.",
+          "maximum": {
+            "amount": 53088,
+            "currency": "USD",
+            "unit": "per violation (inflation-adjusted, 16 CFR 1.98(d); unchanged for 2026 per 91 FR 58446)"
+          },
+          "conditions": "Only under § 45(l)/(m) preconditions (e.g. order violation, knowing rule violation).",
+          "sourceUrl": "https://www.federalregister.gov/documents/2026/09/15/2026-18853/civil-penalty-inflation-adjustments",
+          "provision": "15 U.S.C. § 45(m)(1)(A); 16 CFR 1.98(d)",
+          "sourceDate": "2026-09-15",
+          "verification": "verified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "US.FTC-ACT.5.DELETION-PROMISES",
+      "title": "Honour deletion and retention promises (FTC Act § 5)",
+      "summary": "Failing to delete data as represented can be deceptive.",
+      "category": "legislation",
+      "jurisdiction": "US",
+      "checkFamily": "F05-deletion",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Federal Trade Commission Act § 5",
+        "authority": "U.S. Congress / FTC",
+        "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title15-section45&num=0&edition=prelim",
+        "provision": "15 U.S.C. § 45(a)"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "US"
+            },
+            {
+              "fact": "personalData.processes",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "repo.deletion.signals",
+          "manual.deletion.verification"
+        ],
+        "manualOnly": [
+          "What was promised"
+        ]
+      },
+      "remediation": {
+        "guidance": "Ensure deletion matches published statements, including backups and vendors.",
+        "verificationSteps": [
+          "Synthetic deletion test."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [
+        "Cannot detect fabrication from text."
+      ],
+      "consequences": [
+        {
+          "type": "civil_penalty",
+          "description": "Civil penalty in federal court for knowing violations.",
+          "maximum": {
+            "amount": 53088,
+            "currency": "USD",
+            "unit": "per violation (inflation-adjusted, 16 CFR 1.98(d); unchanged for 2026 per 91 FR 58446)"
+          },
+          "conditions": "Rule violations with actual knowledge or knowledge fairly implied (§ 45(m)(1)(A)).",
+          "sourceUrl": "https://www.federalregister.gov/documents/2026/09/15/2026-18853/civil-penalty-inflation-adjustments",
+          "provision": "15 U.S.C. § 45(m)(1)(A); 16 CFR 1.98(d)",
+          "sourceDate": "2026-09-15",
+          "verification": "verified"
+        },
+        {
+          "type": "refund_restitution",
+          "description": "Consumer redress (refunds, damages) may be sought in court for rule violations.",
+          "conditions": "Requires court action; availability depends on the statutory basis (e.g. 15 U.S.C. § 57b).",
+          "sourceUrl": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title15-section57b&num=0&edition=prelim",
+          "provision": "15 U.S.C. § 57b",
+          "verification": "unverified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "US.FTC.16CFR465.REVIEWS",
+      "title": "FTC Rule on Consumer Reviews and Testimonials",
+      "summary": "Prohibits fake/false reviews and testimonials (465.2), buying reviews (465.4), undisclosed insider reviews (465.5), company-controlled review sites (465.6), review suppression (465.7), fake social-media indicators (465.8).",
+      "category": "legislation",
+      "jurisdiction": "US",
+      "checkFamily": "F07-reviews-testimonials",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "16 CFR Part 465",
+        "authority": "Federal Trade Commission",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465",
+        "provision": "16 CFR 465.2, 465.4–465.8",
+        "publicationDate": "2024-08-22",
+        "effectiveDate": "2024-10-21"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "US"
+            },
+            {
+              "fact": "reviews.displaysReviewsOrTestimonials",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": [
+          "web.reviews.inventory",
+          "manual.reviews.provenance"
+        ],
+        "manualOnly": [
+          "Knowledge standard; provenance"
+        ]
+      },
+      "remediation": {
+        "guidance": "Trace reviews to genuine customers; disclose material connections; never suppress negative reviews.",
+        "verificationSteps": [
+          "Provenance sample review."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [
+        {
+          "type": "civil_penalty",
+          "description": "ROSCA violations are treated as violations of an FTC rule (15 U.S.C. § 8404).",
+          "conditions": "Enforced by the FTC and state attorneys general.",
+          "sourceUrl": "https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter110&edition=prelim",
+          "provision": "15 U.S.C. §§ 8404–8405",
+          "verification": "unverified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "US.ROSCA.8403.DISCLOSURE-CONSENT",
+      "title": "ROSCA: disclose material terms and obtain express informed consent",
+      "summary": "Online negative-option sellers must clearly disclose material terms before obtaining billing information and obtain express informed consent before charging.",
+      "category": "legislation",
+      "jurisdiction": "US",
+      "checkFamily": "F09-trial-renewal",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Restore Online Shoppers’ Confidence Act",
+        "authority": "U.S. Congress",
+        "url": "https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter110&edition=prelim",
+        "provision": "15 U.S.C. § 8403(1)–(2)"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "US"
+            },
+            {
+              "fact": "audiences.consumers",
+              "is": "yes"
+            },
+            {
+              "any": [
+                {
+                  "fact": "commerce.autoRenewal",
+                  "is": "yes"
+                },
+                {
+                  "fact": "commerce.freeTrials",
+                  "is": "yes"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.subscription.renewal-terms",
+          "manual.trial.journey"
+        ],
+        "manualOnly": [
+          "Consent capture at checkout"
+        ]
+      },
+      "remediation": {
+        "guidance": "Disclose all material terms before billing info; capture express informed consent separately.",
+        "verificationSteps": [
+          "Behavioural trial test."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "US.ROSCA.8403.SIMPLE-CANCELLATION",
+      "title": "ROSCA: simple mechanism to stop recurring charges",
+      "summary": "Sellers must provide simple mechanisms for consumers to stop recurring charges.",
+      "category": "legislation",
+      "jurisdiction": "US",
+      "checkFamily": "F08-cancellation",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Restore Online Shoppers’ Confidence Act",
+        "authority": "U.S. Congress",
+        "url": "https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter110&edition=prelim",
+        "provision": "15 U.S.C. § 8403(3)"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "US"
+            },
+            {
+              "fact": "audiences.consumers",
+              "is": "yes"
+            },
+            {
+              "fact": "commerce.autoRenewal",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.subscription.cancellation-info",
+          "manual.cancellation.journey"
+        ],
+        "manualOnly": [
+          "Mechanism simplicity"
+        ]
+      },
+      "remediation": {
+        "guidance": "Provide an online cancellation path at least as easy as sign-up; for App Store / Google Play subscriptions, direct users to the platform mechanism.",
+        "verificationSteps": [
+          "Behavioural cancellation test per billing provider."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "US.FTC.16CFR425-2024.CLICK-TO-CANCEL",
+      "title": "FTC amended Negative Option Rule (“click-to-cancel”, 2024)",
+      "summary": "Vacated before its compliance date. Retained for history and change tracking.",
+      "category": "legislation",
+      "jurisdiction": "US",
+      "checkFamily": "F08-cancellation",
+      "status": "superseded",
+      "statusNote": "Vacated: Custom Communications, Inc. v. FTC, 142 F.4th 1060 (8th Cir. July 8, 2025). FTC restored the pre-2024 Part 425 text (final rule 12 Feb 2026) and issued an ANPRM (13 Mar 2026). Not evaluated.",
+      "source": {
+        "amendments": [
+          {
+            "title": "ANPRM on negative option marketing",
+            "date": "2026-03-13",
+            "note": "Comments closed 2026-04-13; no NPRM found as of 2026-12-02."
+          }
+        ],
+        "title": "16 CFR Part 425 (2024 amendments)",
+        "authority": "Federal Trade Commission",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-425",
+        "provision": "16 CFR Part 425 (as amended 2024; vacated)"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "US"
+            },
+            {
+              "fact": "commerce.autoRenewal",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": [
+          "manual.cancellation.journey"
+        ]
+      },
+      "remediation": {
+        "guidance": "Monitor FTC rulemaking; ROSCA continues to apply.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [
+        {
+          "type": "civil_penalty",
+          "description": "Civil penalty in federal court for knowing violations.",
+          "maximum": {
+            "amount": 53088,
+            "currency": "USD",
+            "unit": "per violation (inflation-adjusted, 16 CFR 1.98(d); unchanged for 2026 per 91 FR 58446)"
+          },
+          "conditions": "COPPA Rule violations are treated as trade-regulation-rule violations (knowledge standard of § 45(m)(1)(A)).",
+          "sourceUrl": "https://www.federalregister.gov/documents/2026/09/15/2026-18853/civil-penalty-inflation-adjustments",
+          "provision": "15 U.S.C. § 45(m)(1)(A); 16 CFR 1.98(d)",
+          "sourceDate": "2026-09-15",
+          "verification": "verified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "US.COPPA.16CFR312.NOTICE",
+      "title": "COPPA: online notice and parental consent for children under 13",
+      "summary": "Operators of child-directed services, or with actual knowledge of collecting from children under 13, must post a clear online notice and obtain verifiable parental consent (amended rule effective 23 June 2025; compliance by 22 April 2026).",
+      "category": "legislation",
+      "jurisdiction": "US",
+      "checkFamily": "F01-privacy-information",
+      "status": "active",
+      "source": {
+        "amendments": [
+          {
+            "title": "Compliance date for amended rule",
+            "date": "2026-04-22"
+          }
+        ],
+        "title": "Children’s Online Privacy Protection Rule, 16 CFR Part 312",
+        "authority": "Federal Trade Commission",
+        "url": "https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule",
+        "provision": "16 CFR 312.4, 312.5",
+        "publicationDate": "2025-04-22",
+        "effectiveDate": "2025-06-23"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "US"
+            },
+            {
+              "fact": "audiences.under13",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.privacy.discoverable"
+        ],
+        "manualOnly": [
+          "Parental consent mechanism",
+          "Notice content under § 312.4"
+        ]
+      },
+      "remediation": {
+        "guidance": "Post a COPPA-compliant notice linked prominently; implement verifiable parental consent.",
+        "verificationSteps": [
+          "Legal review of notice and consent flow."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    }
+  ]
+}

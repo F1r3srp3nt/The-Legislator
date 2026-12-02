@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "legislator.leads/v1",
+  "note": "Research leads are unverified pointers for future research. Nothing in this file is a legal source. Leads must never be copied into rules, consequences, reports or UI. A claim becomes a rule only after verification against an official source and approval through the rule-change workflow.",
+  "leads": [
+    {
+      "id": "LEAD-FOUNDER-VIDEO",
+      "receivedAt": "2026-12-02",
+      "source": "Video supplied by the founder (not attached to this repository)",
+      "status": "unverified",
+      "topics": ["privacy information", "data collection vs disclosure", "AI disclosure", "third-party recipients", "deletion", "storage exposure", "reviews", "cancellation", "trials and renewals", "AI chatbot safety"],
+      "handling": "Used only to choose the ten check families. Monetary amounts mentioned in the video are deliberately not recorded here and must not be inserted as penalties. Penalty information in rule packs comes only from official sources and is marked verified or unverified per consequence.",
+      "nextStep": "If specific claims are needed, transcribe them, find the primary source for each on an official domain, and propose rule changes through the reviewed workflow."
+    }
+  ]
+}

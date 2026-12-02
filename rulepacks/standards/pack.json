@@ -1,0 +1,570 @@
+{
+  "schemaVersion": "legislator.rulepack/v1",
+  "id": "standards",
+  "version": "2026.12.0",
+  "title": "Technical standards and frameworks (references)",
+  "jurisdiction": "INTL",
+  "description": "Extension points for accessibility, cybersecurity, AI governance, payment security and supply chain. These are not laws; applicability arises from contracts, procurement, regulation that references them, or voluntary selection in the product profile.",
+  "rules": [
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "STD.W3C.WCAG-2.2",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "summary": "W3C Recommendation for web accessibility; referenced by laws such as EN 301 549-based regimes.",
+      "category": "technical_standard",
+      "jurisdiction": "INTL",
+      "checkFamily": "X-accessibility",
+      "status": "draft",
+      "statusNote": "Mapping planned. Selecting a standard records intent only; an assessment by The Legislator does not grant certification or conformity.",
+      "source": {
+        "amendments": [],
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "authority": "W3C",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "provision": "Success criteria (levels A/AA)",
+        "licensing": {
+          "textStorage": "public_domain_or_official",
+          "note": "Openly published; still stored as references."
+        }
+      },
+      "applicability": {
+        "when": {
+          "fact": "standards",
+          "includesAny": [
+            "wcag-2.2"
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": []
+      },
+      "remediation": {
+        "guidance": "Mapping to concrete checks planned.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Reference entry; requirement mapping not yet authored."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "STD.ETSI.EN-301-549",
+      "title": "EN 301 549 — Accessibility requirements for ICT products and services",
+      "summary": "Harmonised European standard for ICT accessibility.",
+      "category": "technical_standard",
+      "jurisdiction": "INTL",
+      "checkFamily": "X-accessibility",
+      "status": "draft",
+      "statusNote": "Mapping planned. Selecting a standard records intent only; an assessment by The Legislator does not grant certification or conformity.",
+      "source": {
+        "amendments": [],
+        "title": "EN 301 549 — Accessibility requirements for ICT products and services",
+        "authority": "ETSI/CEN/CENELEC",
+        "url": "https://www.etsi.org/human-factors-accessibility/en-301-549-v3-the-harmonized-european-standard-for-ict-accessibility",
+        "provision": "Clauses 9–11",
+        "licensing": {
+          "textStorage": "reference_only",
+          "note": "Standard text not stored; references and mappings only. Customer-supplied licensed copies supported (planned upload)."
+        }
+      },
+      "applicability": {
+        "when": {
+          "fact": "standards",
+          "includesAny": [
+            "en-301-549"
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": []
+      },
+      "remediation": {
+        "guidance": "Mapping to concrete checks planned.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Reference entry; requirement mapping not yet authored."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "STD.OWASP.ASVS",
+      "title": "OWASP Application Security Verification Standard",
+      "summary": "Web application security requirements (version to be pinned on mapping).",
+      "category": "technical_standard",
+      "jurisdiction": "INTL",
+      "checkFamily": "X-security",
+      "status": "draft",
+      "statusNote": "Mapping planned. Selecting a standard records intent only; an assessment by The Legislator does not grant certification or conformity.",
+      "source": {
+        "amendments": [],
+        "title": "OWASP Application Security Verification Standard",
+        "authority": "OWASP",
+        "url": "https://owasp.org/www-project-application-security-verification-standard/",
+        "provision": "Verification requirements",
+        "licensing": {
+          "textStorage": "public_domain_or_official",
+          "note": "Openly published; still stored as references."
+        }
+      },
+      "applicability": {
+        "when": {
+          "fact": "standards",
+          "includesAny": [
+            "owasp-asvs"
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": []
+      },
+      "remediation": {
+        "guidance": "Mapping to concrete checks planned.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Reference entry; requirement mapping not yet authored."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "STD.OWASP.MASVS",
+      "title": "OWASP Mobile Application Security Verification Standard",
+      "summary": "Mobile app security requirements.",
+      "category": "technical_standard",
+      "jurisdiction": "INTL",
+      "checkFamily": "X-security",
+      "status": "draft",
+      "statusNote": "Mapping planned. Selecting a standard records intent only; an assessment by The Legislator does not grant certification or conformity.",
+      "source": {
+        "amendments": [],
+        "title": "OWASP Mobile Application Security Verification Standard",
+        "authority": "OWASP",
+        "url": "https://mas.owasp.org/MASVS/",
+        "provision": "Control groups",
+        "licensing": {
+          "textStorage": "public_domain_or_official",
+          "note": "Openly published; still stored as references."
+        }
+      },
+      "applicability": {
+        "when": {
+          "fact": "standards",
+          "includesAny": [
+            "owasp-masvs"
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": []
+      },
+      "remediation": {
+        "guidance": "Mapping to concrete checks planned.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Reference entry; requirement mapping not yet authored."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "STD.NIST.CSF-2.0",
+      "title": "NIST Cybersecurity Framework 2.0",
+      "summary": "Voluntary cybersecurity risk framework.",
+      "category": "technical_standard",
+      "jurisdiction": "INTL",
+      "checkFamily": "X-security",
+      "status": "draft",
+      "statusNote": "Mapping planned. Selecting a standard records intent only; an assessment by The Legislator does not grant certification or conformity.",
+      "source": {
+        "amendments": [],
+        "title": "NIST Cybersecurity Framework 2.0",
+        "authority": "NIST",
+        "url": "https://www.nist.gov/cyberframework",
+        "provision": "Functions / categories",
+        "licensing": {
+          "textStorage": "public_domain_or_official",
+          "note": "Openly published; still stored as references."
+        }
+      },
+      "applicability": {
+        "when": {
+          "fact": "standards",
+          "includesAny": [
+            "nist-csf-2.0"
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": []
+      },
+      "remediation": {
+        "guidance": "Mapping to concrete checks planned.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Reference entry; requirement mapping not yet authored."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "STD.NIST.AI-RMF-1.0",
+      "title": "NIST AI Risk Management Framework 1.0",
+      "summary": "Voluntary AI risk management framework.",
+      "category": "technical_standard",
+      "jurisdiction": "INTL",
+      "checkFamily": "X-ai-governance",
+      "status": "draft",
+      "statusNote": "Mapping planned. Selecting a standard records intent only; an assessment by The Legislator does not grant certification or conformity.",
+      "source": {
+        "amendments": [],
+        "title": "NIST AI Risk Management Framework 1.0",
+        "authority": "NIST",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+        "provision": "Govern / Map / Measure / Manage",
+        "licensing": {
+          "textStorage": "public_domain_or_official",
+          "note": "Openly published; still stored as references."
+        }
+      },
+      "applicability": {
+        "when": {
+          "fact": "standards",
+          "includesAny": [
+            "nist-ai-rmf"
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": []
+      },
+      "remediation": {
+        "guidance": "Mapping to concrete checks planned.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Reference entry; requirement mapping not yet authored."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "STD.ISO.IEC-27001-2022",
+      "title": "ISO/IEC 27001:2022 — Information security management systems",
+      "summary": "Certifiable management-system standard (certification only by accredited bodies).",
+      "category": "technical_standard",
+      "jurisdiction": "INTL",
+      "checkFamily": "X-security",
+      "status": "draft",
+      "statusNote": "Mapping planned. Selecting a standard records intent only; an assessment by The Legislator does not grant certification or conformity.",
+      "source": {
+        "amendments": [],
+        "title": "ISO/IEC 27001:2022 — Information security management systems",
+        "authority": "ISO/IEC",
+        "url": "https://www.iso.org/standard/27001",
+        "provision": "Clauses 4–10, Annex A",
+        "licensing": {
+          "textStorage": "customer_supplied",
+          "note": "Openly published; still stored as references."
+        }
+      },
+      "applicability": {
+        "when": {
+          "fact": "standards",
+          "includesAny": [
+            "iso-27001"
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": []
+      },
+      "remediation": {
+        "guidance": "Mapping to concrete checks planned.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Reference entry; requirement mapping not yet authored."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "STD.ISO.IEC-42001-2023",
+      "title": "ISO/IEC 42001:2023 — AI management systems",
+      "summary": "AI management-system standard.",
+      "category": "technical_standard",
+      "jurisdiction": "INTL",
+      "checkFamily": "X-ai-governance",
+      "status": "draft",
+      "statusNote": "Mapping planned. Selecting a standard records intent only; an assessment by The Legislator does not grant certification or conformity.",
+      "source": {
+        "amendments": [],
+        "title": "ISO/IEC 42001:2023 — AI management systems",
+        "authority": "ISO/IEC",
+        "url": "https://www.iso.org/standard/42001",
+        "provision": "Clauses 4–10, Annex A",
+        "licensing": {
+          "textStorage": "customer_supplied",
+          "note": "Openly published; still stored as references."
+        }
+      },
+      "applicability": {
+        "when": {
+          "fact": "standards",
+          "includesAny": [
+            "iso-42001"
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": []
+      },
+      "remediation": {
+        "guidance": "Mapping to concrete checks planned.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Reference entry; requirement mapping not yet authored."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "STD.PCI.DSS-4.0.1",
+      "title": "PCI DSS v4.0.1",
+      "summary": "Contractual card-industry security standard (applies via card brand / acquirer agreements).",
+      "category": "contractual_platform",
+      "jurisdiction": "INTL",
+      "checkFamily": "X-payment-security",
+      "status": "draft",
+      "statusNote": "Mapping planned. Selecting a standard records intent only; an assessment by The Legislator does not grant certification or conformity.",
+      "source": {
+        "amendments": [],
+        "title": "PCI DSS v4.0.1",
+        "authority": "PCI Security Standards Council",
+        "url": "https://www.pcisecuritystandards.org/",
+        "provision": "Requirements 1–12",
+        "licensing": {
+          "textStorage": "reference_only",
+          "note": "Standard text not stored; references and mappings only. Customer-supplied licensed copies supported (planned upload)."
+        }
+      },
+      "applicability": {
+        "when": {
+          "fact": "standards",
+          "includesAny": [
+            "pci-dss"
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": []
+      },
+      "remediation": {
+        "guidance": "Mapping to concrete checks planned.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Reference entry; requirement mapping not yet authored."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "STD.OPENSSF.SLSA",
+      "title": "SLSA — Supply-chain Levels for Software Artifacts",
+      "summary": "Supply-chain integrity framework.",
+      "category": "recommended_practice",
+      "jurisdiction": "INTL",
+      "checkFamily": "X-supply-chain",
+      "status": "draft",
+      "statusNote": "Mapping planned. Selecting a standard records intent only; an assessment by The Legislator does not grant certification or conformity.",
+      "source": {
+        "amendments": [],
+        "title": "SLSA — Supply-chain Levels for Software Artifacts",
+        "authority": "OpenSSF",
+        "url": "https://slsa.dev/",
+        "provision": "Build track levels",
+        "licensing": {
+          "textStorage": "public_domain_or_official",
+          "note": "Openly published; still stored as references."
+        }
+      },
+      "applicability": {
+        "when": {
+          "fact": "standards",
+          "includesAny": [
+            "slsa"
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": []
+      },
+      "remediation": {
+        "guidance": "Mapping to concrete checks planned.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Reference entry; requirement mapping not yet authored."
+      }
+    }
+  ]
+}

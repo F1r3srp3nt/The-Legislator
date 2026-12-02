@@ -1,0 +1,459 @@
+{
+  "$id": "https://schemas.legislator.hcg.invalid/legislator.profile.v1.json",
+  "title": "legislator.profile.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "legislator.profile/v1",
+      "type": "string",
+      "const": "legislator.profile/v1"
+    },
+    "operator": {
+      "default": {
+        "name": "",
+        "establishedIn": [],
+        "establishmentKnown": false
+      },
+      "type": "object",
+      "properties": {
+        "name": {
+          "default": "",
+          "type": "string"
+        },
+        "establishedIn": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(EU|EEA|INTL|HCG|PLATFORM|[A-Z]{2}(-[A-Z0-9]{1,3})?)$"
+          }
+        },
+        "establishmentKnown": {
+          "default": false,
+          "type": "boolean"
+        }
+      }
+    },
+    "markets": {
+      "default": {
+        "served": [],
+        "completeness": "unknown"
+      },
+      "type": "object",
+      "properties": {
+        "served": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(EU|EEA|INTL|HCG|PLATFORM|[A-Z]{2}(-[A-Z0-9]{1,3})?)$"
+          }
+        },
+        "completeness": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "complete",
+            "partial",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "audiences": {
+      "default": {
+        "consumers": "unknown",
+        "businesses": "unknown",
+        "minors": "unknown",
+        "under13": "unknown"
+      },
+      "type": "object",
+      "properties": {
+        "consumers": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "businesses": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "minors": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "under13": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "productTypes": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "website",
+          "web_app",
+          "ios_app",
+          "android_app",
+          "desktop_app",
+          "macos_app",
+          "api",
+          "backend_service",
+          "iot"
+        ]
+      }
+    },
+    "personalData": {
+      "default": {
+        "processes": "unknown",
+        "categories": [],
+        "purposes": [],
+        "sensitiveCategories": "unknown",
+        "sellsOrShares": "unknown",
+        "accounts": "unknown"
+      },
+      "type": "object",
+      "properties": {
+        "processes": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "categories": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "purposes": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sensitiveCategories": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "sellsOrShares": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "accounts": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "providers": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "default": "unknown",
+            "type": "string",
+            "enum": [
+              "processor",
+              "controller",
+              "joint_controller",
+              "sub_processor",
+              "unknown"
+            ]
+          },
+          "country": {
+            "default": "unknown",
+            "type": "string"
+          },
+          "purposes": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dataCategories": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "transfers": {
+      "default": {
+        "outsideEEA": "unknown",
+        "destinations": [],
+        "mechanisms": []
+      },
+      "type": "object",
+      "properties": {
+        "outsideEEA": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "destinations": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mechanisms": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ai": {
+      "default": {
+        "usesAI": "unknown",
+        "chatbot": "unknown",
+        "companionChatbot": "unknown",
+        "generatesSyntheticContent": "unknown",
+        "emotionRecognitionOrBiometricCategorisation": "unknown",
+        "providers": []
+      },
+      "type": "object",
+      "properties": {
+        "usesAI": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "chatbot": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "companionChatbot": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "generatesSyntheticContent": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "emotionRecognitionOrBiometricCategorisation": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "providers": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "commerce": {
+      "default": {
+        "payments": "unknown",
+        "subscriptions": "unknown",
+        "autoRenewal": "unknown",
+        "freeTrials": "unknown",
+        "billingProviders": []
+      },
+      "type": "object",
+      "properties": {
+        "payments": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "subscriptions": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "autoRenewal": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "freeTrials": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "billingProviders": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "stripe",
+              "apple_app_store",
+              "google_play",
+              "paddle",
+              "adyen",
+              "klarna",
+              "vipps",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    "reviews": {
+      "default": {
+        "displaysReviewsOrTestimonials": "unknown",
+        "incentivizedReviews": "unknown"
+      },
+      "type": "object",
+      "properties": {
+        "displaysReviewsOrTestimonials": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "incentivizedReviews": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "thresholds": {
+      "default": {
+        "ccpaBusiness": "unknown"
+      },
+      "type": "object",
+      "properties": {
+        "ccpaBusiness": {
+          "default": "unknown",
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "standards": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contractual": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

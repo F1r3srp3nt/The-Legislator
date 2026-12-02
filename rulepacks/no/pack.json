@@ -1,0 +1,1024 @@
+{
+  "schemaVersion": "legislator.rulepack/v1",
+  "id": "no",
+  "version": "2026.12.0",
+  "title": "Norway",
+  "jurisdiction": "NO",
+  "description": "Norwegian law, including EEA acts as implemented in Norway. EU acts are only listed here once EEA incorporation and national implementation are recorded.",
+  "rules": [
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [
+        {
+          "type": "administrative_fine",
+          "description": "Datatilsynet may impose overtredelsesgebyr under GDPR Art. 83 as incorporated (Art. 83(5)); maximums are expressed in EUR and converted case by case.",
+          "conditions": "Same Art. 83 criteria; see personopplysningsloven § 26 for public bodies and Art. 24 breaches.",
+          "sourceUrl": "https://lovdata.no/dokument/NL/lov/2018-06-15-38",
+          "provision": "personopplysningsloven § 1 / GDPR Art. 83(5)",
+          "verification": "unverified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "NO.POPPL.INFORMATION",
+      "title": "Personvernerklæring — tilgjengelig og fullstendig informasjon",
+      "summary": "Information under GDPR Arts. 12–14 must be easily accessible.",
+      "category": "legislation",
+      "jurisdiction": "NO",
+      "checkFamily": "F01-privacy-information",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Personopplysningsloven (LOV-2018-06-15-38) — GDPR as Norwegian law",
+        "authority": "Stortinget",
+        "url": "https://lovdata.no/dokument/NL/lov/2018-06-15-38",
+        "provision": "personopplysningsloven § 1; GDPR Arts. 12–14",
+        "effectiveDate": "2018-07-20",
+        "eea": {
+          "status": "national_law",
+          "note": "GDPR incorporated in the EEA Agreement and made Norwegian law by personopplysningsloven § 1. Supervisory authority: Datatilsynet (https://www.datatilsynet.no)."
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "any": [
+                {
+                  "market": "NO"
+                },
+                {
+                  "establishedIn": "NO"
+                }
+              ]
+            },
+            {
+              "fact": "personalData.processes",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.privacy.discoverable",
+          "web.privacy.content-elements"
+        ],
+        "requiredEvidence": [],
+        "manualOnly": []
+      },
+      "remediation": {
+        "guidance": "See corresponding EU GDPR rule guidance; publish in Norwegian where the service targets Norwegian users.",
+        "verificationSteps": [
+          "Re-run the assessment."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [
+        {
+          "type": "administrative_fine",
+          "description": "Datatilsynet may impose overtredelsesgebyr under GDPR Art. 83 as incorporated (Art. 83(5)); maximums are expressed in EUR and converted case by case.",
+          "conditions": "Same Art. 83 criteria; see personopplysningsloven § 26 for public bodies and Art. 24 breaches.",
+          "sourceUrl": "https://lovdata.no/dokument/NL/lov/2018-06-15-38",
+          "provision": "personopplysningsloven § 1 / GDPR Art. 83(5)",
+          "verification": "unverified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "NO.POPPL.COLLECTION-TRANSPARENCY",
+      "title": "Innsamlede opplysninger er beskrevet",
+      "summary": "Collected categories must be described (GDPR Arts. 5(1)(a), 13, 14).",
+      "category": "legislation",
+      "jurisdiction": "NO",
+      "checkFamily": "F02-collection-vs-disclosure",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Personopplysningsloven (LOV-2018-06-15-38) — GDPR as Norwegian law",
+        "authority": "Stortinget",
+        "url": "https://lovdata.no/dokument/NL/lov/2018-06-15-38",
+        "provision": "personopplysningsloven § 1; GDPR Art. 5(1)(a), Arts. 13–14",
+        "effectiveDate": "2018-07-20",
+        "eea": {
+          "status": "national_law",
+          "note": "GDPR incorporated in the EEA Agreement and made Norwegian law by personopplysningsloven § 1. Supervisory authority: Datatilsynet (https://www.datatilsynet.no)."
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "any": [
+                {
+                  "market": "NO"
+                },
+                {
+                  "establishedIn": "NO"
+                }
+              ]
+            },
+            {
+              "fact": "personalData.processes",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.disclosure.form-data-categories",
+          "repo.disclosure.permissions"
+        ],
+        "requiredEvidence": [],
+        "manualOnly": []
+      },
+      "remediation": {
+        "guidance": "See corresponding EU GDPR rule guidance; publish in Norwegian where the service targets Norwegian users.",
+        "verificationSteps": [
+          "Re-run the assessment."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [
+        {
+          "type": "administrative_fine",
+          "description": "Datatilsynet may impose overtredelsesgebyr under GDPR Art. 83 as incorporated (Art. 83(5)); maximums are expressed in EUR and converted case by case.",
+          "conditions": "Same Art. 83 criteria; see personopplysningsloven § 26 for public bodies and Art. 24 breaches.",
+          "sourceUrl": "https://lovdata.no/dokument/NL/lov/2018-06-15-38",
+          "provision": "personopplysningsloven § 1 / GDPR Art. 83(5)",
+          "verification": "unverified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "NO.POPPL.RECIPIENTS-TRANSFERS",
+      "title": "Mottakere og overføringer til tredjeland",
+      "summary": "Recipients and third-country transfers must be disclosed and lawful (GDPR Art. 13(1)(e)–(f), Arts. 44–49).",
+      "category": "legislation",
+      "jurisdiction": "NO",
+      "checkFamily": "F04-third-party-recipients",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Personopplysningsloven (LOV-2018-06-15-38) — GDPR as Norwegian law",
+        "authority": "Stortinget",
+        "url": "https://lovdata.no/dokument/NL/lov/2018-06-15-38",
+        "provision": "personopplysningsloven § 1; GDPR Art. 13(1)(e)–(f), Arts. 44–49",
+        "effectiveDate": "2018-07-20",
+        "eea": {
+          "status": "national_law",
+          "note": "GDPR incorporated in the EEA Agreement and made Norwegian law by personopplysningsloven § 1. Supervisory authority: Datatilsynet (https://www.datatilsynet.no)."
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "any": [
+                {
+                  "market": "NO"
+                },
+                {
+                  "establishedIn": "NO"
+                }
+              ]
+            },
+            {
+              "fact": "personalData.processes",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.thirdparty.destinations-disclosed",
+          "web.thirdparty.transfers-disclosed",
+          "repo.thirdparty.sdk-inventory",
+          "manual.transfers.records"
+        ],
+        "requiredEvidence": [],
+        "manualOnly": []
+      },
+      "remediation": {
+        "guidance": "See corresponding EU GDPR rule guidance; publish in Norwegian where the service targets Norwegian users.",
+        "verificationSteps": [
+          "Re-run the assessment."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [
+        {
+          "type": "administrative_fine",
+          "description": "Datatilsynet may impose overtredelsesgebyr under GDPR Art. 83 as incorporated (Art. 83(5)); maximums are expressed in EUR and converted case by case.",
+          "conditions": "Same Art. 83 criteria; see personopplysningsloven § 26 for public bodies and Art. 24 breaches.",
+          "sourceUrl": "https://lovdata.no/dokument/NL/lov/2018-06-15-38",
+          "provision": "personopplysningsloven § 1 / GDPR Art. 83(5)",
+          "verification": "unverified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "NO.POPPL.ERASURE",
+      "title": "Sletting og lagringsbegrensning",
+      "summary": "Right to erasure and storage limitation (GDPR Art. 17, Art. 5(1)(e)).",
+      "category": "legislation",
+      "jurisdiction": "NO",
+      "checkFamily": "F05-deletion",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Personopplysningsloven (LOV-2018-06-15-38) — GDPR as Norwegian law",
+        "authority": "Stortinget",
+        "url": "https://lovdata.no/dokument/NL/lov/2018-06-15-38",
+        "provision": "personopplysningsloven § 1; GDPR Art. 17, Art. 5(1)(e)",
+        "effectiveDate": "2018-07-20",
+        "eea": {
+          "status": "national_law",
+          "note": "GDPR incorporated in the EEA Agreement and made Norwegian law by personopplysningsloven § 1. Supervisory authority: Datatilsynet (https://www.datatilsynet.no)."
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "any": [
+                {
+                  "market": "NO"
+                },
+                {
+                  "establishedIn": "NO"
+                }
+              ]
+            },
+            {
+              "fact": "personalData.processes",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "repo.deletion.signals",
+          "manual.deletion.verification"
+        ],
+        "requiredEvidence": [],
+        "manualOnly": []
+      },
+      "remediation": {
+        "guidance": "See corresponding EU GDPR rule guidance; publish in Norwegian where the service targets Norwegian users.",
+        "verificationSteps": [
+          "Re-run the assessment."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [
+        {
+          "type": "administrative_fine",
+          "description": "Datatilsynet may impose overtredelsesgebyr under GDPR Art. 83 as incorporated (Art. 83(4)); maximums are expressed in EUR and converted case by case.",
+          "conditions": "Same Art. 83 criteria; see personopplysningsloven § 26 for public bodies and Art. 24 breaches.",
+          "sourceUrl": "https://lovdata.no/dokument/NL/lov/2018-06-15-38",
+          "provision": "personopplysningsloven § 1 / GDPR Art. 83(4)",
+          "verification": "unverified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "NO.POPPL.SECURITY",
+      "title": "Informasjonssikkerhet — ingen utilsiktet offentlig tilgang",
+      "summary": "Appropriate security of processing (GDPR Art. 32, Art. 5(1)(f)).",
+      "category": "legislation",
+      "jurisdiction": "NO",
+      "checkFamily": "F06-storage-exposure",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Personopplysningsloven (LOV-2018-06-15-38) — GDPR as Norwegian law",
+        "authority": "Stortinget",
+        "url": "https://lovdata.no/dokument/NL/lov/2018-06-15-38",
+        "provision": "personopplysningsloven § 1; GDPR Art. 32, Art. 5(1)(f)",
+        "effectiveDate": "2018-07-20",
+        "eea": {
+          "status": "national_law",
+          "note": "GDPR incorporated in the EEA Agreement and made Norwegian law by personopplysningsloven § 1. Supervisory authority: Datatilsynet (https://www.datatilsynet.no)."
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "any": [
+                {
+                  "market": "NO"
+                },
+                {
+                  "establishedIn": "NO"
+                }
+              ]
+            },
+            {
+              "fact": "personalData.processes",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.exposure.sensitive-paths",
+          "storage.anonymous-access",
+          "manual.storage.classification"
+        ],
+        "requiredEvidence": [],
+        "manualOnly": []
+      },
+      "remediation": {
+        "guidance": "See corresponding EU GDPR rule guidance; publish in Norwegian where the service targets Norwegian users.",
+        "verificationSteps": [
+          "Re-run the assessment."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "NO.EKOM.3-15.COOKIES",
+      "title": "Informasjonskapsler — samtykke (ekomloven § 3-15)",
+      "summary": "Storage of/access to information on user equipment requires information and consent to the GDPR standard, unless strictly necessary.",
+      "category": "legislation",
+      "jurisdiction": "NO",
+      "checkFamily": "F02-collection-vs-disclosure",
+      "status": "active",
+      "source": {
+        "amendments": [
+          {
+            "title": "LOV-2025-12-22-128",
+            "date": "2026-07-01",
+            "note": "Amendment listed on Lovdata; content not checked."
+          }
+        ],
+        "title": "Lov om elektronisk kommunikasjon (ekomloven) LOV-2024-12-13-76",
+        "authority": "Stortinget",
+        "url": "https://lovdata.no/dokument/NL/lov/2024-12-13-76",
+        "provision": "§ 3-15 (replaces former ekomloven 2003 § 2-7b)",
+        "effectiveDate": "2025-01-01",
+        "eea": {
+          "status": "national_law",
+          "note": "Implements ePrivacy Directive Art. 5(3). Supervision shared between Nkom and Datatilsynet."
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "any": [
+                {
+                  "market": "NO"
+                },
+                {
+                  "establishedIn": "NO"
+                }
+              ]
+            },
+            {
+              "fact": "productTypes",
+              "includesAny": [
+                "website",
+                "web_app",
+                "ios_app",
+                "android_app",
+                "desktop_app",
+                "macos_app"
+              ]
+            }
+          ]
+        },
+        "exceptions": [
+          {
+            "id": "strictly-necessary",
+            "description": "Strictly necessary storage/access is exempt."
+          }
+        ]
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.disclosure.cookies",
+          "web.consent.trackers-before-consent"
+        ],
+        "requiredEvidence": [
+          "Cookies and trackers before consent"
+        ],
+        "manualOnly": [
+          "Strictly-necessary classification"
+        ]
+      },
+      "remediation": {
+        "guidance": "Obtain prior consent for non-essential cookies/trackers and inform users clearly (in Norwegian for Norwegian users).",
+        "verificationSteps": [
+          "Clean-browser test without consent."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [
+        {
+          "type": "administrative_fine",
+          "description": "Forbrukertilsynet may impose overtredelsesgebyr; section number and maximum to be confirmed on Lovdata (reported as § 43 and 4% of turnover or NOK 25M, unverified).",
+          "conditions": "Administrative decision by Forbrukertilsynet.",
+          "sourceUrl": "https://lovdata.no/lov/2009-01-09-2",
+          "verification": "unverified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "NO.MFL.8-6.REVIEW-VERIFICATION-INFO",
+      "title": "Opplysning om hvordan forbrukeranmeldelser kontrolleres",
+      "summary": "Traders giving access to consumer reviews must inform whether and how they ensure reviews come from consumers who used/purchased the product.",
+      "category": "legislation",
+      "jurisdiction": "NO",
+      "checkFamily": "F07-reviews-testimonials",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Markedsføringsloven LOV-2009-01-09-2",
+        "authority": "Stortinget",
+        "url": "https://lovdata.no/lov/2009-01-09-2",
+        "provision": "§ 8 sixth paragraph (as amended by LOV-2023-06-16-38)",
+        "effectiveDate": "2023-10-01",
+        "eea": {
+          "status": "national_law",
+          "reference": "EEA JCD 69/2021 (Directive (EU) 2019/2161)"
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "NO"
+            },
+            {
+              "fact": "audiences.consumers",
+              "is": "yes"
+            },
+            {
+              "fact": "reviews.displaysReviewsOrTestimonials",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.reviews.inventory",
+          "manual.reviews.provenance"
+        ],
+        "manualOnly": [
+          "Provenance"
+        ]
+      },
+      "remediation": {
+        "guidance": "Publish how reviews are verified; ensure provenance.",
+        "verificationSteps": [
+          "Provenance sample review."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "NO.UHP.23B-23C.FAKE-REVIEWS",
+      "title": "Svarteliste: falske eller manipulerte anmeldelser",
+      "summary": "Always unfair commercial practices regarding unverified review claims and fake/distorted reviews.",
+      "category": "legislation",
+      "jurisdiction": "NO",
+      "checkFamily": "F07-reviews-testimonials",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Forskrift om urimelig handelspraksis FOR-2009-06-01-565",
+        "authority": "Barne- og familiedepartementet",
+        "url": "https://lovdata.no/dokument/SF/forskrift/2009-06-01-565",
+        "provision": "§ 1 nr. 23b and 23c (via markedsføringsloven § 6 fifth paragraph)",
+        "effectiveDate": "2023-10-01",
+        "eea": {
+          "status": "national_law",
+          "reference": "EEA JCD 69/2021"
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "NO"
+            },
+            {
+              "fact": "audiences.consumers",
+              "is": "yes"
+            },
+            {
+              "fact": "reviews.displaysReviewsOrTestimonials",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": [
+          "web.reviews.inventory",
+          "manual.reviews.provenance"
+        ],
+        "manualOnly": [
+          "Determination of fake reviews"
+        ]
+      },
+      "remediation": {
+        "guidance": "Remove untraceable reviews; disclose incentives.",
+        "verificationSteps": [
+          "Provenance review."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "NO.FORBRUKERTILSYNET.ENKEL-OPPSIGELSE",
+      "title": "Forbrukertilsynets veiledning: oppsigelse skal være like enkel som inngåelse",
+      "summary": "Regulator guidance: cancelling must be as easy as signing up; based on the Marketing Control Act (incl. § 22 on unreasonable terms).",
+      "category": "regulator_guidance",
+      "jurisdiction": "NO",
+      "checkFamily": "F08-cancellation",
+      "status": "unverified",
+      "source": {
+        "amendments": [],
+        "title": "Veiledning om kravet til en enkel oppsigelse og oppsigelsestid",
+        "authority": "Forbrukertilsynet",
+        "url": "https://www.forbrukertilsynet.no/wp-content/uploads/2026/06/veiledning-om-kravet-til-en-enkel-oppsigelse-og-oppsigelsestid.pdf",
+        "provision": "Guidance (2026); markedsføringsloven § 22"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "NO"
+            },
+            {
+              "fact": "audiences.consumers",
+              "is": "yes"
+            },
+            {
+              "fact": "commerce.subscriptions",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.subscription.cancellation-info",
+          "manual.cancellation.journey"
+        ],
+        "manualOnly": [
+          "Journey comparison"
+        ]
+      },
+      "remediation": {
+        "guidance": "Offer cancellation through the same channel as sign-up with comparable effort.",
+        "verificationSteps": [
+          "Behavioural cancellation test."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Guidance URL found via official-domain search 2026-12-02; document not read in full."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "NO.DIGITALYTELSESLOVEN.33.CANCELLATION-CHANNEL",
+      "title": "Oppsigelse av digitale ytelser gjennom samme kanal",
+      "summary": "Reported: consumers may terminate digital-service contracts through the channel used to conclude them or another suitable channel.",
+      "category": "legislation",
+      "jurisdiction": "NO",
+      "checkFamily": "F08-cancellation",
+      "status": "unverified",
+      "source": {
+        "amendments": [],
+        "title": "Digitalytelsesloven LOV-2022-06-17-56",
+        "authority": "Stortinget",
+        "url": "https://lovdata.no/dokument/NL/lov/2022-06-17-56",
+        "provision": "§ 33 (reported; verify)"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "NO"
+            },
+            {
+              "fact": "audiences.consumers",
+              "is": "yes"
+            },
+            {
+              "fact": "commerce.subscriptions",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": [
+          "manual.cancellation.journey"
+        ],
+        "manualOnly": [
+          "Provision scope"
+        ]
+      },
+      "remediation": {
+        "guidance": "Allow online cancellation for online sign-ups.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Provision reported via search; not verified in full text."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "NO.ANGRERETTLOVEN.20A.WITHDRAWAL-BUTTON",
+      "title": "Angreknapp (“angre avtalen”)",
+      "summary": "New withdrawal-function provision adopted by LOV-2026-06-19-34; entry into force not confirmed.",
+      "category": "legislation",
+      "jurisdiction": "NO",
+      "checkFamily": "F08-cancellation",
+      "status": "draft",
+      "statusNote": "Adopted but entry into force unverified (deferred start signalled).",
+      "source": {
+        "amendments": [],
+        "title": "Angrerettloven LOV-2014-06-20-27, § 20 a (LOV-2026-06-19-34)",
+        "authority": "Stortinget",
+        "url": "https://lovdata.no/dokument/NL/lov/2014-06-20-27",
+        "provision": "§ 20 a"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "NO"
+            },
+            {
+              "fact": "audiences.consumers",
+              "is": "yes"
+            },
+            {
+              "fact": "commerce.payments",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": [
+          "manual.cancellation.journey"
+        ]
+      },
+      "remediation": {
+        "guidance": "Prepare a withdrawal function aligned with CRD Art. 11a.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Adoption reported via official-domain search; entry-into-force date unverified."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "NO.ANGRERETTLOVEN.PRECONTRACT-INFO",
+      "title": "Opplysningsplikt før avtaleinngåelse (abonnement og prøveperioder)",
+      "summary": "Distance-sale information duties (price, duration, renewal and termination conditions) — Norwegian provision mapping to CRD Arts. 6 and 8 not yet verified.",
+      "category": "legislation",
+      "jurisdiction": "NO",
+      "checkFamily": "F09-trial-renewal",
+      "status": "unverified",
+      "source": {
+        "amendments": [],
+        "title": "Angrerettloven LOV-2014-06-20-27",
+        "authority": "Stortinget",
+        "url": "https://lovdata.no/dokument/NL/lov/2014-06-20-27",
+        "provision": "Provision to be confirmed"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "NO"
+            },
+            {
+              "fact": "audiences.consumers",
+              "is": "yes"
+            },
+            {
+              "any": [
+                {
+                  "fact": "commerce.subscriptions",
+                  "is": "yes"
+                },
+                {
+                  "fact": "commerce.freeTrials",
+                  "is": "yes"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.subscription.renewal-terms",
+          "manual.trial.journey"
+        ]
+      },
+      "remediation": {
+        "guidance": "Show price, renewal and termination terms before order.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Provision-level mapping not yet researched."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "NO.AI-ACT.ART50.EEA-PENDING",
+      "title": "KI-forordningen art. 50 i Norge — ikke innlemmet",
+      "summary": "The EU AI Act is not yet incorporated into the EEA Agreement and Norway’s AI act (KI-loven) is not adopted. Tracked so activation can be reviewed when it changes.",
+      "category": "legislation",
+      "jurisdiction": "NO",
+      "checkFamily": "F03-ai-disclosure",
+      "status": "draft",
+      "statusNote": "Not in force in Norway as of 2026-12-02. Consultation on Omnibus changes deadline 2026-12-11.",
+      "source": {
+        "amendments": [],
+        "title": "Regulation (EU) 2024/1689 — EEA incorporation pending; planned Norwegian KI-lov",
+        "authority": "Digitaliserings- og forvaltningsdepartementet",
+        "url": "https://www.regjeringen.no/no/aktuelt/regjeringen-sender-forenklinger-i-ki-forordningen-pa-horing/id3187283/",
+        "provision": "AI Act Art. 50 (when incorporated)",
+        "eea": {
+          "status": "pending",
+          "note": "No EEA Joint Committee decision found."
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "NO"
+            },
+            {
+              "any": [
+                {
+                  "fact": "ai.chatbot",
+                  "is": "yes"
+                },
+                {
+                  "fact": "ai.generatesSyntheticContent",
+                  "is": "yes"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.ai.disclosure",
+          "manual.ai.in-product-disclosure"
+        ]
+      },
+      "remediation": {
+        "guidance": "Voluntary alignment with Art. 50 is recommended in anticipation of incorporation.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Status researched via official-domain search 2026-12-02."
+      }
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "$id": "https://schemas.legislator.hcg.invalid/legislator.observation.v1.json",
+  "title": "legislator.observation.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "checkId": {
+      "type": "string"
+    },
+    "family": {
+      "type": "string",
+      "enum": [
+        "F01-privacy-information",
+        "F02-collection-vs-disclosure",
+        "F03-ai-disclosure",
+        "F04-third-party-recipients",
+        "F05-deletion",
+        "F06-storage-exposure",
+        "F07-reviews-testimonials",
+        "F08-cancellation",
+        "F09-trial-renewal",
+        "F10-ai-safety",
+        "X-accessibility",
+        "X-security",
+        "X-ai-governance",
+        "X-payment-security",
+        "X-supply-chain"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "website",
+        "repository",
+        "native_static",
+        "native_simulator",
+        "native_device",
+        "backend",
+        "behavioural",
+        "manual"
+      ]
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "automated",
+        "human_attested",
+        "connector"
+      ]
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "passed",
+        "failed",
+        "not_tested",
+        "inconclusive",
+        "not_applicable"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "observed": {
+      "type": "string"
+    },
+    "expected": {
+      "type": "string"
+    },
+    "component": {
+      "default": "",
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "limitations": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidenceIds": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fingerprint": {
+      "type": "string"
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "recordedBy": {
+      "default": "system",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "checkId",
+    "family",
+    "title",
+    "mode",
+    "method",
+    "result",
+    "summary",
+    "observed",
+    "expected",
+    "confidence",
+    "severity",
+    "fingerprint",
+    "recordedAt"
+  ]
+}

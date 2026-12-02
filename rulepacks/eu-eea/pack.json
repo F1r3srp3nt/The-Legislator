@@ -1,0 +1,1355 @@
+{
+  "schemaVersion": "legislator.rulepack/v1",
+  "id": "eu-eea",
+  "version": "2026.12.0",
+  "title": "European Union (EU law; EEA status recorded per rule)",
+  "jurisdiction": "EU",
+  "description": "EU regulations and directives. Directives require national transposition; EEA incorporation and Norwegian implementation are recorded per rule and never assumed.",
+  "rules": [
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [
+        "Keyword heuristics cannot assess clarity or accuracy.",
+        "Information may be provided in-app or at collection points outside the crawl."
+      ],
+      "consequences": [
+        {
+          "type": "administrative_fine",
+          "description": "Administrative fine imposed by a supervisory authority.",
+          "maximum": {
+            "amount": 20000000,
+            "currency": "EUR",
+            "unit": "per infringement decision (statutory maximum)",
+            "alternative": "or up to 4% of total worldwide annual turnover of the preceding financial year, whichever is higher"
+          },
+          "conditions": "Imposed case by case considering Art. 83(2) factors (nature, gravity, duration, intent, mitigation, cooperation, etc.). Maximum, not an estimate.",
+          "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+          "provision": "GDPR Art. 83(5) (infringements of data subject rights, Arts. 12–22)",
+          "sourceDate": "2016-04-27",
+          "verification": "verified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "EU.GDPR.ART12-14.INFORMATION",
+      "title": "Transparent, easily accessible privacy information",
+      "summary": "Controllers must provide the information in Art. 13/14 in a concise, transparent, intelligible and easily accessible form.",
+      "category": "legislation",
+      "jurisdiction": "EU",
+      "checkFamily": "F01-privacy-information",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Regulation (EU) 2016/679 (GDPR)",
+        "authority": "European Parliament and Council",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+        "provision": "Art. 12(1), Art. 13, Art. 14",
+        "publicationDate": "2016-05-04",
+        "applicationDate": "2018-05-25",
+        "eea": {
+          "status": "incorporated",
+          "nationalImplementation": "Norway: personopplysningsloven (LOV-2018-06-15-38) § 1 gives the GDPR effect as Norwegian law",
+          "effectiveDateNO": "2018-07-20",
+          "note": "EEA Joint Committee decision reference to be recorded after full-text check."
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "any": [
+                {
+                  "market": "EU"
+                },
+                {
+                  "establishedIn": "EU"
+                }
+              ]
+            },
+            {
+              "fact": "personalData.processes",
+              "is": "yes"
+            }
+          ]
+        },
+        "exceptions": [
+          {
+            "id": "art13-4",
+            "description": "Art. 13(4)/14(5): information the data subject already has, or (Art. 14) disproportionate effort — requires legal review."
+          }
+        ]
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.privacy.discoverable",
+          "web.privacy.content-elements"
+        ],
+        "requiredEvidence": [
+          "Entry-page link to privacy notice",
+          "Privacy notice content"
+        ],
+        "manualOnly": [
+          "Accuracy of the notice against actual processing",
+          "Clarity and plain-language assessment"
+        ]
+      },
+      "remediation": {
+        "guidance": "Publish a complete privacy notice (Art. 13/14 elements) and link it from every page footer and at each data-collection point.",
+        "verificationSteps": [
+          "Re-run website scan and confirm the notice is linked from the entry page.",
+          "Legal review of notice content against the processing register."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [
+        "Only forms in static HTML and declared mobile permissions are observed."
+      ],
+      "consequences": [
+        {
+          "type": "administrative_fine",
+          "description": "Administrative fine imposed by a supervisory authority.",
+          "maximum": {
+            "amount": 20000000,
+            "currency": "EUR",
+            "unit": "per infringement decision (statutory maximum)",
+            "alternative": "or up to 4% of total worldwide annual turnover of the preceding financial year, whichever is higher"
+          },
+          "conditions": "Imposed case by case considering Art. 83(2) factors (nature, gravity, duration, intent, mitigation, cooperation, etc.). Maximum, not an estimate.",
+          "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+          "provision": "GDPR Art. 83(5) (basic principles, Art. 5)",
+          "sourceDate": "2016-04-27",
+          "verification": "verified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "EU.GDPR.ART13.COLLECTION-TRANSPARENCY",
+      "title": "Collected personal data is described to data subjects",
+      "summary": "Personal data must be processed transparently (Art. 5(1)(a)); notices must describe purposes and (Art. 14(1)(d)) categories of data.",
+      "category": "legislation",
+      "jurisdiction": "EU",
+      "checkFamily": "F02-collection-vs-disclosure",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Regulation (EU) 2016/679 (GDPR)",
+        "authority": "European Parliament and Council",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+        "provision": "Art. 5(1)(a), Art. 13(1)(c), Art. 14(1)(d)",
+        "applicationDate": "2018-05-25",
+        "eea": {
+          "status": "incorporated",
+          "nationalImplementation": "Norway: personopplysningsloven (LOV-2018-06-15-38) § 1 gives the GDPR effect as Norwegian law",
+          "effectiveDateNO": "2018-07-20",
+          "note": "EEA Joint Committee decision reference to be recorded after full-text check."
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "any": [
+                {
+                  "market": "EU"
+                },
+                {
+                  "establishedIn": "EU"
+                }
+              ]
+            },
+            {
+              "fact": "personalData.processes",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.disclosure.form-data-categories",
+          "repo.disclosure.permissions"
+        ],
+        "requiredEvidence": [
+          "Form field inventory",
+          "Mobile permission declarations",
+          "Privacy notice"
+        ],
+        "manualOnly": [
+          "Mapping of all collection channels (APIs, SDKs, offline)"
+        ]
+      },
+      "remediation": {
+        "guidance": "Align the privacy notice with every category actually collected (forms, SDKs, device permissions), or stop collecting undisclosed categories.",
+        "verificationSteps": [
+          "Re-scan forms and manifests; confirm each category is described."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [
+        "Directive: enforcement and sanctions follow national transposing law.",
+        "Static scanner does not execute consent managers."
+      ],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "EU.EPRIVACY.ART5-3.TERMINAL-STORAGE",
+      "title": "Consent for storing/accessing information on user devices (cookies)",
+      "summary": "Storing or accessing information in terminal equipment requires clear and comprehensive information and consent, except where strictly necessary.",
+      "category": "legislation",
+      "jurisdiction": "EU",
+      "checkFamily": "F02-collection-vs-disclosure",
+      "status": "active",
+      "source": {
+        "amendments": [
+          {
+            "title": "Digital Omnibus proposal 2025/0360(COD) would move cookie rules into GDPR (Arts. 88a/88b) — not adopted",
+            "note": "Pending; Council compromise of 1 June 2026 kept rules in ePrivacy (unverified final status)."
+          }
+        ],
+        "title": "Directive 2002/58/EC (ePrivacy Directive), as amended by Directive 2009/136/EC",
+        "authority": "European Parliament and Council",
+        "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj",
+        "provision": "Art. 5(3)",
+        "eea": {
+          "status": "incorporated",
+          "nationalImplementation": "Norway: ekomloven (LOV-2024-12-13-76) § 3-15",
+          "effectiveDateNO": "2025-01-01"
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "EU"
+            },
+            {
+              "fact": "productTypes",
+              "includesAny": [
+                "website",
+                "web_app",
+                "ios_app",
+                "android_app",
+                "desktop_app",
+                "macos_app"
+              ]
+            }
+          ]
+        },
+        "exceptions": [
+          {
+            "id": "strictly-necessary",
+            "description": "Storage strictly necessary for a service explicitly requested by the user is exempt from consent."
+          }
+        ]
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.disclosure.cookies",
+          "web.consent.trackers-before-consent"
+        ],
+        "requiredEvidence": [
+          "Cookies set before consent",
+          "Tracker scripts before consent"
+        ],
+        "manualOnly": [
+          "Strictly-necessary classification of each cookie",
+          "Validity of consent UI"
+        ]
+      },
+      "remediation": {
+        "guidance": "Gate non-essential cookies and trackers behind prior consent and document each cookie in the cookie notice.",
+        "verificationSteps": [
+          "Load the site in a clean browser without consent and confirm no non-essential storage/requests occur."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [
+        "A referenced destination or SDK is not proof that personal data is transmitted."
+      ],
+      "consequences": [
+        {
+          "type": "administrative_fine",
+          "description": "Administrative fine imposed by a supervisory authority.",
+          "maximum": {
+            "amount": 20000000,
+            "currency": "EUR",
+            "unit": "per infringement decision (statutory maximum)",
+            "alternative": "or up to 4% of total worldwide annual turnover of the preceding financial year, whichever is higher"
+          },
+          "conditions": "Imposed case by case considering Art. 83(2) factors (nature, gravity, duration, intent, mitigation, cooperation, etc.). Maximum, not an estimate.",
+          "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+          "provision": "GDPR Art. 83(5) (Arts. 12–22)",
+          "sourceDate": "2016-04-27",
+          "verification": "verified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "EU.GDPR.ART13.RECIPIENTS",
+      "title": "Recipients of personal data are disclosed",
+      "summary": "Notices must state the recipients or categories of recipients (Art. 13(1)(e)); processors require Art. 28 contracts.",
+      "category": "legislation",
+      "jurisdiction": "EU",
+      "checkFamily": "F04-third-party-recipients",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Regulation (EU) 2016/679 (GDPR)",
+        "authority": "European Parliament and Council",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+        "provision": "Art. 13(1)(e), Art. 14(1)(e), Art. 28",
+        "applicationDate": "2018-05-25",
+        "eea": {
+          "status": "incorporated",
+          "nationalImplementation": "Norway: personopplysningsloven (LOV-2018-06-15-38) § 1 gives the GDPR effect as Norwegian law",
+          "effectiveDateNO": "2018-07-20",
+          "note": "EEA Joint Committee decision reference to be recorded after full-text check."
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "any": [
+                {
+                  "market": "EU"
+                },
+                {
+                  "establishedIn": "EU"
+                }
+              ]
+            },
+            {
+              "fact": "personalData.processes",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.thirdparty.destinations-disclosed",
+          "repo.thirdparty.sdk-inventory",
+          "manual.transfers.records"
+        ],
+        "requiredEvidence": [
+          "Observed destinations",
+          "SDK inventory",
+          "Provider register / DPAs"
+        ],
+        "manualOnly": [
+          "Existence of Art. 28 agreements"
+        ]
+      },
+      "remediation": {
+        "guidance": "Name each recipient or a sufficiently specific category in the notice; conclude Art. 28 agreements with processors; remove unused SDKs and tags.",
+        "verificationSteps": [
+          "Re-scan and confirm every recognised vendor is named or categorised.",
+          "Attach DPA references in the review task."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [
+        "Vendor headquarters do not determine where data is processed."
+      ],
+      "consequences": [
+        {
+          "type": "administrative_fine",
+          "description": "Administrative fine imposed by a supervisory authority.",
+          "maximum": {
+            "amount": 20000000,
+            "currency": "EUR",
+            "unit": "per infringement decision (statutory maximum)",
+            "alternative": "or up to 4% of total worldwide annual turnover of the preceding financial year, whichever is higher"
+          },
+          "conditions": "Imposed case by case considering Art. 83(2) factors (nature, gravity, duration, intent, mitigation, cooperation, etc.). Maximum, not an estimate.",
+          "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+          "provision": "GDPR Art. 83(5) (transfers, Arts. 44–49)",
+          "sourceDate": "2016-04-27",
+          "verification": "verified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "EU.GDPR.CH5.TRANSFERS",
+      "title": "Third-country transfers have a lawful mechanism and are disclosed",
+      "summary": "Transfers outside the EEA require an adequacy decision or appropriate safeguards (Arts. 44–49) and must be described (Art. 13(1)(f)).",
+      "category": "legislation",
+      "jurisdiction": "EU",
+      "checkFamily": "F04-third-party-recipients",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Regulation (EU) 2016/679 (GDPR)",
+        "authority": "European Parliament and Council",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+        "provision": "Arts. 44–49; Art. 13(1)(f)",
+        "applicationDate": "2018-05-25",
+        "eea": {
+          "status": "incorporated",
+          "nationalImplementation": "Norway: personopplysningsloven (LOV-2018-06-15-38) § 1 gives the GDPR effect as Norwegian law",
+          "effectiveDateNO": "2018-07-20",
+          "note": "EEA Joint Committee decision reference to be recorded after full-text check."
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "market": "EU"
+                    },
+                    {
+                      "establishedIn": "EU"
+                    }
+                  ]
+                },
+                {
+                  "fact": "personalData.processes",
+                  "is": "yes"
+                }
+              ]
+            },
+            {
+              "fact": "transfers.outsideEEA",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.thirdparty.transfers-disclosed",
+          "manual.transfers.records"
+        ],
+        "requiredEvidence": [
+          "Non-EEA vendors",
+          "Transfer mechanism records"
+        ],
+        "manualOnly": [
+          "Validity of the transfer mechanism",
+          "Transfer impact assessment"
+        ]
+      },
+      "remediation": {
+        "guidance": "Document the transfer mechanism per vendor (adequacy incl. EU-US DPF certification, SCCs) and describe transfers and safeguards in the notice.",
+        "verificationSteps": [
+          "Legal review of transfer records."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [
+        "Static code inspection cannot show deletion actually occurs across storage tiers."
+      ],
+      "consequences": [
+        {
+          "type": "administrative_fine",
+          "description": "Administrative fine imposed by a supervisory authority.",
+          "maximum": {
+            "amount": 20000000,
+            "currency": "EUR",
+            "unit": "per infringement decision (statutory maximum)",
+            "alternative": "or up to 4% of total worldwide annual turnover of the preceding financial year, whichever is higher"
+          },
+          "conditions": "Imposed case by case considering Art. 83(2) factors (nature, gravity, duration, intent, mitigation, cooperation, etc.). Maximum, not an estimate.",
+          "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+          "provision": "GDPR Art. 83(5) (Art. 17 / Art. 5)",
+          "sourceDate": "2016-04-27",
+          "verification": "verified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "EU.GDPR.ART17.ERASURE",
+      "title": "Erasure on request and storage limitation",
+      "summary": "Data subjects have a right to erasure (Art. 17); data must not be kept longer than necessary (Art. 5(1)(e)).",
+      "category": "legislation",
+      "jurisdiction": "EU",
+      "checkFamily": "F05-deletion",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Regulation (EU) 2016/679 (GDPR)",
+        "authority": "European Parliament and Council",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+        "provision": "Art. 17; Art. 5(1)(e)",
+        "applicationDate": "2018-05-25",
+        "eea": {
+          "status": "incorporated",
+          "nationalImplementation": "Norway: personopplysningsloven (LOV-2018-06-15-38) § 1 gives the GDPR effect as Norwegian law",
+          "effectiveDateNO": "2018-07-20",
+          "note": "EEA Joint Committee decision reference to be recorded after full-text check."
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "any": [
+                {
+                  "market": "EU"
+                },
+                {
+                  "establishedIn": "EU"
+                }
+              ]
+            },
+            {
+              "fact": "personalData.processes",
+              "is": "yes"
+            }
+          ]
+        },
+        "exceptions": [
+          {
+            "id": "art17-3",
+            "description": "Art. 17(3) exceptions (legal obligation, legal claims, public interest, etc.) — retained data must be justified."
+          }
+        ]
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "repo.deletion.signals",
+          "manual.deletion.verification"
+        ],
+        "requiredEvidence": [
+          "Deletion code locations",
+          "Synthetic-account deletion test",
+          "Backup retention schedule"
+        ],
+        "manualOnly": [
+          "Backups, replicas and vendor deletion",
+          "Exception justification"
+        ]
+      },
+      "remediation": {
+        "guidance": "Implement erasure across active stores, vendors and logs; document backup expiry and exceptions; align published retention statements.",
+        "verificationSteps": [
+          "Run the synthetic-account deletion test and record which systems were inspected."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [
+        "A deliberately public bucket with public assets is not a violation.",
+        "Object contents are not downloaded."
+      ],
+      "consequences": [
+        {
+          "type": "administrative_fine",
+          "description": "Administrative fine imposed by a supervisory authority.",
+          "maximum": {
+            "amount": 10000000,
+            "currency": "EUR",
+            "unit": "per infringement decision (statutory maximum)",
+            "alternative": "or up to 2% of total worldwide annual turnover of the preceding financial year, whichever is higher"
+          },
+          "conditions": "Imposed case by case considering Art. 83(2) factors. Maximum, not an estimate.",
+          "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+          "provision": "GDPR Art. 83(4)(a)",
+          "sourceDate": "2016-04-27",
+          "verification": "verified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "EU.GDPR.ART32.SECURITY-OF-STORAGE",
+      "title": "Security of processing — no unintended public access",
+      "summary": "Controllers and processors must implement appropriate technical and organisational measures (Art. 32; integrity and confidentiality, Art. 5(1)(f)).",
+      "category": "legislation",
+      "jurisdiction": "EU",
+      "checkFamily": "F06-storage-exposure",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Regulation (EU) 2016/679 (GDPR)",
+        "authority": "European Parliament and Council",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+        "provision": "Art. 32; Art. 5(1)(f); Arts. 33–34 (breach notification)",
+        "applicationDate": "2018-05-25",
+        "eea": {
+          "status": "incorporated",
+          "nationalImplementation": "Norway: personopplysningsloven (LOV-2018-06-15-38) § 1 gives the GDPR effect as Norwegian law",
+          "effectiveDateNO": "2018-07-20",
+          "note": "EEA Joint Committee decision reference to be recorded after full-text check."
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "any": [
+                {
+                  "market": "EU"
+                },
+                {
+                  "establishedIn": "EU"
+                }
+              ]
+            },
+            {
+              "fact": "personalData.processes",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.exposure.sensitive-paths",
+          "storage.anonymous-access",
+          "manual.storage.classification"
+        ],
+        "requiredEvidence": [
+          "Anonymous storage probe",
+          "Sensitive-path probe",
+          "Owner-declared intended visibility"
+        ],
+        "manualOnly": [
+          "Whether exposed objects contain personal data",
+          "Breach-notification assessment"
+        ]
+      },
+      "remediation": {
+        "guidance": "Block anonymous access to non-public storage, remove exposed files, rotate any exposed credentials, and assess Art. 33/34 breach-notification duties.",
+        "verificationSteps": [
+          "Re-run the storage probe and sensitive-path probes."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [
+        "Static scan cannot see in-widget disclosures."
+      ],
+      "consequences": [
+        {
+          "type": "administrative_fine",
+          "description": "Fines for non-compliance with operator obligations including Art. 50.",
+          "maximum": {
+            "amount": 15000000,
+            "currency": "EUR",
+            "unit": "statutory maximum",
+            "alternative": "or up to 3% of total worldwide annual turnover, whichever is higher; for SMEs the lower of the two (Art. 99(6))"
+          },
+          "conditions": "Set by Member State penalty regimes within Art. 99 limits.",
+          "sourceUrl": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99",
+          "provision": "AI Act Art. 99(4)(g)",
+          "sourceDate": "2024-07-12",
+          "verification": "verified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "EU.AI-ACT.ART50.TRANSPARENCY",
+      "title": "AI Act transparency obligations",
+      "summary": "Providers must ensure AI systems interacting with people inform them they interact with AI (unless obvious); synthetic content must be machine-readably marked; deployers of emotion recognition/biometric categorisation and deep fakes must inform.",
+      "category": "legislation",
+      "jurisdiction": "EU",
+      "checkFamily": "F03-ai-disclosure",
+      "status": "active",
+      "source": {
+        "amendments": [
+          {
+            "title": "Regulation (EU) 2026/1744 (Digital Omnibus on AI)",
+            "date": "2026-07-27",
+            "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng",
+            "note": "Per official-domain search: amended Art. 111 gives Art. 50(2) marking a grace period to 2026-12-02 for systems placed on the market before 2026-08-02. Re-check full text."
+          }
+        ],
+        "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+        "authority": "European Parliament and Council",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+        "provision": "Art. 50(1)–(4)",
+        "applicationDate": "2026-08-02",
+        "eea": {
+          "status": "pending",
+          "note": "Not found incorporated into the EEA Agreement as of 2026-12-02; Norway’s national AI act not adopted."
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "any": [
+                {
+                  "market": "EU"
+                },
+                {
+                  "establishedIn": "EU"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "fact": "ai.chatbot",
+                  "is": "yes"
+                },
+                {
+                  "fact": "ai.generatesSyntheticContent",
+                  "is": "yes"
+                },
+                {
+                  "fact": "ai.emotionRecognitionOrBiometricCategorisation",
+                  "is": "yes"
+                }
+              ]
+            }
+          ]
+        },
+        "exceptions": [
+          {
+            "id": "obvious",
+            "description": "Art. 50(1): not required where it is obvious to a reasonably well-informed person that they interact with AI; law-enforcement exceptions."
+          }
+        ]
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.ai.disclosure",
+          "repo.ai.sdk-inventory",
+          "manual.ai.in-product-disclosure"
+        ],
+        "requiredEvidence": [
+          "AI surfaces",
+          "Disclosure at first interaction",
+          "Synthetic content marking"
+        ],
+        "manualOnly": [
+          "Provider vs deployer role",
+          "Marking technique adequacy"
+        ]
+      },
+      "remediation": {
+        "guidance": "Disclose AI interaction at the latest at first interaction; mark synthetic outputs in machine-readable form; inform users of emotion recognition / deep fakes where applicable.",
+        "verificationSteps": [
+          "Behavioural test of the AI surface in a test environment."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [
+        "Cannot establish fabrication automatically."
+      ],
+      "consequences": [
+        {
+          "type": "administrative_fine",
+          "description": "Penalties are set by national law (UCPD Art. 13 as amended).",
+          "conditions": "National enforcement regime.",
+          "sourceUrl": "https://eur-lex.europa.eu/eli/dir/2019/2161/oj",
+          "provision": "UCPD Art. 13",
+          "verification": "unverified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "EU.UCPD.ART7-6.REVIEW-VERIFICATION-INFO",
+      "title": "Information on whether and how reviews are verified",
+      "summary": "Where a trader provides access to consumer reviews, information about whether and how it ensures reviews originate from consumers who used/purchased the product is material.",
+      "category": "legislation",
+      "jurisdiction": "EU",
+      "checkFamily": "F07-reviews-testimonials",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Directive 2005/29/EC (UCPD) as amended by Directive (EU) 2019/2161",
+        "authority": "European Parliament and Council",
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/2161/oj",
+        "provision": "UCPD Art. 7(6)",
+        "applicationDate": "2022-05-28",
+        "eea": {
+          "status": "incorporated",
+          "reference": "EEA JCD 69/2021",
+          "nationalImplementation": "Norway: markedsføringsloven § 8 sixth paragraph (LOV-2023-06-16-38)",
+          "effectiveDateNO": "2023-10-01"
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "EU"
+            },
+            {
+              "fact": "audiences.consumers",
+              "is": "yes"
+            },
+            {
+              "fact": "reviews.displaysReviewsOrTestimonials",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.reviews.inventory",
+          "manual.reviews.provenance"
+        ],
+        "requiredEvidence": [
+          "Review inventory",
+          "Verification statement",
+          "Provenance records"
+        ],
+        "manualOnly": [
+          "Provenance of reviews"
+        ]
+      },
+      "remediation": {
+        "guidance": "Publish how reviews are collected and verified; ensure displayed reviews trace to genuine customers.",
+        "verificationSteps": [
+          "Reviewer samples reviews and traces records."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [
+        "Writing style is not evidence of fabrication."
+      ],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "EU.UCPD.ANNEX1-23B-23C.FAKE-REVIEWS",
+      "title": "Blacklist: unverified claims about reviews; fake or distorted reviews",
+      "summary": "Always unfair: stating reviews are from real users without reasonable and proportionate verification steps (23b); submitting or commissioning false reviews or misrepresenting reviews/endorsements (23c).",
+      "category": "legislation",
+      "jurisdiction": "EU",
+      "checkFamily": "F07-reviews-testimonials",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Directive 2005/29/EC (UCPD) Annex I as amended by Directive (EU) 2019/2161",
+        "authority": "European Parliament and Council",
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/2161/oj",
+        "provision": "UCPD Annex I points 23b and 23c",
+        "applicationDate": "2022-05-28",
+        "eea": {
+          "status": "incorporated",
+          "reference": "EEA JCD 69/2021",
+          "nationalImplementation": "Norway: Forskrift om urimelig handelspraksis (FOR-2009-06-01-565) § 1 nr. 23b–23c via markedsføringsloven § 6",
+          "effectiveDateNO": "2023-10-01"
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "EU"
+            },
+            {
+              "fact": "audiences.consumers",
+              "is": "yes"
+            },
+            {
+              "fact": "reviews.displaysReviewsOrTestimonials",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": [
+          "web.reviews.inventory",
+          "manual.reviews.provenance"
+        ],
+        "requiredEvidence": [
+          "Provenance records",
+          "Incentive records"
+        ],
+        "manualOnly": [
+          "Determination that a review is fake or distorted"
+        ]
+      },
+      "remediation": {
+        "guidance": "Remove reviews that cannot be traced; disclose incentives; stop suppression of negative reviews.",
+        "verificationSteps": [
+          "Provenance sample review by a second reviewer."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [
+        "Applicability depends on platform status not captured automatically."
+      ],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "EU.DSA.ART25.INTERFACE-DESIGN",
+      "title": "No deceptive or manipulative online interface design (online platforms)",
+      "summary": "Providers of online platforms must not design interfaces that deceive or manipulate users, including making cancellation more difficult than subscribing.",
+      "category": "legislation",
+      "jurisdiction": "EU",
+      "checkFamily": "F08-cancellation",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Regulation (EU) 2022/2065 (Digital Services Act)",
+        "authority": "European Parliament and Council",
+        "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+        "provision": "Art. 25(1), (3)(c)",
+        "applicationDate": "2024-02-17",
+        "eea": {
+          "status": "unknown",
+          "note": "EEA incorporation not verified."
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "EU"
+            },
+            {
+              "fact": "commerce.subscriptions",
+              "is": "yes"
+            }
+          ]
+        },
+        "exceptions": [
+          {
+            "id": "platform-only",
+            "description": "Applies only to providers of online platforms (Art. 3(i)); micro and small enterprises are excluded (Art. 19)."
+          },
+          {
+            "id": "art25-2",
+            "description": "Does not apply to practices covered by the UCPD or GDPR (Art. 25(2))."
+          }
+        ]
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.subscription.cancellation-info",
+          "manual.cancellation.journey"
+        ],
+        "requiredEvidence": [
+          "Cancellation journey vs sign-up journey"
+        ],
+        "manualOnly": [
+          "Whether the operator is an online platform",
+          "Assessment of manipulative design"
+        ]
+      },
+      "remediation": {
+        "guidance": "Make terminating a service no harder than subscribing; remove obstruction and repeated prompts.",
+        "verificationSteps": [
+          "Behavioural cancellation test."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "EU.CRD.ART11A.WITHDRAWAL-FUNCTION",
+      "title": "Withdrawal function for online distance contracts",
+      "summary": "Traders concluding distance contracts via an online interface must provide a withdrawal function (applies from 19 June 2026). Withdrawal is distinct from ongoing-subscription cancellation.",
+      "category": "legislation",
+      "jurisdiction": "EU",
+      "checkFamily": "F08-cancellation",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Directive 2011/83/EU (CRD) Art. 11a, inserted by Directive (EU) 2023/2673",
+        "authority": "European Parliament and Council",
+        "url": "https://eur-lex.europa.eu/eli/dir/2023/2673/oj/eng",
+        "provision": "CRD Art. 11a",
+        "applicationDate": "2026-06-19",
+        "eea": {
+          "status": "unknown",
+          "nationalImplementation": "Norway: angrerettloven § 20 a adopted by LOV-2026-06-19-34 (entry into force unverified)"
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "EU"
+            },
+            {
+              "fact": "audiences.consumers",
+              "is": "yes"
+            },
+            {
+              "fact": "commerce.payments",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": [
+          "manual.cancellation.journey"
+        ],
+        "requiredEvidence": [
+          "Withdrawal function screenshots"
+        ],
+        "manualOnly": [
+          "Whether a right of withdrawal exists for the contract type"
+        ]
+      },
+      "remediation": {
+        "guidance": "Provide a clearly labelled withdrawal function during the withdrawal period, with confirmation on a durable medium.",
+        "verificationSteps": [
+          "Behavioural test with a synthetic purchase."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [
+        "Checkout behind log-in/payment is not scanned."
+      ],
+      "consequences": [
+        {
+          "type": "contractual",
+          "description": "If the button requirement is not met the consumer is not bound by the contract or order (Art. 8(2)).",
+          "conditions": "Applies to the specific contract concluded.",
+          "sourceUrl": "https://eur-lex.europa.eu/eli/dir/2011/83/oj",
+          "provision": "CRD Art. 8(2)",
+          "verification": "unverified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "EU.CRD.ART8-2.ORDER-BUTTON",
+      "title": "Pre-contract information and “order with obligation to pay” button",
+      "summary": "For online contracts with an obligation to pay, key information (incl. duration and conditions for terminating) must be shown directly before the order, and the order button must indicate the obligation to pay.",
+      "category": "legislation",
+      "jurisdiction": "EU",
+      "checkFamily": "F09-trial-renewal",
+      "status": "active",
+      "source": {
+        "amendments": [],
+        "title": "Directive 2011/83/EU (Consumer Rights Directive)",
+        "authority": "European Parliament and Council",
+        "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj",
+        "provision": "Art. 6(1), Art. 8(2)",
+        "eea": {
+          "status": "incorporated",
+          "note": "Norway: angrerettloven (LOV-2014-06-20-27); exact provision mapping to be verified."
+        }
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "EU"
+            },
+            {
+              "fact": "audiences.consumers",
+              "is": "yes"
+            },
+            {
+              "any": [
+                {
+                  "fact": "commerce.subscriptions",
+                  "is": "yes"
+                },
+                {
+                  "fact": "commerce.freeTrials",
+                  "is": "yes"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.subscription.renewal-terms",
+          "manual.trial.journey"
+        ],
+        "requiredEvidence": [
+          "Offer page",
+          "Checkout screen before order"
+        ],
+        "manualOnly": [
+          "Order button labelling at checkout"
+        ]
+      },
+      "remediation": {
+        "guidance": "Show price, renewal, duration and termination conditions directly before the order; label the button “order with obligation to pay” or equivalent.",
+        "verificationSteps": [
+          "Behavioural checkout test with synthetic account."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+      }
+    },
+    {
+      "version": 1,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        }
+      ],
+      "id": "EU.DFA.PROPOSAL.CANCELLATION-RENEWAL",
+      "title": "Digital Fairness Act proposal — easy cancellation and renewal/trial reminders",
+      "summary": "Commission proposal (11 Nov 2026) for easy cancellation of digital contracts and reminders before renewals and trial conversions. Not law.",
+      "category": "legislation",
+      "jurisdiction": "EU",
+      "checkFamily": "F08-cancellation",
+      "status": "draft",
+      "statusNote": "Legislative proposal only (COM(2026) 1100, per official-domain search); tracked for change detection.",
+      "source": {
+        "amendments": [],
+        "title": "Proposal for a Digital Fairness Act",
+        "authority": "European Commission",
+        "url": "https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2408",
+        "provision": "Proposal (article numbers not yet final)"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "EU"
+            },
+            {
+              "fact": "commerce.subscriptions",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": [
+          "manual.cancellation.journey"
+        ],
+        "manualOnly": [
+          "Await adoption"
+        ]
+      },
+      "remediation": {
+        "guidance": "Monitor the proposal; designing for one-click cancellation and reminders now reduces later rework.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Proposal reported via official-domain search 2026-12-02; not verified in full text."
+      }
+    }
+  ]
+}

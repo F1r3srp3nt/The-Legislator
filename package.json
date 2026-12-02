@@ -1,0 +1,34 @@
+{
+  "name": "the-legislator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Legislator ★ — regulatory intelligence, standards assessment and continuous auditing. A Hakmi Capital Group production.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "legislator": "./bin/legislator.mjs"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server/main.ts",
+    "cli": "node --disable-warning=ExperimentalWarning src/cli/main.ts",
+    "build:web": "node scripts/build-web.mjs",
+    "build": "npm run build:web",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 'test/**/*.test.ts'",
+    "schemas": "node --disable-warning=ExperimentalWarning scripts/generate-schemas.ts",
+    "demo": "node --disable-warning=ExperimentalWarning scripts/demo.ts",
+    "fixture": "node --disable-warning=ExperimentalWarning fixtures/server.ts"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}
