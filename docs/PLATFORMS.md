@@ -228,6 +228,28 @@ with the XCUITest driver and `webdriverio`; the `ios.yml` CI job shows the exact
 
 No workflow publishes a release.
 
+## Verification status (2026-12-02)
+
+Evidence comes from GitHub Actions runs on this branch. Screenshots are in `docs/screenshots/`,
+and each folder's `SOURCE.txt` records the exact tested commit and run. A browser preview or a
+passing shared-core test is not counted as evidence for a native app.
+
+| Platform | Source | Compiled | Launched & visually inspected | Vertical workflow tested | Package | Signed | Physical device |
+|---|---|---|---|---|---|---|---|
+| Web dashboard | ✓ | ✓ (`core.yml`) | ✓ local Chromium after the refactor (`web-products.png`, `web-runners.png`, at commit 5f63807) | smoke-tested in the web shell (sign-in, products, runners, role gating); the full workflow runs through the same shared UI on desktop and Android | served by the server | n/a | n/a |
+| macOS | ✓ | ✓ | ✓ packaged `.app`, macOS 25.6 arm64 CI runner (`desktop-macos/`) | ✓ against the packaged app, including the local repository scan, with the Keychain in use | ✓ unsigned `.zip` and `.dmg` (arm64), CI artifact | ✗ no Developer ID / notarization credentials | ✗ CI virtual machine only |
+| Windows | ✓ | ✓ | ✓ packaged app, Windows 10.0.26100 x64 CI runner (`desktop-windows/`) | ✓ against the packaged app, including the local scan, with DPAPI in use | ✓ unsigned NSIS installer and `.zip` (x64), CI artifact | ✗ no Authenticode certificate | ✗ CI virtual machine only |
+| Linux (development) | ✓ | ✓ | ✓ packaged, Xvfb (`desktop-linux/`) | ✓ (memory-only tokens: no keyring on the runner) | ✓ unsigned AppImage | n/a | n/a |
+| Android | ✓ | ✓ debug and release (Gradle) | ✓ emulator API 34 (`android/`) | ✓ on the emulator against a local server | ✓ debug APK and **unsigned** release APK, CI artifact | ✗ no upload keystore / Play account | ✗ none available |
+| iOS | ✓ | ✓ simulator (Debug) and device (Release), both **without code signing** | pending (CI run in progress) | pending (CI run in progress) | ✗ no `.ipa`: needs signing | ✗ no Apple distribution certificate or provisioning profile | ✗ none available |
+
+Not available to this work:
+- physical iPhones, iPads and Android devices
+- Apple Developer, Google Play and Authenticode signing credentials
+- a local macOS or Windows machine; macOS, Windows and iOS results come only from CI runners
+- a local Android SDK: `dl.google.com` is not reachable from the development container, which also
+  lacks KVM, so Android builds run only in CI
+
 ## Release hardening still required (not done in this foundation)
 
 - **Signing.** None of these signing credentials exist:
