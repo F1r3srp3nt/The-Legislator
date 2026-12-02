@@ -1,0 +1,52 @@
+{
+  "name": "the-legislator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Legislator \u2605 \u2014 regulatory intelligence, standards assessment and continuous auditing. A Hakmi Capital Group production.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "legislator": "./bin/legislator.mjs"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server/main.ts",
+    "cli": "node --disable-warning=ExperimentalWarning src/cli/main.ts",
+    "build:web": "node scripts/build-clients.mjs web",
+    "build": "node scripts/build-clients.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 'test/**/*.test.ts'",
+    "schemas": "node --disable-warning=ExperimentalWarning scripts/generate-schemas.ts",
+    "demo": "node --disable-warning=ExperimentalWarning scripts/demo.ts",
+    "fixture": "node --disable-warning=ExperimentalWarning fixtures/server.ts",
+    "build:desktop": "node scripts/build-clients.mjs desktop",
+    "build:mobile": "node scripts/build-clients.mjs mobile",
+    "desktop": "npm run build:desktop && electron dist/desktop",
+    "desktop:package": "npm run build:desktop && electron-builder --config electron-builder.yml --publish never",
+    "e2e:desktop": "node --disable-warning=ExperimentalWarning e2e/desktop.e2e.ts",
+    "mobile:sync": "npm run build:mobile && cap sync"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "capacitor-secure-storage-plugin": "^0.15.0",
+    "cheerio": "^1.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0",
+    "@types/node": "^22.20.7",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.63.0",
+    "typescript": "^5.9.3"
+  },
+  "author": "Hakmi Capital Group",
+  "homepage": "https://github.com/F1r3srp3nt/The-Legislator"
+}

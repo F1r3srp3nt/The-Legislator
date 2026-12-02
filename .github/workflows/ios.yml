@@ -1,0 +1,133 @@
+# iOS app: Capacitor sync, unsigned simulator and device builds, launch on the iOS Simulator,
+# and the end-to-end workflow through Appium (XCUITest driver) against a local Legislator server.
+name: ios
+on:
+  # Heavy native jobs run once per change: on pull requests, and on main after merge.
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: false # queue new runs; never discard a native test run midway
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash # explicit: adds -o pipefail, so `xcodebuild ... | tail` fails when xcodebuild fails
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1' # the mobile jobs do not need the Electron binary
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select the newest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          latest=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$latest"
+          xcodebuild -version
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24 # the Capacitor 9 CLI requires Node 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:mobile
+      - run: npx cap sync ios
+      - name: Build for devices (Release, unsigned — no signing credentials available)
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath ios/build-device CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tail -20
+      - name: Build for the iOS Simulator (Release, ad-hoc "Sign to Run Locally") — for the inspection check
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build-release-sim CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= build | tail -20
+      - name: Release builds do not enable WebView inspection in their bundled config
+        run: |
+          for f in ios/build-device/Build/Products/Release-iphoneos/App.app/capacitor.config.json ios/build-release-sim/Build/Products/Release-iphonesimulator/App.app/capacitor.config.json; do
+            node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1]));if(c.ios&&c.ios.webContentsDebuggingEnabled===true){console.error("inspection enabled in "+process.argv[1]);process.exit(1)}console.log("ok: "+process.argv[1]+" ios.webContentsDebuggingEnabled="+(c.ios&&c.ios.webContentsDebuggingEnabled))' "$f"
+          done
+      - name: Release configuration does not define DEBUG (Capacitor's Debug-only inspection default)
+        # Capacitor sets isInspectable from ios.webContentsDebuggingEnabled, else true only under #if DEBUG.
+        run: |
+          conds=$(xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -showBuildSettings 2>/dev/null | awk -F' = ' '/ SWIFT_ACTIVE_COMPILATION_CONDITIONS = /{print $2}')
+          echo "Release SWIFT_ACTIVE_COMPILATION_CONDITIONS='$conds'"
+          if echo " $conds " | grep -q " DEBUG "; then echo "DEBUG is defined in Release"; exit 1; fi
+      - name: Make the WebView inspectable in this CI test build only
+        # Runs AFTER the Release builds. Edits the generated copy in ios/App/App (git-ignored), never
+        # capacitor.config.json, so only this Debug test build is inspectable.
+        run: node -e 'const f="ios/App/App/capacitor.config.json";const c=JSON.parse(require("fs").readFileSync(f));c.ios={...c.ios,webContentsDebuggingEnabled:true};require("fs").writeFileSync(f,JSON.stringify(c,null,2))'
+      - name: Build for the iOS Simulator (Debug, ad-hoc "Sign to Run Locally")
+        # Simulator builds are ad-hoc signed (identity "-", no certificate or team), as Xcode does by
+        # default. A build with CODE_SIGNING_ALLOWED=NO carries no entitlements: the Keychain then fails
+        # with -34018 and Web Inspector lists no pages, which is what the 34d62b6 and 61cdd2b runs hit.
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= build | tail -40
+      - name: Show the simulator builds' signatures (diagnostic)
+        # Simulator apps keep their entitlements in a simulated-entitlements section, not in the code
+        # signature, so codesign does not list them. The Release runtime check below is the test.
+        run: |
+          for a in ios/build/Build/Products/Debug-iphonesimulator/App.app ios/build-release-sim/Build/Products/Release-iphonesimulator/App.app; do
+            echo "== $a"; codesign -dv "$a" 2>&1 | grep -E "Signature|Identifier|TeamIdentifier" || true
+            otool -X -s __TEXT __entitlements "$a/App" >/dev/null 2>&1 && echo "(binary has a simulated-entitlements section)" || true
+          done
+      - name: Boot a simulator, install and launch
+        id: sim
+        run: |
+          read -r UDID SIM_VERSION SIM_NAME < <(xcrun simctl list devices available -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devices;const all=Object.entries(d).filter(([r])=>r.includes("iOS")).sort(([a],[b])=>a.localeCompare(b,undefined,{numeric:true})).flatMap(([r,v])=>v.map(x=>({...x,version:r.replace(/.*iOS-/,"").replace(/-/g,".")})));const p=all.filter(x=>/^iPhone \d+( Pro)?$/.test(x.name)).pop()||all.filter(x=>x.name.startsWith("iPhone")).pop();console.log(p.udid,p.version,p.name.replace(/ /g,"_"))')
+          echo "Simulator: $SIM_NAME, iOS $SIM_VERSION ($UDID)"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          echo "version=$SIM_VERSION" >> "$GITHUB_OUTPUT"
+          mkdir -p out/e2e && echo "$SIM_NAME iOS $SIM_VERSION" > out/e2e/SIMULATOR.txt
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" ios/build/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch "$UDID" com.hakmicapital.legislator
+          sleep 10
+          mkdir -p out/e2e/ios
+          xcrun simctl io "$UDID" screenshot out/e2e/ios/00-launched.png
+          xcrun simctl terminate "$UDID" com.hakmicapital.legislator || true
+      - name: Install Appium (XCUITest) and WebdriverIO
+        run: |
+          npm install -g appium@3
+          appium driver install xcuitest
+          appium driver list --installed 2>&1 | tee -a out/e2e/SIMULATOR.txt
+          npm install --no-save webdriverio@9
+      - name: End-to-end workflow on the simulator
+        env:
+          UDID: ${{ steps.sim.outputs.udid }}
+          SIM_VERSION: ${{ steps.sim.outputs.version }}
+          APP: ${{ github.workspace }}/ios/build/Build/Products/Debug-iphonesimulator/App.app
+        run: |
+          appium --port 4723 --log-level info > appium.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4723/status >/dev/null && break; sleep 2; done
+          node --disable-warning=ExperimentalWarning e2e/ios.e2e.ts
+      - name: Release build WebView is not inspectable (runtime check)
+        env:
+          UDID: ${{ steps.sim.outputs.udid }}
+          SIM_VERSION: ${{ steps.sim.outputs.version }}
+          APP: ${{ github.workspace }}/ios/build-release-sim/Build/Products/Release-iphonesimulator/App.app
+        run: |
+          curl -sf http://127.0.0.1:4723/status >/dev/null || (appium --port 4723 --log-level info >> appium.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4723/status >/dev/null && break; sleep 2; done
+          node --disable-warning=ExperimentalWarning e2e/ios-release-inspection.ts
+      - name: Package the simulator build (runs only in the iOS Simulator; not installable on an iPhone)
+        if: always()
+        run: |
+          mkdir -p out/ios-simulator
+          if [ -d ios/build/Build/Products/Debug-iphonesimulator/App.app ]; then
+            ditto -c -k --keepParent ios/build/Build/Products/Debug-iphonesimulator/App.app "out/ios-simulator/The-Legislator-iOS-Simulator-Debug-NOT-FOR-DEVICES.zip"
+          fi
+      - name: Record tested commit
+        if: always()
+        run: mkdir -p out/e2e && echo "head ${{ github.event.pull_request.head.sha || github.sha }} (workflow ref ${GITHUB_SHA})" > out/e2e/TESTED_COMMIT.txt && cp appium.log out/e2e/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-screenshots
+          path: out/e2e/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-simulator-app-NOT-FOR-IPHONE
+          path: out/ios-simulator/
+          if-no-files-found: warn
+          retention-days: 14

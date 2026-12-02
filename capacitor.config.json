@@ -1,0 +1,19 @@
+{
+  "appId": "com.hakmicapital.legislator",
+  "appName": "The Legislator",
+  "webDir": "dist/mobile",
+  "loggingBehavior": "debug",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": false
+    }
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true
+  },
+  "ios": {
+    "contentInset": "never",
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}

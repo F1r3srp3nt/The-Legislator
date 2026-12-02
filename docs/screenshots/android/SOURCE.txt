@@ -1,0 +1,3 @@
+Native Android app (debug APK) on an Android emulator (API 34, Pixel 6 profile) in GitHub Actions.
+Tested commit: 065c160acc1af256b4a3ee3c13cb8c708139f37a (android workflow run 46850616607; PR merge ref 11e69bc6).
+Captured with adb screencap by e2e/android.e2e.ts. Signed in with local development authentication (auditor@hcg.local).

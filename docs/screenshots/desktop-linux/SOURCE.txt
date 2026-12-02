@@ -1,0 +1,3 @@
+Ubuntu 24.04 x64 (GitHub ubuntu-24.04, Xvfb), packaged unsigned app (linux-unpacked) from electron-builder. Development platform only.
+Tested commit: 065c160acc1af256b4a3ee3c13cb8c708139f37a (desktop workflow run 46850616616; PR merge ref 11e69bc6).
+Captured by e2e/desktop.e2e.ts. Tokens are memory-only on this runner (no Secret Service keyring). Local development authentication (admin@hcg.local).

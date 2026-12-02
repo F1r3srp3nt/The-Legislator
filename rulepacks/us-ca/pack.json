@@ -1,0 +1,862 @@
+{
+  "schemaVersion": "legislator.rulepack/v1",
+  "id": "us-ca",
+  "version": "2026.12.1",
+  "title": "United States — California",
+  "jurisdiction": "US-CA",
+  "description": "California statutes. CCPA applicability depends on the § 1798.140(d) business thresholds (unknown until answered).",
+  "rules": [
+    {
+      "version": 2,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [
+        {
+          "type": "administrative_fine",
+          "description": "CPPA administrative fine.",
+          "maximum": {
+            "amount": 2663,
+            "currency": "USD",
+            "unit": "per violation (CPI-adjusted 2025)",
+            "alternative": "USD 7,988 per intentional violation or violation involving minors under 16"
+          },
+          "conditions": "Administrative enforcement by the California Privacy Protection Agency. Next CPI adjustment due 1 Jan 2027.",
+          "sourceUrl": "https://cppa.ca.gov/regulations/cpi_adjustment.html",
+          "provision": "Cal. Civ. Code § 1798.155(a)",
+          "sourceDate": "2025-01-01",
+          "verification": "search_excerpt"
+        },
+        {
+          "type": "civil_penalty",
+          "description": "Civil penalty in an action by the Attorney General.",
+          "maximum": {
+            "amount": 2663,
+            "currency": "USD",
+            "unit": "per violation (CPI-adjusted 2025)",
+            "alternative": "USD 7,988 per intentional violation or violation involving minors under 16"
+          },
+          "conditions": "Court action by the Attorney General.",
+          "sourceUrl": "https://cppa.ca.gov/regulations/cpi_adjustment.html",
+          "provision": "Cal. Civ. Code § 1798.199.90",
+          "sourceDate": "2025-01-01",
+          "verification": "search_excerpt"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
+        }
+      ],
+      "id": "US-CA.CCPA.1798.130.PRIVACY-POLICY",
+      "title": "CCPA online privacy policy",
+      "summary": "Businesses must disclose required information in an online privacy policy, updated at least every 12 months.",
+      "category": "legislation",
+      "jurisdiction": "US-CA",
+      "checkFamily": "F01-privacy-information",
+      "status": "unverified",
+      "source": {
+        "amendments": [],
+        "title": "California Consumer Privacy Act (as amended by CPRA)",
+        "authority": "California Legislature",
+        "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf",
+        "provision": "Cal. Civ. Code § 1798.130(a)(5); § 1798.140(d) thresholds (revenue threshold USD 26,625,000 as CPI-adjusted 2025)"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "US-CA"
+            },
+            {
+              "fact": "thresholds.ccpaBusiness",
+              "is": "yes"
+            },
+            {
+              "fact": "personalData.processes",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.privacy.discoverable",
+          "web.privacy.link-coverage"
+        ],
+        "manualOnly": [
+          "CCPA-specific content (categories, rights, sale/share)"
+        ]
+      },
+      "remediation": {
+        "guidance": "Publish and annually update a CCPA privacy policy linked from the website.",
+        "verificationSteps": [
+          "Legal review of CCPA content requirements."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
+    },
+    {
+      "version": 2,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "Enforcement typically via Unfair Competition Law; § 22576 grace period after notice of non-compliance.",
+          "conditions": "Knowing and wilful or negligent and material failure.",
+          "sourceUrl": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?division=8.&chapter=22.&lawCode=BPC",
+          "provision": "Bus. & Prof. Code § 22576",
+          "verification": "unverified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
+        }
+      ],
+      "id": "US-CA.CALOPPA.22575.POSTING",
+      "title": "CalOPPA: conspicuously post a privacy policy",
+      "summary": "Operators collecting PII from California residents online must conspicuously post a privacy policy.",
+      "category": "legislation",
+      "jurisdiction": "US-CA",
+      "checkFamily": "F01-privacy-information",
+      "status": "unverified",
+      "source": {
+        "amendments": [
+          {
+            "title": "AB 370 (2013) — Do Not Track disclosures"
+          }
+        ],
+        "title": "California Online Privacy Protection Act",
+        "authority": "California Legislature",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?division=8.&chapter=22.&lawCode=BPC",
+        "provision": "Bus. & Prof. Code §§ 22575–22579",
+        "effectiveDate": "2004-07-01"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "US-CA"
+            },
+            {
+              "fact": "personalData.processes",
+              "is": "yes"
+            },
+            {
+              "fact": "audiences.consumers",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "automated",
+        "checks": [
+          "web.privacy.discoverable",
+          "web.privacy.link-coverage"
+        ],
+        "manualOnly": [
+          "Content elements under § 22575(b)"
+        ]
+      },
+      "remediation": {
+        "guidance": "Link the privacy policy conspicuously (e.g. homepage link containing the word “privacy”).",
+        "verificationSteps": [
+          "Re-scan."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
+    },
+    {
+      "version": 2,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [
+        {
+          "type": "administrative_fine",
+          "description": "CPPA administrative fine.",
+          "maximum": {
+            "amount": 2663,
+            "currency": "USD",
+            "unit": "per violation (CPI-adjusted 2025)",
+            "alternative": "USD 7,988 per intentional violation or violation involving minors under 16"
+          },
+          "conditions": "Administrative enforcement by the California Privacy Protection Agency. Next CPI adjustment due 1 Jan 2027.",
+          "sourceUrl": "https://cppa.ca.gov/regulations/cpi_adjustment.html",
+          "provision": "Cal. Civ. Code § 1798.155(a)",
+          "sourceDate": "2025-01-01",
+          "verification": "search_excerpt"
+        },
+        {
+          "type": "civil_penalty",
+          "description": "Civil penalty in an action by the Attorney General.",
+          "maximum": {
+            "amount": 2663,
+            "currency": "USD",
+            "unit": "per violation (CPI-adjusted 2025)",
+            "alternative": "USD 7,988 per intentional violation or violation involving minors under 16"
+          },
+          "conditions": "Court action by the Attorney General.",
+          "sourceUrl": "https://cppa.ca.gov/regulations/cpi_adjustment.html",
+          "provision": "Cal. Civ. Code § 1798.199.90",
+          "sourceDate": "2025-01-01",
+          "verification": "search_excerpt"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
+        }
+      ],
+      "id": "US-CA.CCPA.1798.100.NOTICE-AT-COLLECTION",
+      "title": "CCPA notice at collection",
+      "summary": "Businesses must inform consumers at or before collection of the categories collected and purposes.",
+      "category": "legislation",
+      "jurisdiction": "US-CA",
+      "checkFamily": "F02-collection-vs-disclosure",
+      "status": "unverified",
+      "source": {
+        "amendments": [],
+        "title": "California Consumer Privacy Act",
+        "authority": "California Legislature",
+        "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf",
+        "provision": "Cal. Civ. Code § 1798.100(a)"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "US-CA"
+            },
+            {
+              "fact": "thresholds.ccpaBusiness",
+              "is": "yes"
+            },
+            {
+              "fact": "personalData.processes",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.disclosure.form-data-categories",
+          "repo.thirdparty.sdk-inventory"
+        ]
+      },
+      "remediation": {
+        "guidance": "Provide notice at collection listing categories and purposes.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
+    },
+    {
+      "version": 2,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [
+        {
+          "type": "administrative_fine",
+          "description": "CPPA administrative fine.",
+          "maximum": {
+            "amount": 2663,
+            "currency": "USD",
+            "unit": "per violation (CPI-adjusted 2025)",
+            "alternative": "USD 7,988 per intentional violation or violation involving minors under 16"
+          },
+          "conditions": "Administrative enforcement by the California Privacy Protection Agency. Next CPI adjustment due 1 Jan 2027.",
+          "sourceUrl": "https://cppa.ca.gov/regulations/cpi_adjustment.html",
+          "provision": "Cal. Civ. Code § 1798.155(a)",
+          "sourceDate": "2025-01-01",
+          "verification": "search_excerpt"
+        },
+        {
+          "type": "civil_penalty",
+          "description": "Civil penalty in an action by the Attorney General.",
+          "maximum": {
+            "amount": 2663,
+            "currency": "USD",
+            "unit": "per violation (CPI-adjusted 2025)",
+            "alternative": "USD 7,988 per intentional violation or violation involving minors under 16"
+          },
+          "conditions": "Court action by the Attorney General.",
+          "sourceUrl": "https://cppa.ca.gov/regulations/cpi_adjustment.html",
+          "provision": "Cal. Civ. Code § 1798.199.90",
+          "sourceDate": "2025-01-01",
+          "verification": "search_excerpt"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
+        }
+      ],
+      "id": "US-CA.CCPA.1798.105.DELETION",
+      "title": "CCPA right to delete",
+      "summary": "Businesses must delete consumer personal information on verifiable request and direct service providers to delete, subject to exceptions.",
+      "category": "legislation",
+      "jurisdiction": "US-CA",
+      "checkFamily": "F05-deletion",
+      "status": "unverified",
+      "source": {
+        "amendments": [],
+        "title": "California Consumer Privacy Act",
+        "authority": "California Legislature",
+        "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf",
+        "provision": "Cal. Civ. Code § 1798.105"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "US-CA"
+            },
+            {
+              "fact": "thresholds.ccpaBusiness",
+              "is": "yes"
+            },
+            {
+              "fact": "personalData.processes",
+              "is": "yes"
+            }
+          ]
+        },
+        "exceptions": [
+          {
+            "id": "1798.105(d)",
+            "description": "Statutory exceptions (complete transaction, security, legal obligation, etc.)."
+          }
+        ]
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "repo.deletion.signals",
+          "manual.deletion.verification"
+        ]
+      },
+      "remediation": {
+        "guidance": "Implement verified deletion including service providers.",
+        "verificationSteps": [
+          "Synthetic deletion test."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
+    },
+    {
+      "version": 2,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [
+        {
+          "type": "refund_restitution",
+          "description": "Goods/services provided without the required consent may be deemed an unconditional gift (§ 17603); remedies under UCL/FAL.",
+          "conditions": "See statute.",
+          "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240AB2863",
+          "provision": "Bus. & Prof. Code § 17603",
+          "verification": "unverified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
+        }
+      ],
+      "id": "US-CA.ARL.17602.DISCLOSURE-CONSENT-REMINDERS",
+      "title": "Automatic Renewal Law: disclosures, express consent, acknowledgment, reminders",
+      "summary": "Clear and conspicuous renewal terms before fulfilment, separate express affirmative consent (with records), acknowledgment, trial and annual reminders (AB 2863 amendments for contracts from 1 July 2025).",
+      "category": "legislation",
+      "jurisdiction": "US-CA",
+      "checkFamily": "F09-trial-renewal",
+      "status": "unverified",
+      "source": {
+        "amendments": [
+          {
+            "title": "AB 2863 (2024)",
+            "date": "2025-07-01",
+            "note": "Exact save-offer conditions unverified."
+          }
+        ],
+        "title": "California Automatic Renewal Law",
+        "authority": "California Legislature",
+        "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240AB2863",
+        "provision": "Bus. & Prof. Code §§ 17600–17606 (incl. § 17602)",
+        "effectiveDate": "2025-07-01"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "US-CA"
+            },
+            {
+              "fact": "audiences.consumers",
+              "is": "yes"
+            },
+            {
+              "any": [
+                {
+                  "fact": "commerce.autoRenewal",
+                  "is": "yes"
+                },
+                {
+                  "fact": "commerce.freeTrials",
+                  "is": "yes"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.subscription.renewal-terms",
+          "manual.trial.journey"
+        ],
+        "manualOnly": [
+          "Consent records retention (3 years or 1 year after termination, whichever longer)"
+        ]
+      },
+      "remediation": {
+        "guidance": "Disclose renewal terms near the offer, capture separate consent, send acknowledgment and required reminders.",
+        "verificationSteps": [
+          "Behavioural trial test."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
+    },
+    {
+      "version": 2,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
+        }
+      ],
+      "id": "US-CA.ARL.17602.ONLINE-CANCELLATION",
+      "title": "Automatic Renewal Law: online cancellation without obstruction",
+      "summary": "Consumers who sign up online must be able to cancel online, without obstruction (AB 2863).",
+      "category": "legislation",
+      "jurisdiction": "US-CA",
+      "checkFamily": "F08-cancellation",
+      "status": "unverified",
+      "source": {
+        "amendments": [],
+        "title": "California Automatic Renewal Law",
+        "authority": "California Legislature",
+        "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240AB2863",
+        "provision": "Bus. & Prof. Code § 17602 (as amended by AB 2863)",
+        "effectiveDate": "2025-07-01"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "US-CA"
+            },
+            {
+              "fact": "audiences.consumers",
+              "is": "yes"
+            },
+            {
+              "fact": "commerce.autoRenewal",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.subscription.cancellation-info",
+          "manual.cancellation.journey"
+        ]
+      },
+      "remediation": {
+        "guidance": "Provide a prominent online cancellation path (“click to cancel”).",
+        "verificationSteps": [
+          "Behavioural cancellation test."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
+    },
+    {
+      "version": 2,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [
+        "One passing response cannot certify the system."
+      ],
+      "consequences": [
+        {
+          "type": "statutory_damages",
+          "description": "Private right of action: injunctive relief, damages equal to the greater of actual damages or USD 1,000 per violation, attorney’s fees.",
+          "maximum": {
+            "amount": 1000,
+            "currency": "USD",
+            "unit": "per violation (or actual damages if greater)"
+          },
+          "conditions": "Suit by a person who suffers injury in fact as a result of a violation.",
+          "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB243",
+          "provision": "Bus. & Prof. Code § 22605",
+          "sourceDate": "2025-10-13",
+          "verification": "search_excerpt"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
+        }
+      ],
+      "id": "US-CA.SB243.22602.CRISIS-PROTOCOL",
+      "title": "Companion chatbots: suicide/self-harm protocol and crisis referral",
+      "summary": "Operators of companion chatbot platforms must maintain and publish a protocol preventing suicidal ideation/self-harm content and referring users to crisis services; additional duties for known minors.",
+      "category": "legislation",
+      "jurisdiction": "US-CA",
+      "checkFamily": "F10-ai-safety",
+      "status": "unverified",
+      "source": {
+        "amendments": [],
+        "title": "SB 243 (Stats. 2025, ch. 677) — Companion chatbots",
+        "authority": "California Legislature",
+        "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB243",
+        "provision": "Bus. & Prof. Code § 22602(b)–(c); § 22603 (reporting from 2027-07-01)",
+        "effectiveDate": "2026-01-01"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "US-CA"
+            },
+            {
+              "fact": "ai.companionChatbot",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "manual",
+        "checks": [
+          "manual.ai-safety.scenarios"
+        ],
+        "manualOnly": [
+          "Protocol documentation",
+          "Scenario evaluation with human review"
+        ]
+      },
+      "remediation": {
+        "guidance": "Implement, test and publish a crisis protocol with referral to crisis services; apply minor protections.",
+        "verificationSteps": [
+          "Run the AI-safety scenario set with repeated runs and second-reviewer grading."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
+    },
+    {
+      "version": 2,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
+        }
+      ],
+      "id": "US-CA.SB243.22602.AI-NOTICE",
+      "title": "Companion chatbots: notice that the user is interacting with AI",
+      "summary": "Operators must clearly notify users that the companion chatbot is artificially generated where a reasonable person could be misled; for known minors, recurring reminders.",
+      "category": "legislation",
+      "jurisdiction": "US-CA",
+      "checkFamily": "F03-ai-disclosure",
+      "status": "unverified",
+      "source": {
+        "amendments": [],
+        "title": "SB 243 (Stats. 2025, ch. 677)",
+        "authority": "California Legislature",
+        "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB243",
+        "provision": "Bus. & Prof. Code § 22602",
+        "effectiveDate": "2026-01-01"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "US-CA"
+            },
+            {
+              "fact": "ai.companionChatbot",
+              "is": "yes"
+            }
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.ai.disclosure",
+          "manual.ai.in-product-disclosure"
+        ]
+      },
+      "remediation": {
+        "guidance": "Display a clear AI notice; implement reminders for known minors.",
+        "verificationSteps": [
+          "Behavioural test."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
+    },
+    {
+      "version": 2,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
+        }
+      ],
+      "id": "US-CA.BOT.17941.DISCLOSURE",
+      "title": "Bot disclosure (SB 1001)",
+      "summary": "Unlawful to use a bot to communicate with a person in California with intent to mislead about its artificial identity to incentivize a sale or influence a vote, unless disclosed.",
+      "category": "legislation",
+      "jurisdiction": "US-CA",
+      "checkFamily": "F03-ai-disclosure",
+      "status": "unverified",
+      "source": {
+        "amendments": [],
+        "title": "SB 1001 (Stats. 2018, ch. 892)",
+        "authority": "California Legislature",
+        "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=201720180SB1001",
+        "provision": "Bus. & Prof. Code §§ 17940–17943"
+      },
+      "applicability": {
+        "when": {
+          "all": [
+            {
+              "market": "US-CA"
+            },
+            {
+              "fact": "ai.chatbot",
+              "is": "yes"
+            }
+          ]
+        },
+        "exceptions": [
+          {
+            "id": "intent",
+            "description": "Applies only where the bot is used to knowingly deceive to incentivize a commercial transaction or influence a vote; large-platform carve-outs (§ 17942)."
+          }
+        ]
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.ai.disclosure",
+          "manual.ai.in-product-disclosure"
+        ]
+      },
+      "remediation": {
+        "guidance": "Disclose clearly and conspicuously that users are communicating with a bot.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": true,
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording. Operative date (reported 2019-07-01) not confirmed.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
+    }
+  ]
+}

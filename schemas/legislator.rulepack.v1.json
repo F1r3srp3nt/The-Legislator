@@ -1,0 +1,668 @@
+{
+  "$id": "https://schemas.legislator.hcg.invalid/legislator.rulepack.v1.json",
+  "title": "legislator.rulepack.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "legislator.rulepack/v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "version": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "pattern": "^(EU|EEA|INTL|HCG|PLATFORM|[A-Z]{2}(-[A-Z0-9]{1,3})?)$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9._-]+$"
+          },
+          "version": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 3
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "legislation",
+              "regulator_guidance",
+              "technical_standard",
+              "contractual_platform",
+              "internal_policy",
+              "recommended_practice"
+            ]
+          },
+          "jurisdiction": {
+            "type": "string",
+            "pattern": "^(EU|EEA|INTL|HCG|PLATFORM|[A-Z]{2}(-[A-Z0-9]{1,3})?)$"
+          },
+          "checkFamily": {
+            "type": "string",
+            "enum": [
+              "F01-privacy-information",
+              "F02-collection-vs-disclosure",
+              "F03-ai-disclosure",
+              "F04-third-party-recipients",
+              "F05-deletion",
+              "F06-storage-exposure",
+              "F07-reviews-testimonials",
+              "F08-cancellation",
+              "F09-trial-renewal",
+              "F10-ai-safety",
+              "X-accessibility",
+              "X-security",
+              "X-ai-governance",
+              "X-payment-security",
+              "X-supply-chain"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "active",
+              "superseded",
+              "suspended",
+              "repealed",
+              "unverified"
+            ]
+          },
+          "statusNote": {
+            "type": "string"
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "authority": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "provision": {
+                "type": "string"
+              },
+              "publicationDate": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "effectiveDate": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "applicationDate": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "amendments": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              "eea": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "incorporated",
+                      "pending",
+                      "not_eea_relevant",
+                      "national_law",
+                      "unknown"
+                    ]
+                  },
+                  "reference": {
+                    "type": "string"
+                  },
+                  "nationalImplementation": {
+                    "type": "string"
+                  },
+                  "effectiveDateNO": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "licensing": {
+                "default": {
+                  "textStorage": "public_domain_or_official"
+                },
+                "type": "object",
+                "properties": {
+                  "textStorage": {
+                    "type": "string",
+                    "enum": [
+                      "public_domain_or_official",
+                      "reference_only",
+                      "customer_supplied"
+                    ]
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "textStorage"
+                ]
+              }
+            },
+            "required": [
+              "title",
+              "authority",
+              "url",
+              "provision"
+            ]
+          },
+          "lastReviewed": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "applicability": {
+            "type": "object",
+            "properties": {
+              "when": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "exceptions": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "when": {
+                      "$ref": "#/$defs/__schema0"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "description"
+                  ]
+                }
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "when"
+            ]
+          },
+          "evaluation": {
+            "type": "object",
+            "properties": {
+              "method": {
+                "type": "string",
+                "enum": [
+                  "automated",
+                  "hybrid",
+                  "manual"
+                ]
+              },
+              "checks": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "requiredEvidence": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "manualOnly": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          "automationLimitations": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "remediation": {
+            "type": "object",
+            "properties": {
+              "guidance": {
+                "type": "string"
+              },
+              "verificationSteps": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "guidance"
+            ]
+          },
+          "consequences": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "administrative_fine",
+                    "civil_penalty",
+                    "statutory_damages",
+                    "refund_restitution",
+                    "injunctive_or_corrective_order",
+                    "contractual",
+                    "criminal",
+                    "other"
+                  ]
+                },
+                "description": {
+                  "type": "string"
+                },
+                "maximum": {
+                  "type": "object",
+                  "properties": {
+                    "amount": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "currency": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "alternative": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "amount",
+                    "currency",
+                    "unit"
+                  ]
+                },
+                "conditions": {
+                  "type": "string"
+                },
+                "sourceUrl": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "provision": {
+                  "type": "string"
+                },
+                "sourceDate": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "verification": {
+                  "type": "string",
+                  "enum": [
+                    "full_text",
+                    "search_excerpt",
+                    "unverified"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "description",
+                "conditions",
+                "sourceUrl",
+                "verification"
+              ]
+            }
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "authoredBy": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "manual_research",
+                  "imported",
+                  "ai_proposed_human_approved"
+                ]
+              },
+              "researchedAt": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "sourcesVerified": {
+                "type": "boolean"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "sourceVerification": {
+                "default": {
+                  "level": "none",
+                  "provisionsChecked": []
+                },
+                "type": "object",
+                "properties": {
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "search_excerpt",
+                      "full_text"
+                    ]
+                  },
+                  "fullTextUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "retrievedAt": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "contentSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "provisionsChecked": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "verifiedBy": {
+                    "type": "string"
+                  },
+                  "verifiedAt": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "notes": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "level"
+                ]
+              }
+            },
+            "required": [
+              "authoredBy",
+              "method",
+              "researchedAt",
+              "sourcesVerified"
+            ]
+          },
+          "revisionHistory": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "date": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "change": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "version",
+                "date",
+                "change",
+                "author"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "title",
+          "summary",
+          "category",
+          "jurisdiction",
+          "checkFamily",
+          "status",
+          "source",
+          "lastReviewed",
+          "applicability",
+          "evaluation",
+          "remediation",
+          "provenance",
+          "revisionHistory"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "title",
+    "jurisdiction",
+    "description",
+    "rules"
+  ],
+  "$defs": {
+    "__schema0": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "all": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            }
+          },
+          "required": [
+            "all"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "any": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            }
+          },
+          "required": [
+            "any"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "required": [
+            "not"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "market": {
+              "type": "string",
+              "pattern": "^(EU|EEA|INTL|HCG|PLATFORM|[A-Z]{2}(-[A-Z0-9]{1,3})?)$"
+            }
+          },
+          "required": [
+            "market"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "establishedIn": {
+              "type": "string",
+              "pattern": "^(EU|EEA|INTL|HCG|PLATFORM|[A-Z]{2}(-[A-Z0-9]{1,3})?)$"
+            }
+          },
+          "required": [
+            "establishedIn"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "fact": {
+              "type": "string"
+            },
+            "is": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "fact",
+            "is"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "fact": {
+              "type": "string"
+            },
+            "includesAny": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "fact",
+            "includesAny"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "always": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "always"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "legislator.rulepack/v1",
+  "id": "platform",
+  "version": "2026.12.1",
+  "title": "App store and platform requirements (contractual)",
+  "jurisdiction": "PLATFORM",
+  "description": "Contractual requirements of distribution platforms. Not law; consequences are contractual (rejection, removal).",
+  "rules": [
+    {
+      "version": 2,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [
+        {
+          "type": "contractual",
+          "description": "App rejection or removal.",
+          "conditions": "Apple review decision.",
+          "sourceUrl": "https://developer.apple.com/app-store/review/guidelines/",
+          "verification": "unverified"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
+        }
+      ],
+      "id": "PLATFORM.APPLE.5-1-1.PRIVACY-AND-ACCOUNT-DELETION",
+      "title": "Apple App Review Guideline 5.1.1 — privacy policy and in-app account deletion",
+      "summary": "Apps must include a privacy policy link; apps supporting account creation must let users initiate account deletion within the app.",
+      "category": "contractual_platform",
+      "jurisdiction": "PLATFORM",
+      "checkFamily": "F05-deletion",
+      "status": "unverified",
+      "source": {
+        "amendments": [],
+        "title": "App Store Review Guidelines",
+        "authority": "Apple",
+        "url": "https://developer.apple.com/app-store/review/guidelines/",
+        "provision": "Guideline 5.1.1(i), 5.1.1(v)"
+      },
+      "applicability": {
+        "when": {
+          "fact": "productTypes",
+          "includesAny": [
+            "ios_app",
+            "macos_app"
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "repo.deletion.signals",
+          "manual.deletion.verification"
+        ]
+      },
+      "remediation": {
+        "guidance": "Provide in-app account deletion and a privacy policy link.",
+        "verificationSteps": [
+          "Simulator or device test (record which)."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Guideline numbering from prior knowledge; not re-verified in this research pass.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
+      }
+    },
+    {
+      "version": 2,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
+        }
+      ],
+      "id": "PLATFORM.GOOGLE-PLAY.USER-DATA",
+      "title": "Google Play User Data policy — privacy policy and account deletion",
+      "summary": "Apps must post a privacy policy and, where accounts can be created, offer account deletion (in-app and web).",
+      "category": "contractual_platform",
+      "jurisdiction": "PLATFORM",
+      "checkFamily": "F05-deletion",
+      "status": "unverified",
+      "source": {
+        "amendments": [],
+        "title": "Google Play Developer Policy — User Data",
+        "authority": "Google",
+        "url": "https://support.google.com/googleplay/android-developer/answer/10144311",
+        "provision": "User Data policy; account deletion requirement"
+      },
+      "applicability": {
+        "when": {
+          "fact": "productTypes",
+          "includesAny": [
+            "android_app"
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "repo.deletion.signals",
+          "manual.deletion.verification"
+        ]
+      },
+      "remediation": {
+        "guidance": "Provide in-app and web account deletion; declare it in the Data safety form.",
+        "verificationSteps": []
+      },
+      "provenance": {
+        "authoredBy": "The Legislator research (M1)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "From prior knowledge; not re-verified in this research pass.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
+      }
+    }
+  ]
+}

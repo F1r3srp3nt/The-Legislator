@@ -1,0 +1,79 @@
+# Desktop app: build, package (unsigned) and run the end-to-end workflow against the PACKAGED app
+# on macOS, Windows and Linux. Packages are uploaded as short-lived CI artifacts; nothing is
+# published as a release.
+name: desktop
+on:
+  # Heavy native jobs run once per change: on pull requests, and on main after merge.
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: false # queue new runs; never discard a native test run midway
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: --mac --arm64
+            exe: out/desktop/mac-arm64/The Legislator.app/Contents/MacOS/The Legislator
+          - os: windows-latest
+            target: --win --x64
+            exe: out/desktop/win-unpacked/The Legislator.exe
+          - os: ubuntu-24.04
+            target: --linux --x64
+            exe: out/desktop/linux-unpacked/the-legislator
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build:desktop
+      - name: Package (unsigned)
+        run: npx electron-builder --config electron-builder.yml ${{ matrix.target }} --publish never
+      - name: End-to-end workflow against the packaged app (macOS/Windows)
+        if: runner.os != 'Linux'
+        env:
+          LEGISLATOR_DESKTOP_EXECUTABLE: ${{ github.workspace }}/${{ matrix.exe }}
+        run: node --disable-warning=ExperimentalWarning e2e/desktop.e2e.ts
+      - name: End-to-end workflow against the packaged app (Linux, virtual display)
+        if: runner.os == 'Linux'
+        env:
+          LEGISLATOR_DESKTOP_EXECUTABLE: ${{ github.workspace }}/${{ matrix.exe }}
+        run: |
+          # Ubuntu 24.04 restricts unprivileged user namespaces, which Chromium's sandbox needs.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          xvfb-run -a -s "-screen 0 1600x1000x24" node --disable-warning=ExperimentalWarning e2e/desktop.e2e.ts
+      - name: Record tested commit
+        if: always()
+        shell: bash
+        run: mkdir -p out/e2e && echo "head ${{ github.event.pull_request.head.sha || github.sha }} (workflow ref ${GITHUB_SHA})" > out/e2e/TESTED_COMMIT.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desktop-screenshots-${{ runner.os }}
+          path: |
+            out/e2e/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-package-${{ runner.os }}
+          path: |
+            out/desktop/*.dmg
+            out/desktop/*.zip
+            out/desktop/*.exe
+            out/desktop/*.AppImage
+          if-no-files-found: warn
+          retention-days: 7
