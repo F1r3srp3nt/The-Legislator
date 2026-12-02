@@ -33,14 +33,21 @@ jobs:
       - run: npm ci
       - run: npm run build:mobile
       - run: npx cap sync ios
+      - name: Build for devices (Release, unsigned — no signing credentials available)
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath ios/build-device CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tail -20
+      - name: Build for the iOS Simulator (Release, unsigned) — for the inspection check
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build-release-sim CODE_SIGNING_ALLOWED=NO build | tail -20
+      - name: Release builds do not enable WebView inspection in their bundled config
+        run: |
+          for f in ios/build-device/Build/Products/Release-iphoneos/App.app/capacitor.config.json ios/build-release-sim/Build/Products/Release-iphonesimulator/App.app/capacitor.config.json; do
+            node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1]));if(c.ios&&c.ios.webContentsDebuggingEnabled===true){console.error("inspection enabled in "+process.argv[1]);process.exit(1)}console.log("ok: "+process.argv[1]+" ios.webContentsDebuggingEnabled="+(c.ios&&c.ios.webContentsDebuggingEnabled))' "$f"
+          done
       - name: Make the WebView inspectable in this CI test build only
-        # Edits the generated copy in ios/App/App (git-ignored), never capacitor.config.json, so
-        # release builds keep Capacitor's default (inspection only in DEBUG builds).
+        # Runs AFTER the Release builds. Edits the generated copy in ios/App/App (git-ignored), never
+        # capacitor.config.json, so only this Debug test build is inspectable.
         run: node -e 'const f="ios/App/App/capacitor.config.json";const c=JSON.parse(require("fs").readFileSync(f));c.ios={...c.ios,webContentsDebuggingEnabled:true};require("fs").writeFileSync(f,JSON.stringify(c,null,2))'
       - name: Build for the iOS Simulator (Debug, unsigned)
         run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO build | tail -40
-      - name: Build for devices (Release, unsigned — no signing credentials available)
-        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath ios/build-device CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tail -20
       - name: Boot a simulator, install and launch
         id: sim
         run: |
@@ -67,6 +74,21 @@ jobs:
           appium --port 4723 --log-level warn > appium.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:4723/status >/dev/null && break; sleep 2; done
           node --disable-warning=ExperimentalWarning e2e/ios.e2e.ts
+      - name: Release build WebView is not inspectable (runtime check)
+        env:
+          UDID: ${{ steps.sim.outputs.udid }}
+          APP: ${{ github.workspace }}/ios/build-release-sim/Build/Products/Release-iphonesimulator/App.app
+        run: |
+          curl -sf http://127.0.0.1:4723/status >/dev/null || (appium --port 4723 --log-level warn >> appium.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4723/status >/dev/null && break; sleep 2; done
+          node --disable-warning=ExperimentalWarning e2e/ios-release-inspection.ts
+      - name: Package the simulator build (runs only in the iOS Simulator; not installable on an iPhone)
+        if: always()
+        run: |
+          mkdir -p out/ios-simulator
+          if [ -d ios/build/Build/Products/Debug-iphonesimulator/App.app ]; then
+            ditto -c -k --keepParent ios/build/Build/Products/Debug-iphonesimulator/App.app "out/ios-simulator/The-Legislator-iOS-Simulator-Debug-NOT-FOR-DEVICES.zip"
+          fi
       - name: Record tested commit
         if: always()
         run: mkdir -p out/e2e && echo "head ${{ github.event.pull_request.head.sha || github.sha }} (workflow ref ${GITHUB_SHA})" > out/e2e/TESTED_COMMIT.txt && cp appium.log out/e2e/ 2>/dev/null || true
@@ -75,4 +97,11 @@ jobs:
         with:
           name: ios-screenshots
           path: out/e2e/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-simulator-app-NOT-FOR-IPHONE
+          path: out/ios-simulator/
+          if-no-files-found: warn
           retention-days: 14

@@ -53,6 +53,15 @@ jobs:
       - name: Build unsigned release APK
         working-directory: android
         run: ./gradlew --no-daemon assembleRelease
+      - name: Release APK does not enable WebView debugging; debug APK does
+        run: |
+          AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          DBG=android/app/build/outputs/apk/debug/app-debug.apk
+          REL=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          "$AAPT2" dump badging "$DBG" | grep -q "application-debuggable" || { echo "control failed: debug APK not debuggable"; exit 1; }
+          if "$AAPT2" dump badging "$REL" | grep -q "application-debuggable"; then echo "release APK is debuggable"; exit 1; fi
+          unzip -p "$REL" assets/capacitor.config.json | node -e 'const c=JSON.parse(require("fs").readFileSync(0));if(c.android&&c.android.webContentsDebuggingEnabled===true){console.error("release config enables WebView debugging");process.exit(1)}'
+          echo "ok: release APK is not debuggable and does not override android.webContentsDebuggingEnabled (Capacitor default = debuggable builds only)"
       - name: Record tested commit
         if: always()
         run: mkdir -p out/e2e && echo "head ${{ github.event.pull_request.head.sha || github.sha }} (workflow ref ${GITHUB_SHA})" > out/e2e/TESTED_COMMIT.txt
