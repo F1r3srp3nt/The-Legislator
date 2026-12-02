@@ -273,14 +273,31 @@ Evidence comes from GitHub Actions runs on this branch. Screenshots are in `docs
 and each folder's `SOURCE.txt` records the exact tested commit and run. A browser preview or a
 passing shared-core test is not counted as evidence for a native app.
 
+**Tested commit: `065c160`** (065c160acc1af256b4a3ee3c13cb8c708139f37a). Later commits change docs and screenshots only. Runs: core 46850616601, desktop 46850616616, android 46850616607, ios 46850616633 (attempt 2; attempt 1 was never picked up by a macOS runner).
+
 | Platform | Source | Compiled | Launched & visually inspected | Vertical workflow tested | Package | Signed | Physical device |
 |---|---|---|---|---|---|---|---|
-| Web dashboard | ✓ | ✓ (`core.yml`) | ✓ local Chromium after the refactor (`web-products.png`, `web-runners.png`, at commit 5f63807) | smoke-tested in the web shell (sign-in, products, runners, role gating); the full workflow runs through the same shared UI on desktop and Android | served by the server | n/a | n/a |
-| macOS | ✓ | ✓ | ✓ packaged `.app`, macOS 25.6 arm64 CI runner (`desktop-macos/`) | ✓ against the packaged app, including the local repository scan, with the Keychain in use | ✓ unsigned `.zip` and `.dmg` (arm64), CI artifact | ✗ no Developer ID / notarization credentials | ✗ CI virtual machine only |
-| Windows | ✓ | ✓ | ✓ packaged app, Windows 10.0.26100 x64 CI runner (`desktop-windows/`) | ✓ against the packaged app, including the local scan, with DPAPI in use | ✓ unsigned NSIS installer and `.zip` (x64), CI artifact | ✗ no Authenticode certificate | ✗ CI virtual machine only |
+| Web dashboard | ✓ | ✓ (`core.yml`) | ✓ local Chromium (`web-products.png`, `web-runners.png` at 5f63807; phone-width sign-in re-checked at bc8e25b, the last app-code change) | smoke-tested in the web shell (sign-in, products, runners, role gating); the full workflow runs through the same shared UI on desktop and mobile | served by the server | n/a | n/a |
+| macOS | ✓ | ✓ arm64 and x64 | ✓ packaged arm64 `.app`, macOS 25.6 CI runner (`desktop-macos/`) | ✓ against the packaged arm64 app, including the local repository scan, with the Keychain in use | ✓ `.dmg` and `.zip`, arm64 and x64 (x64 not launched), CI artifact | ✗ unsigned: no Developer ID, not notarized | ✗ CI virtual machine only |
+| Windows | ✓ | ✓ x64 and arm64 | ✓ packaged x64 app, Windows 10.0.26100 CI runner (`desktop-windows/`) | ✓ against the packaged x64 app (`win-unpacked`), including the local scan, with DPAPI in use | ✓ NSIS installer (x64 + arm64) and a `.zip` per architecture, CI artifact; the installer and the arm64 build were not run | ✗ unsigned: no Authenticode certificate | ✗ CI virtual machine only |
 | Linux (development) | ✓ | ✓ | ✓ packaged, Xvfb (`desktop-linux/`) | ✓ (memory-only tokens: no keyring on the runner) | ✓ unsigned AppImage | n/a | n/a |
-| Android | ✓ | ✓ debug and release (Gradle) | ✓ emulator API 34 (`android/`) | ✓ on the emulator against a local server | ✓ debug APK and **unsigned** release APK, CI artifact | ✗ no upload keystore / Play account | ✗ none available |
-| iOS | ✓ | ✓ simulator (Debug) and device (Release), both **without code signing** | pending (CI run in progress) | pending (CI run in progress) | ✗ no `.ipa`: needs signing | ✗ no Apple distribution certificate or provisioning profile | ✗ none available |
+| Android | ✓ | ✓ debug and release (Gradle) | ✓ emulator API 34, Pixel 6 profile (`android/`) | ✓ on the emulator against a local server | ✓ debug APK (debug key) and **unsigned** release APK, CI artifact | ✗ no upload keystore / Play account | ✗ none available |
+| iOS | ✓ | ✓ Simulator (Debug and Release, ad-hoc "Sign to Run Locally") and device (Release, **unsigned**) | ✓ iPhone 17 Simulator, iOS 26.5 (`ios/`) | ✓ on the Simulator against a local server, attached through Web Inspector (Debug test build) | Simulator `.app` only, CI artifact. **No `.ipa`** | ✗ no Apple certificate or provisioning profile | ✗ none available |
+
+WebView inspection is limited to debug/test builds, and CI checks this on every run:
+- **Android.** The release APK is not debuggable (`aapt2`), while the debug APK is, as a control. The release config does not override `webContentsDebuggingEnabled`.
+- **iOS.** The Release bundles do not set `ios.webContentsDebuggingEnabled`, and the Release configuration does not define `DEBUG`. At runtime the Release Simulator build exposes no WEBVIEW context, while the same harness finds one in the Debug test build.
+
+Every check used **local development authentication** (`/dev/login`, seeded `*.hcg.local`
+identities) and runner `lgr_` tokens. None exercised real HCG Identity, which is not integrated
+pending a verified contract.
+
+iOS history. Runs on 34d62b6 and 61cdd2b failed because CI built the Simulator app with
+`CODE_SIGNING_ALLOWED=NO`, so the app had no entitlements:
+- Web Inspector listed no pages ("Empty page dictionary received").
+- When the native-accessibility fallback tapped Connect, the app reported Keychain error -34018.
+
+Ad-hoc signing the Simulator builds (79b7b36) fixed both. The app source did not change for this.
 
 Not available to this work:
 - physical iPhones, iPads and Android devices
