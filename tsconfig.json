@@ -21,6 +21,7 @@
     "noEmit": true
   },
   "include": [
+    "e2e",
     "src",
     "test",
     "scripts",

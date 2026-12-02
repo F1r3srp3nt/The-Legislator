@@ -308,7 +308,7 @@ export function createApp(config: Config): App {
     const map: Record<string, [string, string]> = {
       '/': [join(WEB_SRC_DIR, 'index.html'), 'text/html; charset=utf-8'],
       '/app.js': [join(WEB_DIR, 'app.js'), 'text/javascript; charset=utf-8'],
-      '/app.css': [join(WEB_SRC_DIR, 'app.css'), 'text/css; charset=utf-8'],
+      '/app.css': [join(WEB_DIR, 'app.css'), 'text/css; charset=utf-8'],
     };
     const entry = map[url.pathname] ?? (extname(url.pathname) ? undefined : map['/']);
     if (!entry || !existsSync(entry[0])) {

@@ -1,16 +1,24 @@
 /**
- * The Legislator ★ dashboard — a dependency-free SPA over the documented JSON API.
- * All data is rendered via textContent (never innerHTML) because findings and
- * evidence contain content from untrusted scanned targets.
+ * The Legislator ★ client UI — one dependency-free interface shared by the web dashboard, the
+ * desktop app (macOS, Windows) and the mobile app (iOS, Android). Platform differences
+ * (transport, credential storage, folder selection, local runner, report sharing) live behind
+ * the Platform adapter; the compliance engine stays on the server and in runners.
+ *
+ * All data is rendered via textContent (never innerHTML) because findings and evidence contain
+ * content from untrusted scanned targets.
  */
+import type { Platform, LocalRunnerStatus } from './platform.ts';
 
 type Json = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
+let P: Platform;
 const state = {
-  token: sessionStorage.getItem('lgt') ?? '',
-  org: sessionStorage.getItem('org') ?? '',
+  signedIn: false,
+  org: '',
   me: null as Json,
   meta: null as Json,
+  menuOpen: false,
+  metaError: '',
 };
 
 // ------------------------------------------------------------------ DOM helpers
@@ -68,31 +76,41 @@ class ApiError extends Error {
   }
 }
 async function api(method: string, path: string, body?: unknown): Promise<Json> {
-  const headers: Record<string, string> = {};
-  if (state.token) headers.authorization = `Bearer ${state.token}`;
-  if (state.org) headers['x-legislator-org'] = state.org;
-  if (body !== undefined) headers['content-type'] = 'application/json';
-  const r = await fetch(`/api/v1${path}`, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined });
-  const isJson = (r.headers.get('content-type') ?? '').includes('json');
-  const data = isJson ? await r.json() : await r.text();
+  const r = await P.request(method, `/api/v1${path}`, body);
   if (r.status === 401) {
-    logout();
+    await logout();
     throw new ApiError(401, 'Session expired');
   }
-  if (!r.ok) throw new ApiError(r.status, data?.error?.message ?? `HTTP ${r.status}`);
-  return data;
+  if (r.status < 200 || r.status >= 300) throw new ApiError(r.status, r.data?.error?.message ?? `HTTP ${r.status}`);
+  return r.data;
 }
-async function download(path: string, filename: string) {
-  const r = await fetch(`/api/v1${path}`, { headers: { authorization: `Bearer ${state.token}`, 'x-legislator-org': state.org } });
-  const blob = await r.blob();
-  const a = h('a', { download: filename }) as HTMLAnchorElement;
-  a.href = URL.createObjectURL(blob);
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+async function publicApi(method: string, path: string, body?: unknown): Promise<Json> {
+  const r = await P.requestPublic(method, `/api/v1${path}`, body);
+  if (r.status < 200 || r.status >= 300) throw new ApiError(r.status, r.data?.error?.message ?? `HTTP ${r.status}`);
+  return r.data;
 }
-function logout() {
-  sessionStorage.clear();
-  state.token = '';
+/** Exports a report: download (web), save dialog (desktop) or share sheet (mobile). */
+function toast(node: HTMLElement) {
+  let t = document.getElementById('toast');
+  if (!t) document.body.append((t = h('div', { id: 'toast', role: 'status', 'aria-live': 'polite' })));
+  t.replaceChildren(node);
+  window.setTimeout(() => t!.replaceChildren(), 6000);
+}
+async function exportReport(path: string, filename: string, status: HTMLElement = h('div')) {
+  if (!status.isConnected) status = h('div');
+  const show = (n: HTMLElement) => (status.isConnected ? status.replaceChildren(n) : toast(n));
+  try {
+    const data = await api('GET', path);
+    const json = filename.endsWith('.json');
+    const out = await P.exportReport(filename, json ? 'application/json' : 'text/html', json ? JSON.stringify(data, null, 2) : String(data));
+    show(h('span', { class: 'small muted', role: 'status' }, out === 'cancelled' ? 'Export cancelled' : `Report ${out}: ${filename}`));
+  } catch (e) {
+    show(errorBox(e));
+  }
+}
+async function logout() {
+  await P.signOut();
+  state.signedIn = false;
   state.org = '';
   state.me = null;
   location.hash = '#/login';
@@ -105,34 +123,51 @@ const NAV: Array<[string, string]> = [
   ['#/findings', 'Findings & evidence'],
   ['#/review', 'Human review queue'],
   ['#/remediation', 'Remediation & retesting'],
+  ['#/runners', 'Runners'],
   ['#/coverage', 'Standards & jurisdictions'],
   ['#/changes', 'Regulatory changes'],
   ['#/audit', 'Audit history & exports'],
 ];
+const isDevAuth = () => state.meta?.authMode === 'local-dev';
+function devBanner() {
+  return isDevAuth() && h('div', { class: 'devbanner', role: 'note' }, 'Development sign-in — not for production. HCG Identity is not connected.');
+}
 function layout(content: HTMLElement): HTMLElement {
   const hash = location.hash || '#/products';
+  const nav = P.desktop ? [...NAV.slice(0, 5), ['#/computer', 'This computer'] as [string, string], ...NAV.slice(5)] : NAV;
+  const toggle = () => {
+    state.menuOpen = !state.menuOpen;
+    document.querySelector('.shell')?.classList.toggle('menu-open', state.menuOpen);
+  };
   return h(
     'div',
-    { class: 'shell' },
+    { class: `shell platform-${P.kind}${state.menuOpen ? ' menu-open' : ''}` },
+    h(
+      'header',
+      { class: 'topbar' },
+      h('button', { class: 'menu-btn', 'aria-label': 'Menu', 'aria-expanded': String(state.menuOpen), onclick: toggle }, '☰'),
+      h('div', { class: 'brand' }, STAR(), h('span', {}, 'The Legislator ★')),
+    ),
     h(
       'aside',
       {},
       h('div', { class: 'brand' }, STAR(), h('span', {}, 'The Legislator ★')),
       h('div', { class: 'endorse' }, 'a Hakmi Capital Group production'),
-      h('nav', { 'aria-label': 'Main' }, NAV.map(([href, label]) => h('a', { href, class: hash.startsWith(href) ? 'active' : '', 'aria-current': hash.startsWith(href) ? 'page' : undefined }, label))),
+      h('nav', { 'aria-label': 'Main' }, nav.map(([href, label]) => h('a', { href, class: hash.startsWith(href) ? 'active' : '', 'aria-current': hash.startsWith(href) ? 'page' : undefined, onclick: () => { state.menuOpen = false; } }, label))),
       state.me &&
         h(
           'div',
           { class: 'who' },
           h('div', {}, state.me.user.email),
           state.me.organizations.length > 1
-            ? h('select', { 'aria-label': 'Organization', onchange: (e: Event) => { state.org = (e.target as HTMLSelectElement).value; sessionStorage.setItem('org', state.org); render(); } }, state.me.organizations.map((o: Json) => h('option', { value: o.orgId, selected: o.orgId === state.org ? 'selected' : undefined }, `${o.orgName} (${o.role})`)))
+            ? h('select', { 'aria-label': 'Organization', onchange: async (e: Event) => { state.org = (e.target as HTMLSelectElement).value; await P.setOrganization(state.org); render(); } }, state.me.organizations.map((o: Json) => h('option', { value: o.orgId, selected: o.orgId === state.org ? 'selected' : undefined }, `${o.orgName} (${o.role})`)))
             : h('div', {}, `${state.me.organizations[0]?.orgName ?? ''} · ${state.me.role}`),
           h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { onclick: logout }, 'Sign out')),
-          state.meta?.authMode === 'local-dev' && h('p', { class: 'small' }, 'Local development authentication'),
+          h('p', { class: 'small muted' }, `${P.label} · credentials: ${P.credentialStore}`),
+          isDevAuth() && h('p', { class: 'small devtag' }, 'Development sign-in'),
         ),
     ),
-    h('main', { id: 'main' }, content),
+    h('main', { id: 'main' }, devBanner(), content),
   );
 }
 
@@ -167,29 +202,69 @@ function formJson(form: HTMLFormElement): Record<string, string> {
 
 // ------------------------------------------------------------------ screens
 async function loginScreen() {
-  const users = await api('GET', '/dev/users').catch(() => []);
   const msg = h('div');
+  const users: Json[] = state.meta ? await publicApi('GET', '/dev/users').catch(() => []) : [];
+  const current = await P.serverUrl();
+  const serverForm =
+    P.needsServerUrl &&
+    h(
+      'form',
+      {
+        class: 'card',
+        onsubmit: async (e: Event) => {
+          e.preventDefault();
+          try {
+            await P.setServerUrl(formJson(e.target as HTMLFormElement).server);
+            state.meta = null;
+            render();
+          } catch (err) {
+            msg.replaceChildren(errorBox(err));
+          }
+        },
+      },
+      h('label', { for: 'srv' }, 'Legislator server'),
+      h('div', { class: 'row' }, h('input', { id: 'srv', name: 'server', value: current, placeholder: 'https://legislator.example', required: 'required', inputmode: 'url', autocomplete: 'url' }), h('button', { type: 'submit' }, 'Connect')),
+      h('p', { class: 'small muted' }, 'HTTPS is required. Plain HTTP is accepted only for local development hosts (localhost, 127.0.0.1, Android emulator 10.0.2.2).'),
+    );
   const pick = async (email: string) => {
     try {
-      const r = await api('POST', '/dev/login', { email });
-      state.token = r.token;
-      sessionStorage.setItem('lgt', r.token);
+      await P.signInDevelopment(email);
+      state.signedIn = true;
       state.me = await api('GET', '/me');
       state.org = state.me.organizations[0]?.orgId ?? '';
-      sessionStorage.setItem('org', state.org);
+      await P.setOrganization(state.org);
       location.hash = '#/products';
+      render();
     } catch (e) {
       msg.replaceChildren(errorBox(e));
     }
   };
+  const devAvailable = state.meta?.authMode === 'local-dev';
   return h(
     'div',
     { class: 'login card' },
     h('div', { class: 'brand' }, STAR(), h('span', {}, 'The Legislator ★')),
     h('div', { class: 'endorse' }, 'a Hakmi Capital Group production'),
-    h('p', { class: 'notice' }, 'Local development sign-in. HCG Identity integration is planned and not yet connected; no production identities are used.'),
+    h('p', { class: 'small muted' }, `${P.label} · credentials stored in ${P.credentialStore}`),
+    serverForm,
     msg,
-    h('table', {}, h('tbody', {}, users.map((u: Json) => h('tr', {}, h('td', {}, u.email), h('td', {}, u.role), h('td', { class: 'muted' }, u.org), h('td', {}, h('button', { onclick: () => pick(u.email) }, 'Sign in')))))),
+    !state.meta && h('p', { class: 'muted' }, P.needsServerUrl ? 'Connect to a Legislator server to continue.' : 'Server unavailable.'),
+    state.metaError && errorBox(new Error(`Could not reach the server: ${state.metaError}`)),
+    state.meta &&
+      h(
+        'div',
+        {},
+        h('h2', {}, 'Sign in'),
+        h('button', { disabled: 'disabled', title: 'Pending verified HCG Identity contracts' }, 'Sign in with HCG Identity (planned — not yet connected)'),
+        devAvailable
+          ? h(
+              'div',
+              { class: 'devzone' },
+              h('div', { class: 'devbanner', role: 'note' }, 'Development sign-in — not for production. Seeded local identities only; the server refuses this in production mode.'),
+              h('table', {}, h('tbody', {}, users.map((u: Json) => h('tr', {}, h('td', {}, u.email), h('td', {}, u.role), h('td', { class: 'muted' }, u.org), h('td', {}, h('button', { onclick: () => pick(u.email), 'data-email': u.email }, 'Sign in')))))),
+            )
+          : h('p', { class: 'muted' }, 'This server does not offer development sign-in, and HCG Identity is not yet integrated.'),
+      ),
   );
 }
 
@@ -336,10 +411,37 @@ function assessmentsTable(list: Json[]) {
   return h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Assessment'), h('th', {}, 'Status'), h('th', {}, 'Environment / build'), h('th', {}, 'Coverage'), h('th', {}, 'Created'))), h('tbody', {}, list.map((a) => h('tr', {}, h('td', {}, h('a', { href: `#/assessments/${a.id}` }, a.id), a.reassessmentEligible && h('div', {}, pill('r-inconclusive', 'eligible for reassessment'))), h('td', {}, a.status), h('td', {}, `${a.environment} · ${a.build.ref || '—'} ${a.build.commit ? a.build.commit.slice(0, 10) : ''}`), h('td', {}, a.coverage ? coverageBar(a.coverage.totals) : '—'), h('td', {}, fmt(a.createdAt))))));
 }
 
+function runnerLabel(r: Json): string {
+  if (!r) return 'not yet assigned';
+  const pa = r.platform && r.arch ? `${r.platform}/${r.arch}` : r.platform;
+  const where = [r.kind, pa, r.version && `v${r.version}`, r.label && r.label !== pa && !String(r.name).includes(r.label) ? r.label : ''].filter(Boolean).join(' · ');
+  return `${r.name} (${where})`;
+}
+function mobileScanNotice() {
+  return (P.kind === 'ios' || P.kind === 'android') && h('p', { class: 'notice' }, 'Scans run on a server or desktop runner, not on this phone. You can close the app; the assessment continues on the runner and its progress is here when you return.');
+}
+
 async function assessSetupScreen(productId: string) {
-  const p = await api('GET', `/products/${productId}`);
+  const [p, runners] = await Promise.all([api('GET', `/products/${productId}`), api('GET', '/runners')]);
+  const local = P.desktop ? await P.desktop.runnerStatus() : null;
+  const usable = runners.filter((r: Json) => !r.revoked);
   const msg = h('div');
-  const caps = state.meta.capabilities;
+  const repoInput = h('input', { id: 'repo', name: 'repo' }) as HTMLInputElement;
+  const repoHint = h('span', { class: 'small muted' });
+  const pickBtn = P.desktop && h('button', { type: 'button', onclick: async () => { const dir = await P.desktop!.pickRepository(); if (dir) { repoInput.value = dir; runnerSelect.value = local?.runnerId ?? runnerSelect.value; syncRunner(); } } }, 'Choose folder…');
+  const defaultRunner = local?.runnerId && usable.some((r: Json) => r.id === local.runnerId) ? local.runnerId : usable[0]?.id;
+  const runnerSelect = h('select', { id: 'runner', name: 'runnerId', onchange: () => syncRunner() }, usable.map((r: Json) => h('option', { value: r.id, selected: r.id === defaultRunner ? 'selected' : undefined }, `${r.name} — ${r.kind}${r.online ? '' : ' (offline)'}${local?.runnerId === r.id ? ' · this computer' : ''}`))) as HTMLSelectElement;
+  const runnerInfo = h('div', { class: 'small muted' });
+  const privateBox = h('label', {}, h('input', { type: 'checkbox', name: 'allowPrivate', style: 'width:auto' }), ' Allow private-network targets (development fixtures only)');
+  function syncRunner() {
+    const r = usable.find((x: Json) => x.id === runnerSelect.value);
+    const repoOk = !!r?.capabilities?.repository;
+    repoInput.disabled = !repoOk;
+    repoHint.textContent = !r ? '' : repoOk ? (r.kind === 'embedded' ? '(must be under the server’s configured roots)' : '(must be under the runner’s allowed folders)') : '(this runner does not inspect repositories)';
+    privateBox.style.display = r?.capabilities?.privateTargets ? '' : 'none';
+    runnerInfo.replaceChildren(r ? `${runnerLabel(r)} · ${r.online ? 'online' : 'offline — the job waits until it connects'} · capabilities: ${Object.entries(r.capabilities ?? {}).filter(([, v]) => v).map(([k]) => k).join(', ')}` : 'No runner available. Register a runner (desktop app or CLI) or enable the server runner.');
+  }
+  syncRunner();
   return h(
     'form',
     {
@@ -350,9 +452,9 @@ async function assessSetupScreen(productId: string) {
           const scope: Json = { environment: f.environment, build: { ref: f.buildRef, commit: f.commit, artifact: '' }, budget: { maxPages: Number(f.maxPages), maxDurationMs: Number(f.maxSeconds) * 1000 }, allowPrivateNetwork: f.allowPrivate === 'on' };
           const urls = f.urls.split(/\s+/).filter(Boolean);
           if (urls.length) scope.website = { startUrls: urls, allowedHosts: f.hosts.split(/[\s,]+/).filter(Boolean), respectRobots: f.robots === 'on', exposureProbes: f.probes === 'on' };
-          if (f.repo.trim()) scope.repository = { path: f.repo.trim() };
+          if (f.repo?.trim()) scope.repository = { path: f.repo.trim() };
           scope.storage = f.storage.trim() ? JSON.parse(f.storage) : [];
-          const a = await api('POST', '/assessments', { productId, scope });
+          const a = await api('POST', '/assessments', { productId, scope, runnerId: runnerSelect.value || 'embedded' });
           location.hash = `#/assessments/${a.id}`;
         } catch (err) {
           msg.replaceChildren(errorBox(err));
@@ -360,18 +462,21 @@ async function assessSetupScreen(productId: string) {
       },
     },
     h('h1', {}, `Assessment setup — ${p.name}`),
-    h('p', { class: 'notice' }, 'Only scan targets you are authorized to test. The crawler stays within the hosts listed below, refuses private network addresses unless this deployment permits them, never executes page scripts, and treats all scanned content as untrusted data.'),
+    h('p', { class: 'notice' }, 'Only scan targets you are authorized to test. The crawler stays within the hosts listed below, refuses private network addresses unless the runner permits them, never executes page scripts, and treats all scanned content as untrusted data.'),
+    mobileScanNotice(),
     msg,
     h('div', { class: 'grid2' },
       h('div', { class: 'card' },
+        h('h2', {}, 'Runner'),
+        h('label', { for: 'runner' }, 'Where the scan runs'), runnerSelect, runnerInfo,
         h('h2', {}, 'Scope'),
-        h('label', { for: 'urls' }, 'Website start URLs (space separated)'), h('textarea', { id: 'urls', name: 'urls', style: 'min-height:60px' }),
+        h('label', { for: 'urls' }, 'Website start URLs (space separated)'), h('textarea', { id: 'urls', name: 'urls', style: 'min-height:60px', inputmode: 'url' }),
         h('label', { for: 'hosts' }, 'Allowed hosts (defaults to start URL hosts)'), h('input', { id: 'hosts', name: 'hosts' }),
         h('label', {}, h('input', { type: 'checkbox', name: 'robots', checked: 'checked', style: 'width:auto' }), ' Respect robots.txt'),
         h('label', {}, h('input', { type: 'checkbox', name: 'probes', checked: 'checked', style: 'width:auto' }), ' Probe well-known sensitive paths (/.env, /.git/HEAD, …; bodies never stored)'),
-        h('label', { for: 'repo' }, `Repository path ${caps.repositoryInspection ? '(must be under the configured roots)' : '(disabled: LEGISLATOR_REPO_ROOTS not configured)'}`), h('input', { id: 'repo', name: 'repo', disabled: caps.repositoryInspection ? undefined : 'disabled' }),
+        h('label', { for: 'repo' }, 'Repository path ', repoHint), h('div', { class: 'row' }, repoInput, pickBtn),
         h('label', { for: 'storage' }, 'Storage targets (JSON array of {name, endpoint, intendedVisibility, expectedPublicContent, protectedKeys})'), h('textarea', { id: 'storage', name: 'storage', placeholder: '[{"name":"assets","endpoint":"https://bucket.s3.eu-north-1.amazonaws.com/","intendedVisibility":"public","expectedPublicContent":["image/*"]}]' }),
-        caps.privateTargets && h('label', {}, h('input', { type: 'checkbox', name: 'allowPrivate', style: 'width:auto' }), ' Allow private-network targets (development fixtures only)'),
+        privateBox,
       ),
       h('div', { class: 'card' },
         h('h2', {}, 'Environment, build and budget'),
@@ -381,18 +486,34 @@ async function assessSetupScreen(productId: string) {
         h('label', { for: 'mp' }, 'Max pages'), h('input', { id: 'mp', name: 'maxPages', type: 'number', value: '25', min: '1', max: '500' }),
         h('label', { for: 'ms' }, 'Max duration (seconds)'), h('input', { id: 'ms', name: 'maxSeconds', type: 'number', value: '120', min: '1', max: '1800' }),
         h('p', { class: 'small muted' }, 'The assessment pins the currently active rule versions. Later rule changes never rewrite this assessment; they make it eligible for reassessment.'),
-        h('button', { class: 'primary', type: 'submit' }, 'Create and run assessment'),
+        h('button', { class: 'primary', type: 'submit', id: 'create-assessment' }, 'Request assessment'),
       ),
     ),
   );
 }
 
 let pollTimer: number | undefined;
+function progressView(a: Json) {
+  const pr = a.progress ?? {};
+  const phase = pr.phase === 'waiting_for_runner' ? 'Waiting for the runner to claim this job' : (pr.phase ?? a.status);
+  return h(
+    'div',
+    { class: 'card', id: 'progress' },
+    h('h2', {}, 'Scan progress'),
+    h('div', { class: 'row' }, h('span', { class: 'spinner', 'aria-hidden': 'true' }), h('strong', {}, phase)),
+    pr.detail && h('p', { class: 'small' }, pr.detail),
+    pr.pagesFetched !== undefined && h('p', { class: 'small muted' }, `Pages fetched: ${pr.pagesFetched}`),
+    a.cancelRequested && h('p', { class: 'small' }, 'Cancellation requested — the runner stops at its next checkpoint.'),
+  );
+}
 async function assessmentScreen(id: string) {
-  const a = await api('GET', `/assessments/${id}`);
+  const [a, runners] = await Promise.all([api('GET', `/assessments/${id}`), api('GET', '/runners').catch(() => [])]);
   const active = ['queued', 'running'].includes(a.status);
   if (active) pollTimer = window.setTimeout(() => location.hash.endsWith(id) && render(), 1000);
   const [findings, observations] = active ? [[], []] : await Promise.all([api('GET', `/findings?assessmentId=${id}`), api('GET', `/assessments/${id}/observations`)]);
+  const exportStatus = h('div');
+  const requested = runners.find((r: Json) => r.id === a.runnerTarget);
+  const target = requested ? `${requested.name} — ${requested.kind}${requested.revoked ? ' (revoked)' : ''}` : a.runnerTarget === 'embedded' ? 'Server runner (embedded)' : `runner ${a.runnerTarget}`;
   return h(
     'div',
     {},
@@ -402,13 +523,20 @@ async function assessmentScreen(id: string) {
       h('span', { class: 'muted' }, `${a.environment} · build ${a.build.ref || '—'} ${a.build.commit || ''} · ${a.rulePins} pinned rule versions`),
       active && h('button', { class: 'danger', onclick: async () => { await api('POST', `/assessments/${id}/cancel`); render(); } }, 'Cancel scan'),
       !active && h('button', { onclick: async () => { await api('POST', `/assessments/${id}/run`); render(); } }, 'Re-run'),
-      !active && h('button', { onclick: () => download(`/assessments/${id}/report.json`, `${id}.report.json`) }, 'Export JSON'),
-      !active && h('button', { onclick: () => download(`/assessments/${id}/report.html`, `${id}.report.html`) }, 'Export HTML'),
+      !active && h('button', { onclick: () => exportReport(`/assessments/${id}/report.json`, `${id}.report.json`, exportStatus) }, P.kind === 'ios' || P.kind === 'android' ? 'Share JSON' : 'Export JSON'),
+      !active && h('button', { onclick: () => exportReport(`/assessments/${id}/report.html`, `${id}.report.html`, exportStatus) }, P.kind === 'ios' || P.kind === 'android' ? 'Share HTML' : 'Export HTML'),
     ),
+    exportStatus,
+    h('dl', { class: 'facts', id: 'runner-facts' },
+      h('dt', {}, 'Environment'), h('dd', {}, a.environment),
+      h('dt', {}, 'Requested runner'), h('dd', {}, target),
+      h('dt', {}, 'Performed by'), h('dd', {}, a.runner ? runnerLabel(a.runner) : active ? 'not yet claimed' : 'not recorded'),
+    ),
+    active && mobileScanNotice(),
     a.reassessmentEligible && h('p', { class: 'notice' }, `Eligible for reassessment: ${a.reassessmentReason}`),
     a.error && errorBox(new Error(a.error)),
-    active && h('div', { class: 'card' }, h('h2', {}, 'Scan progress'), h('pre', {}, JSON.stringify(a.progress, null, 2))),
-    a.scan && h('div', { class: 'card' }, h('h2', {}, 'Scan summary'), h('pre', {}, JSON.stringify(a.scan, null, 2))),
+    active && progressView(a),
+    a.scan && h('details', { class: 'card' }, h('summary', {}, 'Scan summary'), h('pre', {}, JSON.stringify(a.scan, null, 2))),
     h('h2', {}, 'Coverage'),
     coverageTable(a.coverage),
     !active && h('h2', {}, `Findings (${findings.length})`),
@@ -610,7 +738,7 @@ async function auditScreen() {
     {},
     h('h1', {}, 'Audit history & exports'),
     h('h2', {}, 'Reports'),
-    h('table', {}, h('tbody', {}, assessments.filter((a: Json) => a.status === 'completed').map((a: Json) => h('tr', {}, h('td', {}, h('a', { href: `#/assessments/${a.id}` }, a.id)), h('td', {}, `${a.build.ref || '—'} ${a.build.commit ? a.build.commit.slice(0, 10) : ''}`), h('td', {}, fmt(a.finishedAt)), h('td', {}, h('button', { onclick: () => download(`/assessments/${a.id}/report.json`, `${a.id}.report.json`) }, 'JSON (legislator.report/v1)'), ' ', h('button', { onclick: () => download(`/assessments/${a.id}/report.html`, `${a.id}.report.html`) }, 'HTML')))))),
+    h('table', {}, h('tbody', {}, assessments.filter((a: Json) => a.status === 'completed').map((a: Json) => h('tr', {}, h('td', {}, h('a', { href: `#/assessments/${a.id}` }, a.id)), h('td', {}, `${a.build.ref || '—'} ${a.build.commit ? a.build.commit.slice(0, 10) : ''}`), h('td', {}, fmt(a.finishedAt)), h('td', {}, h('button', { onclick: () => exportReport(`/assessments/${a.id}/report.json`, `${a.id}.report.json`) }, 'JSON (legislator.report/v1)'), ' ', h('button', { onclick: () => exportReport(`/assessments/${a.id}/report.html`, `${a.id}.report.html`) }, 'HTML')))))),
     h('h2', {}, 'Audit log'),
     log.error ? errorBox(log.error) : h('div', {},
       h('p', {}, pill(log.verification.ok ? 'r-passed' : 'r-failed', log.verification.ok ? 'hash chain verified' : `hash chain broken at ${log.verification.brokenAt}`), ` ${log.verification.entries} entries`),
@@ -629,28 +757,160 @@ async function gateScreen(productId: string) {
   return h('div', {}, h('h1', {}, `Release gate — ${p.name}`), h('p', { class: 'muted' }, 'Release assessments attach to an exact build. HCG systems can call GET /api/v1/products/:id/release-gate?ref=…&commit=… and configure which verified findings block a release.'), h('h2', {}, 'Policy'), h('pre', {}, JSON.stringify(p.gatePolicy, null, 2)), check, exc, out);
 }
 
+function can(perm: string): boolean {
+  return !!state.meta?.permissions?.[state.me?.role]?.includes(perm);
+}
+
+async function runnersScreen() {
+  const runners = await api('GET', '/runners');
+  const msg = h('div');
+  const register =
+    can('runner:manage') &&
+    h(
+      'form',
+      {
+        class: 'card',
+        onsubmit: async (e: Event) => {
+          e.preventDefault();
+          const f = formJson(e.target as HTMLFormElement);
+          try {
+            const r = await api('POST', '/runners', { name: f.name, kind: 'standalone', label: f.label, capabilities: { website: true, storage: true, repository: f.repository === 'on', privateTargets: false } });
+            msg.replaceChildren(h('div', { class: 'card' }, h('h3', {}, `Runner ${r.runner.name} registered`), h('p', { class: 'notice' }, r.note), h('p', {}, 'Token (shown once — put it in a secret manager and start the runner with LEGISLATOR_RUNNER_TOKEN):'), h('pre', { class: 'token' }, r.token)));
+          } catch (err) {
+            msg.replaceChildren(errorBox(err));
+          }
+        },
+      },
+      h('h2', {}, 'Register a standalone runner'),
+      h('p', { class: 'small muted' }, 'Standalone runners run the CLI (`legislator runner`) on a server or CI machine. They need only outbound HTTPS to this server.'),
+      h('label', { for: 'rn' }, 'Name'), h('input', { id: 'rn', name: 'name', required: 'required', minlength: '2' }),
+      h('label', { for: 'rl' }, 'Label (location / environment)'), h('input', { id: 'rl', name: 'label' }),
+      h('label', {}, h('input', { type: 'checkbox', name: 'repository', style: 'width:auto' }), ' May inspect repositories (within the runner’s own --allow-root folders)'),
+      h('button', { type: 'submit' }, 'Register runner'),
+    );
+  return h(
+    'div',
+    {},
+    h('h1', {}, 'Runners'),
+    h('p', { class: 'muted' }, 'Runners execute scans and send redacted inputs to this server for evaluation with the pinned rules. The server runner, standalone CLI runners and desktop apps all use the same versioned job contracts (legislator.runner-job/v1, legislator.runner-result/v1).'),
+    (P.kind === 'ios' || P.kind === 'android') && h('p', { class: 'notice' }, 'Phones are not runners: iOS and Android suspend background apps, so continuous monitoring and heavy scans run on a desktop or server runner.'),
+    msg,
+    h('table', { id: 'runners' }, h('thead', {}, h('tr', {}, h('th', {}, 'Runner'), h('th', {}, 'Kind'), h('th', {}, 'Platform'), h('th', {}, 'Capabilities'), h('th', {}, 'Status'), h('th', {}, ''))),
+      h('tbody', {}, runners.map((r: Json) => h('tr', {},
+        h('td', {}, r.name, r.label && h('div', { class: 'small muted' }, r.label)),
+        h('td', {}, r.kind),
+        h('td', {}, [r.platform, r.arch].filter(Boolean).join('/') || '—', r.version && h('div', { class: 'small muted' }, `v${r.version}`)),
+        h('td', { class: 'small' }, Object.entries(r.capabilities ?? {}).filter(([, v]) => v).map(([k]) => k).join(', ')),
+        h('td', {}, r.revoked ? pill('r-failed', 'revoked') : r.online ? pill('r-passed', 'online') : pill('r-not_tested', 'offline'), r.lastSeenAt && h('div', { class: 'small muted' }, `seen ${fmt(r.lastSeenAt)}`)),
+        h('td', {}, can('runner:manage') && r.kind !== 'embedded' && !r.revoked && h('button', { class: 'danger', onclick: async () => { try { await api('DELETE', `/runners/${r.id}`); render(); } catch (err) { msg.replaceChildren(errorBox(err)); } } }, 'Revoke')),
+      )))),
+    register,
+  );
+}
+
+/** Desktop only: local folders, this computer's runner, and a local repository scan. */
+async function computerScreen() {
+  const d = P.desktop;
+  if (!d) return h('div', {}, h('h1', {}, 'This computer'), h('p', { class: 'muted' }, 'Local folders and scans are available in the desktop app (macOS, Windows).'));
+  const st: LocalRunnerStatus = await d.runnerStatus();
+  if (st.running || st.currentJob) pollTimer = window.setTimeout(() => location.hash === '#/computer' && render(), 1500);
+  const products = await api('GET', '/products');
+  const msg = h('div');
+  const guard = (fn: () => Promise<unknown>) => async () => {
+    try {
+      await fn();
+      render();
+    } catch (e) {
+      msg.replaceChildren(errorBox(e));
+    }
+  };
+  const scanForm = h(
+    'form',
+    {
+      class: 'card',
+      id: 'local-scan',
+      onsubmit: async (e: Event) => {
+        e.preventDefault();
+        const f = formJson(e.target as HTMLFormElement);
+        try {
+          if (!st.runnerId || !st.running) throw new Error('Enable this computer as a runner first.');
+          const a = await api('POST', '/assessments', { productId: f.product, runnerId: st.runnerId, scope: { environment: f.environment, build: { ref: '', commit: '', artifact: '' }, repository: { path: f.root }, storage: [], budget: { maxPages: 1, maxDurationMs: 300_000 }, allowPrivateNetwork: false } });
+          location.hash = `#/assessments/${a.id}`;
+        } catch (err) {
+          msg.replaceChildren(errorBox(err));
+        }
+      },
+    },
+    h('h2', {}, 'Scan a local repository'),
+    h('p', { class: 'small muted' }, 'Runs the supported repository checks on this computer: third-party SDK inventory, AI SDK inventory, declared app permissions (Android/iOS manifests) and data-deletion signals. Only redacted, structured inspection results are sent to the server for evaluation; source files are not uploaded.'),
+    h('label', { for: 'lp' }, 'Product'), h('select', { id: 'lp', name: 'product', required: 'required' }, products.map((p: Json) => h('option', { value: p.id }, p.name))),
+    h('label', { for: 'lr' }, 'Folder'), h('select', { id: 'lr', name: 'root', required: 'required' }, st.allowedRoots.map((r) => h('option', { value: r }, r))),
+    h('label', { for: 'le' }, 'Environment'), h('select', { id: 'le', name: 'environment' }, ['development', 'test', 'staging', 'production'].map((x) => h('option', { value: x }, x))),
+    h('button', { class: 'primary', type: 'submit', disabled: st.allowedRoots.length && st.running && products.length ? undefined : 'disabled' }, 'Scan on this computer'),
+  );
+  return h(
+    'div',
+    {},
+    h('h1', {}, 'This computer'),
+    h('p', { class: 'muted' }, `${d.platformName} · runner token stored in ${st.credentialStore}`),
+    msg,
+    h('div', { class: 'grid2' },
+      h('div', { class: 'card' },
+        h('h2', {}, 'Permitted folders'),
+        h('p', { class: 'small muted' }, 'The local runner can read only folders you choose here, enforced on this computer regardless of what the server requests. Choosing a folder does not upload it.'),
+        st.allowedRoots.length ? h('ul', { id: 'roots' }, st.allowedRoots.map((r) => h('li', {}, h('code', {}, r), ' ', h('button', { onclick: guard(() => d.removeRoot(r)) }, 'Remove')))) : h('p', { class: 'muted' }, 'No folders permitted yet.'),
+        h('button', { id: 'add-folder', onclick: guard(() => d.pickRepository()) }, 'Add repository folder…'),
+      ),
+      h('div', { class: 'card', id: 'local-runner' },
+        h('h2', {}, 'Desktop runner'),
+        h('p', {}, st.running ? pill('r-passed', 'running') : pill('r-not_tested', 'stopped'), ' ', st.runnerName ?? 'not registered'),
+        st.currentJob && h('p', { class: 'small' }, `Job ${st.currentJob.jobId}: ${st.currentJob.phase}${st.currentJob.detail ? ` — ${st.currentJob.detail}` : ''}`),
+        st.lastResult && h('p', { class: 'small muted' }, `Last job ${st.lastResult.jobId}: ${st.lastResult.status}${st.lastResult.error ? ` (${st.lastResult.error})` : ''}`),
+        st.error && errorBox(new Error(st.error)),
+        h('p', { class: 'small muted' }, 'While running, this app polls the server for jobs assigned to this computer. Registering requires the runner:manage permission (enforced by the server). The runner token is separate from your sign-in and kept in: ' + st.credentialStore + '.'),
+        h('div', { class: 'row' },
+          st.running ? h('button', { onclick: guard(() => d.disableRunner()) }, 'Stop runner') : h('button', { class: 'primary', id: 'enable-runner', onclick: guard(() => d.enableRunner()) }, st.runnerId ? 'Start runner' : 'Register and start runner'),
+          st.currentJob && h('button', { class: 'danger', onclick: guard(() => d.cancelCurrentJob()) }, 'Stop current job'),
+        ),
+      ),
+    ),
+    scanForm,
+  );
+}
+
 // ------------------------------------------------------------------ router
+let lastHash = '';
 async function render() {
   window.clearTimeout(pollTimer);
+  const navigated = location.hash !== lastHash;
+  lastHash = location.hash;
   const root = document.getElementById('app')!;
   const hash = location.hash || '#/products';
   try {
-    if (!state.meta) state.meta = await api('GET', '/meta');
-    if (!state.token) {
+    state.metaError = '';
+    if (!state.meta && (await P.serverUrl())) state.meta = await publicApi('GET', '/meta').catch((e) => ((state.metaError = (e as Error).message), null));
+    state.signedIn = state.signedIn || (await P.signedIn());
+    if (!state.meta || !state.signedIn) {
       root.replaceChildren(await loginScreen());
       return;
     }
-    if (!state.me) state.me = await api('GET', '/me');
+    if (!state.me) {
+      state.me = await api('GET', '/me');
+      state.org = (await P.organization()) || state.me.organizations[0]?.orgId || '';
+      await P.setOrganization(state.org);
+    }
     const role = state.me.organizations.find((o: Json) => o.orgId === state.org)?.role;
     if (role) state.me.role = role;
     const [, page, id] = hash.split('/');
     const screens: Record<string, () => Promise<HTMLElement>> = {
       products: () => (id ? productScreen(id) : productsScreen()),
       assess: () => assessSetupScreen(id),
-      assessments: async () => (id ? assessmentScreen(id) : h('div', {}, h('h1', {}, 'Assessments & scan progress'), assessmentsTable(await api('GET', '/assessments')))),
+      assessments: async () => (id ? assessmentScreen(id) : h('div', {}, h('h1', {}, 'Assessments & scan progress'), mobileScanNotice(), assessmentsTable(await api('GET', '/assessments')))),
       findings: () => (id ? findingScreen(id) : findingsScreen()),
       review: reviewScreen,
       remediation: remediationScreen,
+      runners: runnersScreen,
+      computer: computerScreen,
       coverage: coverageScreen,
       changes: changesScreen,
       audit: auditScreen,
@@ -663,9 +923,16 @@ async function render() {
     const content = await (screens[page] ?? screens.products)();
     root.replaceChildren(layout(content));
     document.getElementById('main')?.querySelector('h1')?.setAttribute('tabindex', '-1');
+    if (navigated) window.scrollTo(0, 0);
   } catch (e) {
-    root.replaceChildren(state.token ? layout(errorBox(e)) : errorBox(e));
+    root.replaceChildren(state.signedIn && state.me ? layout(errorBox(e)) : errorBox(e));
   }
 }
-window.addEventListener('hashchange', render);
-render();
+
+/** Entry point used by every platform shell. */
+export function startApp(platform: Platform) {
+  P = platform;
+  document.documentElement.dataset.platform = platform.kind;
+  window.addEventListener('hashchange', render);
+  render();
+}

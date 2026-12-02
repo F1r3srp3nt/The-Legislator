@@ -17,7 +17,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npm run build:web
+      - run: npm run build
       - run: ./bin/legislator.mjs rules validate
       - run: npm test
       - run: npm run demo

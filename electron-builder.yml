@@ -1,0 +1,55 @@
+# Desktop packaging (macOS, Windows; Linux for development). Unsigned until signing credentials
+# exist: see docs/PLATFORMS.md. `--publish never` is always passed; releases are not published.
+appId: com.hakmicapital.legislator
+productName: The Legislator
+copyright: Hakmi Capital Group
+# Two-package layout: dist/desktop is the app (self-contained esbuild bundles and a generated
+# package.json without dependencies), so no node_modules are shipped. Electron's version comes
+# from the root package.json.
+directories:
+  app: dist/desktop
+  output: out/desktop
+  buildResources: build/desktop
+files:
+  - "**/*"
+  - "!**/*.map"
+  - "!node_modules/**"
+# No auto-update feed and no publishing target: releases are not published from this project yet.
+publish: null
+npmRebuild: false
+nodeGypRebuild: false
+asar: true
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  onlyLoadAppFromAsar: true
+  # Kept enabled so the packaged app can be driven by the E2E harness (Playwright attaches via
+  # the inspector). Release builds must disable it — tracked in docs/PLATFORMS.md.
+  enableNodeCliInspectArguments: true
+  loadBrowserProcessSpecificV8Snapshot: false
+mac:
+  category: public.app-category.business
+  target:
+    - target: zip
+      arch: [arm64, x64]
+    - target: dmg
+      arch: [arm64, x64]
+  identity: null
+  hardenedRuntime: false
+win:
+  target:
+    - target: nsis
+      arch: [x64, arm64]
+    - target: zip
+      arch: [x64, arm64]
+  signAndEditExecutable: true
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+linux:
+  target:
+    - target: dir
+    - target: AppImage
+  category: Office

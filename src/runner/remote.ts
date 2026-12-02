@@ -129,7 +129,7 @@ export class RemoteRunner {
   }
 
   /** Polls for jobs until the signal aborts. Heavy or continuous work belongs here, not on phones. */
-  async loop(signal: AbortSignal, intervalMs = 5000, onProgress?: Parameters<RemoteRunner['runOnce']>[0]): Promise<void> {
+  async loop(signal: AbortSignal, intervalMs = 5000, onProgress?: Parameters<RemoteRunner['runOnce']>[0], onOutcome?: (o: JobOutcome) => void, onError?: (message: string | null) => void): Promise<void> {
     const log = this.#o.log ?? (() => undefined);
     let lastBeat = 0;
     while (!signal.aborted) {
@@ -139,9 +139,14 @@ export class RemoteRunner {
           lastBeat = Date.now();
         }
         const out = await this.runOnce(onProgress);
-        if (out) continue;
+        onError?.(null);
+        if (out) {
+          onOutcome?.(out);
+          continue;
+        }
       } catch (e) {
         log(`runner error: ${(e as Error).message}`);
+        onError?.((e as Error).message);
       }
       await new Promise((r) => {
         const t = setTimeout(r, intervalMs);
