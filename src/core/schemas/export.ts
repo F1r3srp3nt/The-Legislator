@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { ProductProfile, Component, ComponentLink } from './profile.ts';
 import { RulePack, Rule } from './rule.ts';
 import { AssessmentScope, Report, Finding, Observation, Evidence } from './assessment.ts';
+import { RunnerJob, RunnerResult } from './runner.ts';
 
 /** Versioned JSON Schemas published for integrators (API, exports, webhooks, future clients). */
 export function jsonSchemas(): Record<string, unknown> {
@@ -17,5 +18,7 @@ export function jsonSchemas(): Record<string, unknown> {
     'legislator.finding.v1': s('legislator.finding.v1', Finding),
     'legislator.evidence.v1': s('legislator.evidence.v1', Evidence),
     'legislator.report.v1': s('legislator.report.v1', Report),
+    'legislator.runner-job.v1': s('legislator.runner-job.v1', RunnerJob),
+    'legislator.runner-result.v1': s('legislator.runner-result.v1', RunnerResult),
   };
 }

@@ -39,6 +39,15 @@ const MIGRATIONS: string[] = [
   CREATE TABLE webhook_deliveries (id TEXT PRIMARY KEY, org_id TEXT NOT NULL, webhook_id TEXT NOT NULL, event TEXT NOT NULL, payload_json TEXT NOT NULL, status TEXT NOT NULL, attempts INTEGER NOT NULL, last_error TEXT, created_at TEXT NOT NULL);
   CREATE TABLE gate_exceptions (id TEXT PRIMARY KEY, org_id TEXT NOT NULL, product_id TEXT NOT NULL, scope_json TEXT NOT NULL, owner TEXT NOT NULL, reason TEXT NOT NULL, expires_at TEXT NOT NULL, created_by TEXT NOT NULL, created_at TEXT NOT NULL, revoked INTEGER NOT NULL DEFAULT 0);
   `,
+  // 2: independently deployable runners (standalone CLI, desktop) and per-assessment execution records.
+  `
+  CREATE TABLE runners (id TEXT PRIMARY KEY, org_id TEXT NOT NULL REFERENCES orgs(id), name TEXT NOT NULL, kind TEXT NOT NULL, label TEXT NOT NULL DEFAULT '', capabilities_json TEXT NOT NULL, token_hash TEXT NOT NULL UNIQUE, platform TEXT NOT NULL DEFAULT '', arch TEXT NOT NULL DEFAULT '', version TEXT NOT NULL DEFAULT '', created_by TEXT NOT NULL, created_at TEXT NOT NULL, last_seen_at TEXT, revoked INTEGER NOT NULL DEFAULT 0);
+  CREATE INDEX runners_org ON runners(org_id);
+  ALTER TABLE assessments ADD COLUMN runner_target TEXT NOT NULL DEFAULT 'embedded';
+  ALTER TABLE assessments ADD COLUMN runner_json TEXT;
+  ALTER TABLE assessments ADD COLUMN claimed_at TEXT;
+  ALTER TABLE assessments ADD COLUMN cancel_requested INTEGER NOT NULL DEFAULT 0;
+  `,
 ];
 
 export type DB = DatabaseSync;

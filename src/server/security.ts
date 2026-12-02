@@ -45,6 +45,7 @@ export const ROLES: Role[] = ['owner', 'admin', 'auditor', 'legal_reviewer', 'vi
 
 export type Permission =
   | 'read'
+  | 'runner:manage'
   | 'product:write'
   | 'assessment:run'
   | 'finding:triage'
@@ -58,9 +59,10 @@ export type Permission =
   | 'members:manage';
 
 const MATRIX: Record<Role, Permission[]> = {
-  owner: ['read', 'product:write', 'assessment:run', 'finding:triage', 'review:complete', 'secrets:manage', 'webhooks:manage', 'audit:read', 'gate:manage', 'evidence:delete', 'members:manage'],
-  admin: ['read', 'product:write', 'assessment:run', 'finding:triage', 'review:complete', 'secrets:manage', 'webhooks:manage', 'audit:read', 'gate:manage', 'evidence:delete', 'members:manage'],
-  auditor: ['read', 'product:write', 'assessment:run', 'finding:triage', 'review:complete'],
+  owner: ['read', 'product:write', 'assessment:run', 'runner:manage', 'finding:triage', 'review:complete', 'secrets:manage', 'webhooks:manage', 'audit:read', 'gate:manage', 'evidence:delete', 'members:manage'],
+  admin: ['read', 'product:write', 'assessment:run', 'runner:manage', 'finding:triage', 'review:complete', 'secrets:manage', 'webhooks:manage', 'audit:read', 'gate:manage', 'evidence:delete', 'members:manage'],
+  // Auditors may register their own desktop runner to scan local repositories.
+  auditor: ['read', 'product:write', 'assessment:run', 'runner:manage', 'finding:triage', 'review:complete'],
   // Legal conclusions are deliberately restricted to the legal_reviewer role (separation of duties).
   legal_reviewer: ['read', 'finding:triage', 'finding:legal_review', 'review:complete', 'audit:read'],
   viewer: ['read'],

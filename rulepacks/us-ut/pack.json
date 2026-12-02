@@ -1,13 +1,13 @@
 {
   "schemaVersion": "legislator.rulepack/v1",
   "id": "us-ut",
-  "version": "2026.12.0",
+  "version": "2026.12.1",
   "title": "United States — Utah",
   "jurisdiction": "US-UT",
   "description": "Utah statutes.",
   "rules": [
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -17,6 +17,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US-UT.AIPA.GENAI-DISCLOSURE",
@@ -76,7 +82,12 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Codification and current status unverified."
+        "notes": "Codification and current status unverified.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     }
   ]

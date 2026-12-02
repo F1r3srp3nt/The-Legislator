@@ -111,7 +111,14 @@ export function inspectRepository(opts: RepoInspectOptions): RepoInspection {
     out.errors.push(`Repository path not readable: ${(e as Error).message}`);
     return out;
   }
-  if (opts.allowedRoots && !opts.allowedRoots.some((r) => real === resolve(r) || real.startsWith(resolve(r) + sep))) {
+  const realRoot = (r: string) => {
+    try {
+      return realpathSync(r);
+    } catch {
+      return resolve(r);
+    }
+  };
+  if (opts.allowedRoots && !opts.allowedRoots.map(realRoot).some((r) => real === r || real.startsWith(r.endsWith(sep) ? r : r + sep))) {
     out.completeness = 'failed';
     out.errors.push('Repository path is outside the configured allowed roots.');
     return out;

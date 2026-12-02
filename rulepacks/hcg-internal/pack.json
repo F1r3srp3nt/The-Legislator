@@ -1,13 +1,13 @@
 {
   "schemaVersion": "legislator.rulepack/v1",
   "id": "hcg-internal",
-  "version": "2026.12.0",
+  "version": "2026.12.1",
   "title": "HCG internal policies (proposed)",
   "jurisdiction": "HCG",
   "description": "Internal Hakmi Capital Group policies and recommended practices. All entries are drafts pending HCG approval.",
   "rules": [
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -17,6 +17,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "HCG.PRIV.LINK-EVERY-PAGE",
@@ -60,11 +66,16 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Internal proposal; not an external legal source."
+        "notes": "Internal proposal; not an external legal source.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -74,6 +85,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "HCG.SEC.NO-PUBLIC-SECRETS",
@@ -114,11 +131,16 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Internal proposal; not an external legal source."
+        "notes": "Internal proposal; not an external legal source.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -128,6 +150,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "HCG.AI.CRISIS-PROTOCOL",
@@ -168,11 +196,16 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Internal proposal; not an external legal source."
+        "notes": "Internal proposal; not an external legal source.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -182,6 +215,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "HCG.SUBS.CANCEL-PARITY",
@@ -223,7 +262,12 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Internal proposal; not an external legal source."
+        "notes": "Internal proposal; not an external legal source.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     }
   ]

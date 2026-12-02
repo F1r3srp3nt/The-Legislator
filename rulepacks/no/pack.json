@@ -1,13 +1,13 @@
 {
   "schemaVersion": "legislator.rulepack/v1",
   "id": "no",
-  "version": "2026.12.0",
+  "version": "2026.12.1",
   "title": "Norway",
   "jurisdiction": "NO",
   "description": "Norwegian law, including EEA acts as implemented in Norway. EU acts are only listed here once EEA incorporation and national implementation are recorded.",
   "rules": [
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [
@@ -26,6 +26,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "NO.POPPL.INFORMATION",
@@ -34,7 +40,7 @@
       "category": "legislation",
       "jurisdiction": "NO",
       "checkFamily": "F01-privacy-information",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Personopplysningsloven (LOV-2018-06-15-38) — GDPR as Norwegian law",
@@ -87,11 +93,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [
@@ -110,6 +122,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "NO.POPPL.COLLECTION-TRANSPARENCY",
@@ -118,7 +136,7 @@
       "category": "legislation",
       "jurisdiction": "NO",
       "checkFamily": "F02-collection-vs-disclosure",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Personopplysningsloven (LOV-2018-06-15-38) — GDPR as Norwegian law",
@@ -171,11 +189,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [
@@ -194,6 +218,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "NO.POPPL.RECIPIENTS-TRANSFERS",
@@ -202,7 +232,7 @@
       "category": "legislation",
       "jurisdiction": "NO",
       "checkFamily": "F04-third-party-recipients",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Personopplysningsloven (LOV-2018-06-15-38) — GDPR as Norwegian law",
@@ -257,11 +287,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [
@@ -280,6 +316,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "NO.POPPL.ERASURE",
@@ -288,7 +330,7 @@
       "category": "legislation",
       "jurisdiction": "NO",
       "checkFamily": "F05-deletion",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Personopplysningsloven (LOV-2018-06-15-38) — GDPR as Norwegian law",
@@ -341,11 +383,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [
@@ -364,6 +412,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "NO.POPPL.SECURITY",
@@ -372,7 +426,7 @@
       "category": "legislation",
       "jurisdiction": "NO",
       "checkFamily": "F06-storage-exposure",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Personopplysningsloven (LOV-2018-06-15-38) — GDPR as Norwegian law",
@@ -426,11 +480,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -440,6 +500,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "NO.EKOM.3-15.COOKIES",
@@ -448,7 +514,7 @@
       "category": "legislation",
       "jurisdiction": "NO",
       "checkFamily": "F02-collection-vs-disclosure",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [
           {
@@ -524,11 +590,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [
@@ -546,6 +618,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "NO.MFL.8-6.REVIEW-VERIFICATION-INFO",
@@ -554,7 +632,7 @@
       "category": "legislation",
       "jurisdiction": "NO",
       "checkFamily": "F07-reviews-testimonials",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Markedsføringsloven LOV-2009-01-09-2",
@@ -605,11 +683,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -619,6 +703,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "NO.UHP.23B-23C.FAKE-REVIEWS",
@@ -627,7 +717,7 @@
       "category": "legislation",
       "jurisdiction": "NO",
       "checkFamily": "F07-reviews-testimonials",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Forskrift om urimelig handelspraksis FOR-2009-06-01-565",
@@ -678,11 +768,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -692,6 +788,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "NO.FORBRUKERTILSYNET.ENKEL-OPPSIGELSE",
@@ -746,11 +848,16 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Guidance URL found via official-domain search 2026-12-02; document not read in full."
+        "notes": "Guidance URL found via official-domain search 2026-12-02; document not read in full.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -760,6 +867,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "NO.DIGITALYTELSESLOVEN.33.CANCELLATION-CHANNEL",
@@ -811,11 +924,16 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Provision reported via search; not verified in full text."
+        "notes": "Provision reported via search; not verified in full text.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -825,6 +943,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "NO.ANGRERETTLOVEN.20A.WITHDRAWAL-BUTTON",
@@ -874,11 +998,16 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Adoption reported via official-domain search; entry-into-force date unverified."
+        "notes": "Adoption reported via official-domain search; entry-into-force date unverified.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -888,6 +1017,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "NO.ANGRERETTLOVEN.PRECONTRACT-INFO",
@@ -945,11 +1080,16 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Provision-level mapping not yet researched."
+        "notes": "Provision-level mapping not yet researched.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -959,6 +1099,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "NO.AI-ACT.ART50.EEA-PENDING",
@@ -1017,7 +1163,12 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Status researched via official-domain search 2026-12-02."
+        "notes": "Status researched via official-domain search 2026-12-02.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     }
   ]

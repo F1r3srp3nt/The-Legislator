@@ -26,6 +26,9 @@ Usage:
   legislator rules validate [--packs <dir>]
   legislator rules list [--packs <dir>] [--jurisdiction <code>] [--family <F01..F10>]
   legislator serve                 Start API + dashboard (see README for env vars)
+  legislator runner --server <https-url> [--allow-root <dir>]... [--allow-private]
+                    [--label <name>] [--once] [--interval <seconds>]
+                                   Standalone runner. Token from LEGISLATOR_RUNNER_TOKEN (never argv).
   legislator help
 
 Exit codes: 0 ok, 1 usage/validation error, 2 assessment completed with failed checks.
@@ -130,6 +133,36 @@ function cmdRules(argv: string[]) {
   fail('usage: legislator rules validate | list [--jurisdiction NO] [--family F01]');
 }
 
+async function cmdRunner(argv: string[]) {
+  const { values } = parseArgs({
+    args: argv,
+    options: {
+      server: { type: 'string' },
+      'allow-root': { type: 'string', multiple: true, default: [] },
+      'allow-private': { type: 'boolean', default: false },
+      label: { type: 'string' },
+      once: { type: 'boolean', default: false },
+      interval: { type: 'string', default: '5' },
+    },
+  });
+  const token = process.env.LEGISLATOR_RUNNER_TOKEN ?? '';
+  if (!values.server) fail('--server is required');
+  if (!token.startsWith('lgr_')) fail('set LEGISLATOR_RUNNER_TOKEN to a runner token (lgr_…) issued by POST /api/v1/runners');
+  const { RemoteRunner } = await import('../runner/remote.ts');
+  const runner = new RemoteRunner({ serverUrl: values.server!, token, allowedRoots: values['allow-root']!.map((r) => resolve(r)), allowPrivateTargets: values['allow-private']!, label: values.label, log: (m) => console.log(`[runner] ${m}`) });
+  const me = await runner.heartbeat();
+  console.log(`[runner] registered as ${me.name} (${me.id}); allowed roots: ${values['allow-root']!.length ? values['allow-root']!.join(', ') : 'none'}`);
+  if (values.once) {
+    const out = await runner.runOnce();
+    console.log(`[runner] ${out ? `${out.jobId}: ${out.status}${out.error ? ` (${out.error})` : ''}` : 'no queued job'}`);
+    return;
+  }
+  const ac = new AbortController();
+  process.on('SIGINT', () => ac.abort());
+  process.on('SIGTERM', () => ac.abort());
+  await runner.loop(ac.signal, Number(values.interval) * 1000);
+}
+
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2);
   switch (cmd) {
@@ -137,6 +170,8 @@ async function main() {
       return cmdAssess(rest);
     case 'rules':
       return cmdRules(rest);
+    case 'runner':
+      return cmdRunner(rest);
     case 'serve':
       await import('../server/main.ts');
       return;

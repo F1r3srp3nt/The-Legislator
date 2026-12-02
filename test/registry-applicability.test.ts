@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { rules, PACKS_DIR } from './helpers.ts';
 import { evaluateApplicability, questionsFor } from '../src/core/rules/applicability.ts';
-import { Rule } from '../src/core/schemas/rule.ts';
+import { Rule, isAuthoritative } from '../src/core/schemas/rule.ts';
 import { parseProfile } from '../src/core/schemas/profile.ts';
 import { demoProfile, norwayOnlyProfile, unknownProfile } from '../fixtures/profiles.ts';
 
@@ -26,6 +26,23 @@ test('all rule packs validate and every rule carries provenance, sources and his
     assert.ok(rule.revisionHistory.some((h) => h.version === rule.version), `${rule.id} history`);
     if (rule.status === 'active') assert.equal(rule.provenance.sourcesVerified, true, `${rule.id} active rules need verified sources`);
   }
+});
+
+test('excerpt-only research never yields an active (authoritative) rule', () => {
+  for (const { rule } of rules()) {
+    if (rule.provenance.sourceVerification.level !== 'full_text') assert.notEqual(rule.status, 'active', `${rule.id} must stay draft/unverified until full-text verification`);
+    assert.equal(isAuthoritative(rule), rule.status === 'active');
+  }
+  const sample = structuredClone(byId('EU.GDPR.ART32.SECURITY-OF-STORAGE'));
+  assert.equal(sample.provenance.sourceVerification.level, 'search_excerpt');
+  assert.match(sample.statusNote ?? '', /search excerpt only/);
+  sample.status = 'active';
+  const r1 = Rule.safeParse(sample);
+  assert.equal(r1.success, false, 'schema refuses activation without full-text verification');
+  sample.provenance.sourceVerification = { level: 'full_text', fullTextUrl: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj', retrievedAt: '2026-12-02', contentSha256: 'b'.repeat(64), provisionsChecked: ['Art. 32'], verifiedBy: 'Named legal verifier', verifiedAt: '2026-12-02' };
+  assert.equal(Rule.safeParse(sample).success, true, 'full-text verification with a named verifier permits activation');
+  delete (sample.provenance.sourceVerification as { verifiedBy?: string }).verifiedBy;
+  assert.equal(Rule.safeParse(sample).success, false, 'a named human verifier is mandatory');
 });
 
 test('unverified consequences never carry an amount; schema rejects one that does', () => {

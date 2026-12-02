@@ -1,4 +1,4 @@
-import { REPORT_SCHEMA_VERSION, type Report, type ScanSummary, type Finding, type Observation, type ReviewTask, type Evidence } from '../schemas/assessment.ts';
+import { REPORT_SCHEMA_VERSION, type Report, type ScanSummary, type Finding, type Observation, type ReviewTask, type Evidence, type RunnerInfo } from '../schemas/assessment.ts';
 import type { EvaluationResult } from '../evaluate.ts';
 import type { LoadedRule } from '../rules/registry.ts';
 import { APP_NAME, APP_VERSION } from '../util.ts';
@@ -13,7 +13,7 @@ export const REPORT_DISCLAIMER =
 export interface ReportInput {
   organization: string;
   product: { id: string; name: string };
-  assessment: { id: string; status: string; environment: string; build: { ref: string; commit: string; artifact: string }; startedAt: string | null; finishedAt: string | null; scope: Record<string, unknown> };
+  assessment: { id: string; status: string; environment: string; build: { ref: string; commit: string; artifact: string }; startedAt: string | null; finishedAt: string | null; scope: Record<string, unknown>; runner?: RunnerInfo | null };
   rules: LoadedRule[];
   evaluation: Pick<EvaluationResult, 'applicability' | 'questions' | 'coverage' | 'evidence'> & { observations: Observation[]; findings: Finding[]; reviewTasks: ReviewTask[] };
   scan: ScanSummary;
@@ -29,7 +29,7 @@ export function buildReport(input: ReportInput): Report {
     disclaimer: REPORT_DISCLAIMER,
     organization: input.organization,
     product: input.product,
-    assessment: input.assessment,
+    assessment: { ...input.assessment, runner: input.assessment.runner ?? null },
     ruleVersions: input.rules.map((r) => ({ ruleId: r.rule.id, version: r.rule.version, status: r.rule.status, contentHash: r.contentHash })),
     applicability: input.evaluation.applicability,
     questions: input.evaluation.questions,

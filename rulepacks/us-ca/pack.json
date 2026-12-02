@@ -1,13 +1,13 @@
 {
   "schemaVersion": "legislator.rulepack/v1",
   "id": "us-ca",
-  "version": "2026.12.0",
+  "version": "2026.12.1",
   "title": "United States — California",
   "jurisdiction": "US-CA",
   "description": "California statutes. CCPA applicability depends on the § 1798.140(d) business thresholds (unknown until answered).",
   "rules": [
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [
@@ -24,7 +24,7 @@
           "sourceUrl": "https://cppa.ca.gov/regulations/cpi_adjustment.html",
           "provision": "Cal. Civ. Code § 1798.155(a)",
           "sourceDate": "2025-01-01",
-          "verification": "verified"
+          "verification": "search_excerpt"
         },
         {
           "type": "civil_penalty",
@@ -39,7 +39,7 @@
           "sourceUrl": "https://cppa.ca.gov/regulations/cpi_adjustment.html",
           "provision": "Cal. Civ. Code § 1798.199.90",
           "sourceDate": "2025-01-01",
-          "verification": "verified"
+          "verification": "search_excerpt"
         }
       ],
       "revisionHistory": [
@@ -48,6 +48,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US-CA.CCPA.1798.130.PRIVACY-POLICY",
@@ -56,7 +62,7 @@
       "category": "legislation",
       "jurisdiction": "US-CA",
       "checkFamily": "F01-privacy-information",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "California Consumer Privacy Act (as amended by CPRA)",
@@ -102,11 +108,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [
@@ -125,6 +137,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US-CA.CALOPPA.22575.POSTING",
@@ -133,7 +151,7 @@
       "category": "legislation",
       "jurisdiction": "US-CA",
       "checkFamily": "F01-privacy-information",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [
           {
@@ -184,11 +202,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [
@@ -205,7 +229,7 @@
           "sourceUrl": "https://cppa.ca.gov/regulations/cpi_adjustment.html",
           "provision": "Cal. Civ. Code § 1798.155(a)",
           "sourceDate": "2025-01-01",
-          "verification": "verified"
+          "verification": "search_excerpt"
         },
         {
           "type": "civil_penalty",
@@ -220,7 +244,7 @@
           "sourceUrl": "https://cppa.ca.gov/regulations/cpi_adjustment.html",
           "provision": "Cal. Civ. Code § 1798.199.90",
           "sourceDate": "2025-01-01",
-          "verification": "verified"
+          "verification": "search_excerpt"
         }
       ],
       "revisionHistory": [
@@ -229,6 +253,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US-CA.CCPA.1798.100.NOTICE-AT-COLLECTION",
@@ -237,7 +267,7 @@
       "category": "legislation",
       "jurisdiction": "US-CA",
       "checkFamily": "F02-collection-vs-disclosure",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "California Consumer Privacy Act",
@@ -278,11 +308,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [
@@ -299,7 +335,7 @@
           "sourceUrl": "https://cppa.ca.gov/regulations/cpi_adjustment.html",
           "provision": "Cal. Civ. Code § 1798.155(a)",
           "sourceDate": "2025-01-01",
-          "verification": "verified"
+          "verification": "search_excerpt"
         },
         {
           "type": "civil_penalty",
@@ -314,7 +350,7 @@
           "sourceUrl": "https://cppa.ca.gov/regulations/cpi_adjustment.html",
           "provision": "Cal. Civ. Code § 1798.199.90",
           "sourceDate": "2025-01-01",
-          "verification": "verified"
+          "verification": "search_excerpt"
         }
       ],
       "revisionHistory": [
@@ -323,6 +359,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US-CA.CCPA.1798.105.DELETION",
@@ -331,7 +373,7 @@
       "category": "legislation",
       "jurisdiction": "US-CA",
       "checkFamily": "F05-deletion",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "California Consumer Privacy Act",
@@ -380,11 +422,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [
@@ -403,6 +451,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US-CA.ARL.17602.DISCLOSURE-CONSENT-REMINDERS",
@@ -411,7 +465,7 @@
       "category": "legislation",
       "jurisdiction": "US-CA",
       "checkFamily": "F09-trial-renewal",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [
           {
@@ -472,11 +526,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -486,6 +546,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US-CA.ARL.17602.ONLINE-CANCELLATION",
@@ -494,7 +560,7 @@
       "category": "legislation",
       "jurisdiction": "US-CA",
       "checkFamily": "F08-cancellation",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "California Automatic Renewal Law",
@@ -538,11 +604,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [
         "One passing response cannot certify the system."
@@ -560,7 +632,7 @@
           "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB243",
           "provision": "Bus. & Prof. Code § 22605",
           "sourceDate": "2025-10-13",
-          "verification": "verified"
+          "verification": "search_excerpt"
         }
       ],
       "revisionHistory": [
@@ -569,6 +641,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US-CA.SB243.22602.CRISIS-PROTOCOL",
@@ -577,7 +655,7 @@
       "category": "legislation",
       "jurisdiction": "US-CA",
       "checkFamily": "F10-ai-safety",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "SB 243 (Stats. 2025, ch. 677) — Companion chatbots",
@@ -620,11 +698,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -634,6 +718,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US-CA.SB243.22602.AI-NOTICE",
@@ -642,7 +732,7 @@
       "category": "legislation",
       "jurisdiction": "US-CA",
       "checkFamily": "F03-ai-disclosure",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "SB 243 (Stats. 2025, ch. 677)",
@@ -682,11 +772,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -696,6 +792,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US-CA.BOT.17941.DISCLOSURE",
@@ -704,7 +806,7 @@
       "category": "legislation",
       "jurisdiction": "US-CA",
       "checkFamily": "F03-ai-disclosure",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "SB 1001 (Stats. 2018, ch. 892)",
@@ -747,8 +849,14 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording. Operative date (reported 2019-07-01) not confirmed."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording. Operative date (reported 2019-07-01) not confirmed.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     }
   ]
 }

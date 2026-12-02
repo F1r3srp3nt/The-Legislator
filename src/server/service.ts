@@ -8,7 +8,7 @@ import { SecretBox, hashToken, newToken, type Role } from './security.ts';
 import { canonicalJson, newId, nowIso, sha256 } from '../core/util.ts';
 import { redactValue } from '../core/redact.ts';
 import { ProductProfile, parseProfile, Component, ComponentLink } from '../core/schemas/profile.ts';
-import { AssessmentScope, type Finding, type Observation, type ReviewTask, type Evidence, type Question, type Report, type ScanSummary, ReviewState } from '../core/schemas/assessment.ts';
+import { AssessmentScope, type RunnerInfo, type Finding, type Observation, type ReviewTask, type Evidence, type Question, type Report, type ScanSummary, ReviewState } from '../core/schemas/assessment.ts';
 import { Rule } from '../core/schemas/rule.ts';
 import { computeRuleChanges, loadRulePacks, ruleHash, type LoadedRule, type RuleChange } from '../core/rules/registry.ts';
 import { evaluate, type EvaluationResult } from '../core/evaluate.ts';
@@ -16,6 +16,8 @@ import type { InspectionInputs, ManualResult } from '../core/inputs.ts';
 import { buildReport } from '../core/report/build.ts';
 import { SEVERITY_RANK, type Severity, type AssessmentCategory } from '../core/schemas/common.ts';
 import { z } from 'zod';
+import { RunnerCapabilities, RunnerKind, RUNNER_JOB_SCHEMA_VERSION, type RunnerJob } from '../core/schemas/runner.ts';
+import { APP_VERSION } from '../core/util.ts';
 
 export class HttpError extends Error {
   readonly status: number;
@@ -37,7 +39,14 @@ type Row = Record<string, any>;
 const j = <T>(s: unknown): T => JSON.parse(String(s)) as T;
 
 export const GatePolicy = z.object({
+  /**
+   * Legal blocks. A finding in one of these categories blocks only if it is a recorded
+   * confirmed violation or at least one requirement is authoritative (active, full-text verified).
+   * Excerpt-only or draft rules never produce a mandatory legal block.
+   */
   blockCategories: z.array(z.enum(['confirmed_violation', 'suspected_violation', 'potential_risk', 'manual_legal_assessment_required', 'recommendation'])).default(['confirmed_violation', 'suspected_violation']),
+  /** Technical blocks: failed checks at or above this severity block regardless of legal status. Labelled as technical, not legal. */
+  technical: z.object({ enabled: z.boolean().default(true), minSeverity: z.enum(['info', 'low', 'medium', 'high', 'critical']).default('critical') }).default({ enabled: true, minSeverity: 'critical' }),
   minSeverity: z.enum(['info', 'low', 'medium', 'high', 'critical']).default('high'),
   /** Only findings a human has accepted (or legally confirmed) block when true. */
   onlyReviewed: z.boolean().default(false),
@@ -342,19 +351,31 @@ export class Service {
   }
 
   // ------------------------------------------------------------ assessments
-  createAssessment(orgId: string, productId: string, scopeInput: unknown, actor: Actor, env: { allowPrivateTargets: boolean; repoRoots: string[] }) {
+  createAssessment(orgId: string, productId: string, scopeInput: unknown, actor: Actor, env: { allowPrivateTargets: boolean; repoRoots: string[] }, runnerId = 'embedded') {
     this.getProduct(orgId, productId);
     const parsed = AssessmentScope.safeParse(scopeInput ?? {});
     if (!parsed.success) throw invalid(`scope: ${parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`);
     const scope = parsed.data;
     if (!scope.website && !scope.repository && !scope.storage.length) throw invalid('scope must include a website, repository or storage target (manual-only assessments: add a website or repository later)');
-    if (scope.allowPrivateNetwork && !env.allowPrivateTargets) throw new HttpError(403, 'private_targets_disabled', 'This deployment does not permit private-network targets');
-    if (scope.repository && !env.repoRoots.length) throw new HttpError(403, 'repository_disabled', 'Repository inspection requires LEGISLATOR_REPO_ROOTS to be configured');
+    if (runnerId === 'embedded') {
+      if (scope.allowPrivateNetwork && !env.allowPrivateTargets) throw new HttpError(403, 'private_targets_disabled', 'This deployment does not permit private-network targets');
+      if (scope.repository && !env.repoRoots.length) throw new HttpError(403, 'repository_disabled', 'Repository inspection requires LEGISLATOR_REPO_ROOTS to be configured, or a desktop/standalone runner with repository access');
+    } else {
+      // Remote runner: it must belong to this organization and declare the needed capabilities.
+      // The runner enforces its own allowed roots and network policy again before scanning.
+      const r = this.getRunner(orgId, runnerId);
+      if (r.revoked) throw conflict('runner is revoked');
+      const caps = r.capabilities;
+      if (scope.website && !caps.website) throw invalid(`runner "${r.name}" does not support website scans`);
+      if (scope.repository && !caps.repository) throw invalid(`runner "${r.name}" does not support repository inspection`);
+      if (scope.storage.length && !caps.storage) throw invalid(`runner "${r.name}" does not support storage probes`);
+      if (scope.allowPrivateNetwork && !caps.privateTargets) throw new HttpError(403, 'private_targets_disabled', `runner "${r.name}" does not permit private-network targets`);
+    }
     const pins = (this.activeRules() as Array<LoadedRule & { versionId: string }>).map((r) => r.versionId);
     if (!pins.length) throw conflict('rule registry is empty; sync rule packs first');
     const id = newId('asm');
-    this.db.prepare("INSERT INTO assessments (id, org_id, product_id, status, scope_json, environment, build_json, rule_pins_json, created_by, created_at) VALUES (?, ?, ?, 'draft', ?, ?, ?, ?, ?, ?)").run(id, orgId, productId, JSON.stringify(scope), scope.environment, JSON.stringify(scope.build), JSON.stringify(pins), actor.email, nowIso());
-    this.audit(orgId, actor.email, 'assessment.create', id, { productId, environment: scope.environment, targets: { website: scope.website?.startUrls, repository: !!scope.repository, storage: scope.storage.map((s) => s.name) } });
+    this.db.prepare("INSERT INTO assessments (id, org_id, product_id, status, scope_json, environment, build_json, rule_pins_json, created_by, created_at, runner_target) VALUES (?, ?, ?, 'draft', ?, ?, ?, ?, ?, ?, ?)").run(id, orgId, productId, JSON.stringify(scope), scope.environment, JSON.stringify(scope.build), JSON.stringify(pins), actor.email, nowIso(), runnerId);
+    this.audit(orgId, actor.email, 'assessment.create', id, { productId, environment: scope.environment, runner: runnerId, targets: { website: scope.website?.startUrls, repository: !!scope.repository, storage: scope.storage.map((s) => s.name) } });
     return this.getAssessment(orgId, id);
   }
   getAssessmentRow(orgId: string, id: string): Row {
@@ -384,7 +405,108 @@ export class Service {
       finishedAt: r.finished_at ?? null,
       reassessmentEligible: !!r.reassessment_eligible,
       reassessmentReason: r.reassessment_reason ?? null,
+      /** 'embedded' (server's own runner) or the id of a registered standalone/desktop runner. */
+      runnerTarget: String(r.runner_target ?? 'embedded'),
+      /** The runner that actually executed the assessment (null until claimed). */
+      runner: r.runner_json ? j<RunnerInfo>(r.runner_json) : null,
+      cancelRequested: !!r.cancel_requested,
     };
+  }
+  setRunnerInfo(orgId: string, id: string, info: RunnerInfo) {
+    this.db.prepare('UPDATE assessments SET runner_json = ? WHERE id = ? AND org_id = ?').run(JSON.stringify(info), id, orgId);
+  }
+  embeddedRunnerInfo(label: string): RunnerInfo {
+    return { id: 'embedded', name: 'Server runner (embedded)', kind: 'embedded', platform: process.platform, arch: process.arch, version: APP_VERSION, label };
+  }
+
+  // ------------------------------------------------------------ runners
+  registerRunner(orgId: string, input: unknown, actor: Actor) {
+    const p = z.object({ name: z.string().min(2).max(80), kind: RunnerKind.exclude(['embedded']), label: z.string().max(80).default(''), capabilities: RunnerCapabilities.default({ website: true, repository: false, storage: true, privateTargets: false }) }).safeParse(input ?? {});
+    if (!p.success) throw invalid(`runner: ${p.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`);
+    const id = newId('rnr');
+    const token = newToken().replace('lgt_', 'lgr_');
+    this.db.prepare('INSERT INTO runners (id, org_id, name, kind, label, capabilities_json, token_hash, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)').run(id, orgId, p.data.name, p.data.kind, p.data.label, JSON.stringify(p.data.capabilities), hashToken(token), actor.email, nowIso());
+    this.audit(orgId, actor.email, 'runner.register', id, { name: p.data.name, kind: p.data.kind, capabilities: p.data.capabilities });
+    return { runner: this.getRunner(orgId, id), token, note: 'The runner token is shown once. Store it in platform-protected storage or a secret manager; never in source control.' };
+  }
+  private runnerRow(r: Row) {
+    const lastSeen = r.last_seen_at ? String(r.last_seen_at) : null;
+    return {
+      id: String(r.id),
+      name: String(r.name),
+      kind: String(r.kind) as RunnerKind,
+      label: String(r.label),
+      capabilities: RunnerCapabilities.parse(j(r.capabilities_json)),
+      platform: String(r.platform),
+      arch: String(r.arch),
+      version: String(r.version),
+      createdBy: String(r.created_by),
+      createdAt: String(r.created_at),
+      lastSeenAt: lastSeen,
+      online: !!lastSeen && Date.now() - Date.parse(lastSeen) < 60_000,
+      revoked: !!r.revoked,
+    };
+  }
+  getRunner(orgId: string, id: string) {
+    const r = this.db.prepare('SELECT * FROM runners WHERE org_id = ? AND id = ?').get(orgId, id) as Row | undefined;
+    if (!r) throw notFound('runner');
+    return this.runnerRow(r);
+  }
+  listRunners(orgId: string) {
+    return (this.db.prepare('SELECT * FROM runners WHERE org_id = ? ORDER BY created_at').all(orgId) as Row[]).map((r) => this.runnerRow(r));
+  }
+  revokeRunner(orgId: string, id: string, actor: Actor) {
+    this.getRunner(orgId, id);
+    this.db.prepare('UPDATE runners SET revoked = 1 WHERE id = ? AND org_id = ?').run(id, orgId);
+    this.db.prepare("UPDATE assessments SET status = 'cancelled', finished_at = ?, error = 'runner revoked' WHERE runner_target = ? AND org_id = ? AND status = 'queued'").run(nowIso(), id, orgId);
+    this.audit(orgId, actor.email, 'runner.revoke', id);
+  }
+  /** Resolves a runner token. Runner tokens never authenticate as a user. */
+  resolveRunnerToken(token: string): { orgId: string; runnerId: string } | null {
+    if (!token.startsWith('lgr_')) return null;
+    const r = this.db.prepare('SELECT id, org_id FROM runners WHERE token_hash = ? AND revoked = 0').get(hashToken(token)) as Row | undefined;
+    return r ? { orgId: String(r.org_id), runnerId: String(r.id) } : null;
+  }
+  runnerHeartbeat(orgId: string, runnerId: string, info: { platform: string; arch: string; version: string }) {
+    this.db.prepare('UPDATE runners SET last_seen_at = ?, platform = ?, arch = ?, version = ? WHERE id = ? AND org_id = ?').run(nowIso(), info.platform.slice(0, 40), info.arch.slice(0, 40), info.version.slice(0, 40), runnerId, orgId);
+    return this.getRunner(orgId, runnerId);
+  }
+  /** Claims the oldest queued job for this runner (or reclaims its own stale job after a restart). */
+  claimJob(orgId: string, runnerId: string): RunnerJob | null {
+    const runner = this.getRunner(orgId, runnerId);
+    const stale = new Date(Date.now() - 10 * 60_000).toISOString();
+    const row = this.db.prepare("SELECT * FROM assessments WHERE org_id = ? AND runner_target = ? AND (status = 'queued' OR (status = 'running' AND claimed_at < ?)) ORDER BY created_at LIMIT 1").get(orgId, runnerId, stale) as Row | undefined;
+    if (!row) return null;
+    const info: RunnerInfo = { id: runner.id, name: runner.name, kind: runner.kind, platform: runner.platform, arch: runner.arch, version: runner.version, label: runner.label };
+    const res = this.db.prepare("UPDATE assessments SET status = 'running', started_at = COALESCE(started_at, ?), claimed_at = ?, runner_json = ?, progress_json = ? WHERE id = ? AND status IN ('queued', 'running')").run(nowIso(), nowIso(), JSON.stringify(info), JSON.stringify({ phase: 'claimed', runner: runner.name }), row.id);
+    if (!res.changes) return null;
+    this.audit(orgId, `runner:${runner.id}`, 'assessment.claim', String(row.id), { runner: runner.name });
+    return { schemaVersion: RUNNER_JOB_SCHEMA_VERSION, jobId: String(row.id), assessmentId: String(row.id), productId: String(row.product_id), environment: String(row.environment), scope: AssessmentScope.parse(j(row.scope_json)), issuedAt: nowIso() };
+  }
+  /** Records progress from a remote runner; the response tells the runner whether to stop. */
+  runnerProgress(orgId: string, runnerId: string, jobId: string, progress: unknown): { cancelRequested: boolean } {
+    const row = this.remoteJob(orgId, runnerId, jobId);
+    this.db.prepare('UPDATE assessments SET progress_json = ?, claimed_at = ? WHERE id = ?').run(JSON.stringify(redactValue(progress).value ?? {}).slice(0, 4000), nowIso(), jobId);
+    return { cancelRequested: !!row.cancel_requested };
+  }
+  remoteJob(orgId: string, runnerId: string, jobId: string): Row {
+    const row = this.db.prepare("SELECT * FROM assessments WHERE id = ? AND org_id = ? AND runner_target = ?").get(jobId, orgId, runnerId) as Row | undefined;
+    if (!row) throw notFound('job');
+    if (row.status !== 'running') throw conflict(`job is ${row.status}`);
+    return row;
+  }
+  /** Cancels a job. Queued jobs stop immediately; running remote jobs are told to stop at their next progress report. */
+  requestCancel(orgId: string, id: string): 'cancelled' | 'requested' | 'not_running' {
+    const a = this.getAssessmentRow(orgId, id);
+    if (a.status === 'queued' && a.runner_target !== 'embedded') {
+      this.setAssessmentState(orgId, id, { status: 'cancelled', finished: true });
+      return 'cancelled';
+    }
+    if (a.status === 'running' && a.runner_target !== 'embedded') {
+      this.db.prepare('UPDATE assessments SET cancel_requested = 1 WHERE id = ?').run(id);
+      return 'requested';
+    }
+    return 'not_running';
   }
   listAssessments(orgId: string, productId?: string) {
     const rows = productId
@@ -402,6 +524,8 @@ export class Service {
       fields.finished ? nowIso() : (r.finished_at as string | null),
       id,
     );
+    // A new run starts a fresh execution record (runner, claim, cancellation).
+    if (fields.status === 'queued') this.db.prepare('UPDATE assessments SET runner_json = NULL, claimed_at = NULL, cancel_requested = 0, started_at = NULL, finished_at = NULL WHERE id = ?').run(id);
   }
 
   manualResults(orgId: string, assessmentId: string): ManualResult[] {
@@ -505,7 +629,7 @@ export class Service {
     return buildReport({
       organization: orgName,
       product: { id: product.id, name: product.name },
-      assessment: { id: assessmentId, status: String(row.status), environment: String(row.environment), build: j(row.build_json), startedAt: (row.started_at as string) ?? null, finishedAt: (row.finished_at as string) ?? null, scope: j(row.scope_json) },
+      assessment: { id: assessmentId, status: String(row.status), environment: String(row.environment), build: j(row.build_json), startedAt: (row.started_at as string) ?? null, finishedAt: (row.finished_at as string) ?? null, scope: j(row.scope_json), runner: row.runner_json ? j<RunnerInfo>(row.runner_json) : null },
       rules,
       evaluation: {
         applicability: row.applicability_json ? j(row.applicability_json) : [],
@@ -687,31 +811,52 @@ export class Service {
     if (!candidates.length) return { decision: 'no_assessment' as const, reason: 'No completed assessment is attached to this exact build. Releases without an assessment are not approved by The Legislator.', policy, blockers: [], excepted: [] };
     const asm = candidates[0];
     const exceptions = this.listGateExceptions(orgId, productId).filter((e) => !e.revoked && !e.expired);
-    const blockers: Array<{ id: string; title: string; category: string; severity: string }> = [];
-    const excepted: Array<{ id: string; exceptionId: unknown; expiresAt: unknown }> = [];
+    const blockers: Array<{ id: string; title: string; category: string; severity: string; kind: 'legal' | 'technical'; basis: string }> = [];
+    const excepted: Array<{ id: string; exceptionId: unknown; expiresAt: unknown; kind: string }> = [];
+    const advisory: Array<{ id: string; title: string; category: string; reason: string }> = [];
     for (const f of this.listFindings(orgId, { assessmentId: asm.id })) {
       if (['dismissed', 'verified_fixed'].includes(f.reviewState)) continue;
-      if (!policy.blockCategories.includes(f.category as never)) continue;
-      if (SEVERITY_RANK[f.severity as Severity] < SEVERITY_RANK[policy.minSeverity]) continue;
       if (policy.onlyReviewed && !(f.reviewState === 'accepted' || f.category === 'confirmed_violation')) continue;
+      const authoritative = f.requirements.filter((q) => q.authoritative).map((q) => `${q.ruleId} v${q.ruleVersion}`);
+      const sevOk = SEVERITY_RANK[f.severity as Severity] >= SEVERITY_RANK[policy.minSeverity];
+      let kind: 'legal' | 'technical' | null = null;
+      let basis = '';
+      if (policy.blockCategories.includes(f.category as never) && sevOk) {
+        if (f.category === 'confirmed_violation') {
+          kind = 'legal';
+          basis = 'Confirmed by a recorded legal review.';
+        } else if (authoritative.length) {
+          kind = 'legal';
+          basis = `Authoritative (full-text verified) requirement(s): ${authoritative.join(', ')}.`;
+        } else {
+          advisory.push({ id: f.id, title: f.title, category: f.category, reason: 'No authoritative requirement: rules are draft, unverified or excerpt-only. Not a mandatory legal block.' });
+        }
+      }
+      if (!kind && policy.technical.enabled && SEVERITY_RANK[f.severity as Severity] >= SEVERITY_RANK[policy.technical.minSeverity]) {
+        kind = 'technical';
+        basis = `Technical failure of ${f.checkId} at ${f.severity} severity. This is a security/operational block, not a legal verdict.`;
+      }
+      if (!kind) continue;
       const ex = exceptions.find((e) => {
-        const s = e.scope as { fingerprint?: string; ruleId?: string; checkId?: string };
-        return (s.fingerprint && s.fingerprint === f.fingerprint) || (s.checkId && s.checkId === f.checkId) || (s.ruleId && f.requirements.some((q) => q.ruleId === s.ruleId));
+        const sc = e.scope as { fingerprint?: string; ruleId?: string; checkId?: string };
+        return (sc.fingerprint && sc.fingerprint === f.fingerprint) || (sc.checkId && sc.checkId === f.checkId) || (sc.ruleId && f.requirements.some((q) => q.ruleId === sc.ruleId));
       });
-      if (ex) excepted.push({ id: f.id, exceptionId: ex.id, expiresAt: ex.expiresAt });
-      else blockers.push({ id: f.id, title: f.title, category: f.category, severity: f.severity });
+      if (ex) excepted.push({ id: f.id, exceptionId: ex.id, expiresAt: ex.expiresAt, kind });
+      else blockers.push({ id: f.id, title: f.title, category: f.category, severity: f.severity, kind, basis });
     }
     const coverage = asm.coverage as { totals: { not_tested: number } } | null;
     const untested = coverage?.totals.not_tested ?? 0;
     const coverageBlock = policy.requireNoUntested && untested > 0;
     return {
       decision: blockers.length || coverageBlock ? ('blocked' as const) : ('pass' as const),
-      reason: blockers.length ? `${blockers.length} blocking finding(s)` : coverageBlock ? `${untested} check(s) not tested and the policy requires full coverage` : 'No blocking findings under the configured policy. This is not a compliance certification.',
+      reason: blockers.length ? `${blockers.length} blocking finding(s): ${blockers.filter((b) => b.kind === 'legal').length} legal, ${blockers.filter((b) => b.kind === 'technical').length} technical` : coverageBlock ? `${untested} check(s) not tested and the policy requires full coverage` : 'No blocking findings under the configured policy. This is not a compliance certification.',
       assessmentId: asm.id,
       build: asm.build,
       policy,
+      runner: asm.runner,
       blockers,
       excepted,
+      advisory,
       coverage: asm.coverage,
     };
   }

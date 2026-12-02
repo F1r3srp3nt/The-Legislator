@@ -138,8 +138,10 @@ test('unsupported legal conclusions: automation never produces confirmed_violati
   const o = { ...base, result: 'failed' as const, confidence: 'high' as const };
   const gdpr = rules().find((x) => x.rule.id === 'EU.GDPR.ART12-14.INFORMATION')!.rule;
   const appl = evaluateApplicability(gdpr, demoProfile());
-  const req = (status: string, applicability = 'applicable') => ({ rule: { ...gdpr, status } as typeof gdpr, applicability: { ...appl, status: applicability } as typeof appl });
-  assert.equal(categorize(check, o, [req('active')]).category, 'suspected_violation');
+  const fullText = { level: 'full_text' as const, fullTextUrl: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj', retrievedAt: '2026-12-02', contentSha256: 'a'.repeat(64), provisionsChecked: ['Art. 13'], verifiedBy: 'test legal verifier', verifiedAt: '2026-12-02' };
+  const req = (status: string, applicability = 'applicable', verified = true) => ({ rule: { ...gdpr, status, provenance: { ...gdpr.provenance, sourceVerification: verified ? fullText : gdpr.provenance.sourceVerification } } as typeof gdpr, applicability: { ...appl, status: applicability } as typeof appl });
+  assert.equal(categorize(check, o, [req('active')]).category, 'suspected_violation', 'active + full-text verified rule may support a suspected violation');
+  assert.equal(categorize(check, o, [req('active', 'applicable', false)]).category, 'manual_legal_assessment_required', 'active but excerpt-only rule is not authoritative');
   assert.equal(categorize(check, o, [req('unverified')]).category, 'manual_legal_assessment_required');
   assert.equal(categorize(check, o, [req('draft')]).category, 'recommendation');
   assert.equal(categorize(check, o, [req('active', 'unknown')]).category, 'manual_legal_assessment_required');

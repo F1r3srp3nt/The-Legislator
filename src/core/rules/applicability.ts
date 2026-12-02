@@ -152,7 +152,7 @@ export function evaluateApplicability(rule: Rule, profile: ProductProfile): Appl
   const r = evalPredicate(rule.applicability.when, profile, trace);
   const caveats: string[] = [];
   if (rule.status === 'unverified') {
-    caveats.push('Rule is "unverified": sources or scope not fully verified; findings are limited to manual legal assessment.');
+    caveats.push(`Rule is "unverified" (source verification: ${(rule.provenance.sourceVerification?.level ?? 'none').replace('_', ' ')}): not authoritative until the full source text is verified; findings are limited to manual legal assessment.`);
   } else if (rule.status === 'draft') {
     caveats.push(`Rule is "draft"${rule.statusNote ? ` (${rule.statusNote})` : ''}: informational only; findings are recommendations.`);
   }

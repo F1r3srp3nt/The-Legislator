@@ -1,13 +1,13 @@
 {
   "schemaVersion": "legislator.rulepack/v1",
   "id": "eu-eea",
-  "version": "2026.12.0",
+  "version": "2026.12.1",
   "title": "European Union (EU law; EEA status recorded per rule)",
   "jurisdiction": "EU",
   "description": "EU regulations and directives. Directives require national transposition; EEA incorporation and Norwegian implementation are recorded per rule and never assumed.",
   "rules": [
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [
         "Keyword heuristics cannot assess clarity or accuracy.",
@@ -27,7 +27,7 @@
           "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
           "provision": "GDPR Art. 83(5) (infringements of data subject rights, Arts. 12–22)",
           "sourceDate": "2016-04-27",
-          "verification": "verified"
+          "verification": "search_excerpt"
         }
       ],
       "revisionHistory": [
@@ -36,6 +36,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "EU.GDPR.ART12-14.INFORMATION",
@@ -44,7 +50,7 @@
       "category": "legislation",
       "jurisdiction": "EU",
       "checkFamily": "F01-privacy-information",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Regulation (EU) 2016/679 (GDPR)",
@@ -113,11 +119,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [
         "Only forms in static HTML and declared mobile permissions are observed."
@@ -136,7 +148,7 @@
           "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
           "provision": "GDPR Art. 83(5) (basic principles, Art. 5)",
           "sourceDate": "2016-04-27",
-          "verification": "verified"
+          "verification": "search_excerpt"
         }
       ],
       "revisionHistory": [
@@ -145,6 +157,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "EU.GDPR.ART13.COLLECTION-TRANSPARENCY",
@@ -153,7 +171,7 @@
       "category": "legislation",
       "jurisdiction": "EU",
       "checkFamily": "F02-collection-vs-disclosure",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Regulation (EU) 2016/679 (GDPR)",
@@ -214,11 +232,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [
         "Directive: enforcement and sanctions follow national transposing law.",
@@ -231,6 +255,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "EU.EPRIVACY.ART5-3.TERMINAL-STORAGE",
@@ -239,7 +269,7 @@
       "category": "legislation",
       "jurisdiction": "EU",
       "checkFamily": "F02-collection-vs-disclosure",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [
           {
@@ -309,11 +339,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [
         "A referenced destination or SDK is not proof that personal data is transmitted."
@@ -332,7 +368,7 @@
           "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
           "provision": "GDPR Art. 83(5) (Arts. 12–22)",
           "sourceDate": "2016-04-27",
-          "verification": "verified"
+          "verification": "search_excerpt"
         }
       ],
       "revisionHistory": [
@@ -341,6 +377,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "EU.GDPR.ART13.RECIPIENTS",
@@ -349,7 +391,7 @@
       "category": "legislation",
       "jurisdiction": "EU",
       "checkFamily": "F04-third-party-recipients",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Regulation (EU) 2016/679 (GDPR)",
@@ -412,11 +454,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [
         "Vendor headquarters do not determine where data is processed."
@@ -435,7 +483,7 @@
           "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
           "provision": "GDPR Art. 83(5) (transfers, Arts. 44–49)",
           "sourceDate": "2016-04-27",
-          "verification": "verified"
+          "verification": "search_excerpt"
         }
       ],
       "revisionHistory": [
@@ -444,6 +492,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "EU.GDPR.CH5.TRANSFERS",
@@ -452,7 +506,7 @@
       "category": "legislation",
       "jurisdiction": "EU",
       "checkFamily": "F04-third-party-recipients",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Regulation (EU) 2016/679 (GDPR)",
@@ -521,11 +575,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [
         "Static code inspection cannot show deletion actually occurs across storage tiers."
@@ -544,7 +604,7 @@
           "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
           "provision": "GDPR Art. 83(5) (Art. 17 / Art. 5)",
           "sourceDate": "2016-04-27",
-          "verification": "verified"
+          "verification": "search_excerpt"
         }
       ],
       "revisionHistory": [
@@ -553,6 +613,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "EU.GDPR.ART17.ERASURE",
@@ -561,7 +627,7 @@
       "category": "legislation",
       "jurisdiction": "EU",
       "checkFamily": "F05-deletion",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Regulation (EU) 2016/679 (GDPR)",
@@ -629,11 +695,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [
         "A deliberately public bucket with public assets is not a violation.",
@@ -653,7 +725,7 @@
           "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
           "provision": "GDPR Art. 83(4)(a)",
           "sourceDate": "2016-04-27",
-          "verification": "verified"
+          "verification": "search_excerpt"
         }
       ],
       "revisionHistory": [
@@ -662,6 +734,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "EU.GDPR.ART32.SECURITY-OF-STORAGE",
@@ -670,7 +748,7 @@
       "category": "legislation",
       "jurisdiction": "EU",
       "checkFamily": "F06-storage-exposure",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Regulation (EU) 2016/679 (GDPR)",
@@ -733,11 +811,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [
         "Static scan cannot see in-widget disclosures."
@@ -756,7 +840,7 @@
           "sourceUrl": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99",
           "provision": "AI Act Art. 99(4)(g)",
           "sourceDate": "2024-07-12",
-          "verification": "verified"
+          "verification": "search_excerpt"
         }
       ],
       "revisionHistory": [
@@ -765,6 +849,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "EU.AI-ACT.ART50.TRANSPARENCY",
@@ -773,7 +863,7 @@
       "category": "legislation",
       "jurisdiction": "EU",
       "checkFamily": "F03-ai-disclosure",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [
           {
@@ -859,11 +949,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [
         "Cannot establish fabrication automatically."
@@ -884,6 +980,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "EU.UCPD.ART7-6.REVIEW-VERIFICATION-INFO",
@@ -892,7 +994,7 @@
       "category": "legislation",
       "jurisdiction": "EU",
       "checkFamily": "F07-reviews-testimonials",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Directive 2005/29/EC (UCPD) as amended by Directive (EU) 2019/2161",
@@ -950,11 +1052,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [
         "Writing style is not evidence of fabrication."
@@ -966,6 +1074,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "EU.UCPD.ANNEX1-23B-23C.FAKE-REVIEWS",
@@ -974,7 +1088,7 @@
       "category": "legislation",
       "jurisdiction": "EU",
       "checkFamily": "F07-reviews-testimonials",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Directive 2005/29/EC (UCPD) Annex I as amended by Directive (EU) 2019/2161",
@@ -1031,11 +1145,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [
         "Applicability depends on platform status not captured automatically."
@@ -1047,6 +1167,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "EU.DSA.ART25.INTERFACE-DESIGN",
@@ -1055,7 +1181,7 @@
       "category": "legislation",
       "jurisdiction": "EU",
       "checkFamily": "F08-cancellation",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Regulation (EU) 2022/2065 (Digital Services Act)",
@@ -1116,11 +1242,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -1130,6 +1262,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "EU.CRD.ART11A.WITHDRAWAL-FUNCTION",
@@ -1138,7 +1276,7 @@
       "category": "legislation",
       "jurisdiction": "EU",
       "checkFamily": "F08-cancellation",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Directive 2011/83/EU (CRD) Art. 11a, inserted by Directive (EU) 2023/2673",
@@ -1191,11 +1329,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [
         "Checkout behind log-in/payment is not scanned."
@@ -1216,6 +1360,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "EU.CRD.ART8-2.ORDER-BUTTON",
@@ -1224,7 +1374,7 @@
       "category": "legislation",
       "jurisdiction": "EU",
       "checkFamily": "F09-trial-renewal",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Directive 2011/83/EU (Consumer Rights Directive)",
@@ -1286,11 +1436,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -1300,6 +1456,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "EU.DFA.PROPOSAL.CANCELLATION-RENEWAL",
@@ -1348,7 +1510,12 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Proposal reported via official-domain search 2026-12-02; not verified in full text."
+        "notes": "Proposal reported via official-domain search 2026-12-02; not verified in full text.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     }
   ]

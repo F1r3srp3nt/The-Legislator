@@ -40,6 +40,29 @@ export const Predicate: z.ZodType<Predicate> = z.lazy(() =>
   ]),
 );
 
+export const SourceVerificationLevel = z.enum(['none', 'search_excerpt', 'full_text']);
+export const SourceVerification = z.object({
+  level: SourceVerificationLevel,
+  /** URL of the full authoritative text that was read (consolidated version where available). */
+  fullTextUrl: z.string().url().optional(),
+  retrievedAt: IsoDate.optional(),
+  /** SHA-256 of the retrieved document, so later changes to the source can be detected. */
+  contentSha256: z.string().regex(/^[a-f0-9]{64}$/).optional(),
+  /** Provisions actually checked against the full text. */
+  provisionsChecked: z.array(z.string()).default([]),
+  /** Named human verifier (role and identifier). AI-assisted retrieval does not count as verification. */
+  verifiedBy: z.string().optional(),
+  verifiedAt: IsoDate.optional(),
+  notes: z.string().optional(),
+});
+export type SourceVerification = z.infer<typeof SourceVerification>;
+
+/** True only when a rule may support authoritative automated legal conclusions. */
+export function isAuthoritative(rule: { status: string; provenance: { sourceVerification?: SourceVerification } }): boolean {
+  const v = rule.provenance.sourceVerification;
+  return rule.status === 'active' && v?.level === 'full_text' && !!v.verifiedBy && !!v.verifiedAt && !!v.contentSha256 && !!v.fullTextUrl;
+}
+
 export const Consequence = z.object({
   type: z.enum([
     'administrative_fine',
@@ -65,7 +88,12 @@ export const Consequence = z.object({
   sourceUrl: z.string().url(),
   provision: z.string().optional(),
   sourceDate: IsoDate.optional(),
-  verification: z.enum(['verified', 'unverified']),
+  /**
+   * `full_text`: confirmed by reading the full authoritative text.
+   * `search_excerpt`: seen in an official-domain search excerpt only; reference, not authoritative.
+   * `unverified`: not confirmed; must not carry an amount.
+   */
+  verification: z.enum(['full_text', 'search_excerpt', 'unverified']),
 });
 export type Consequence = z.infer<typeof Consequence>;
 
@@ -128,8 +156,14 @@ export const Rule = z
       authoredBy: z.string(),
       method: z.enum(['manual_research', 'imported', 'ai_proposed_human_approved']),
       researchedAt: IsoDate,
+      /** The source was located on an official domain (says nothing about how thoroughly it was read). */
       sourcesVerified: z.boolean(),
       notes: z.string().optional(),
+      /**
+       * How the source text was verified. Only `full_text` verification with a named human
+       * verifier and a hash of the retrieved authoritative text can support status "active".
+       */
+      sourceVerification: SourceVerification.default({ level: 'none', provisionsChecked: [] }),
     }),
     revisionHistory: z.array(z.object({ version: z.number().int(), date: IsoDate, change: z.string(), author: z.string() })).min(1),
   })
@@ -137,12 +171,18 @@ export const Rule = z
     if (rule.status === 'active' && !rule.provenance.sourcesVerified) {
       ctx.addIssue({ code: 'custom', message: `${rule.id}: status "active" requires provenance.sourcesVerified=true; use "unverified"` });
     }
+    if (rule.status === 'active' && !isAuthoritative(rule)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `${rule.id}: status "active" requires full-text source verification (level "full_text", fullTextUrl, retrievedAt, contentSha256, verifiedBy, verifiedAt). Rules researched from search excerpts must stay "unverified" or "draft".`,
+      });
+    }
     const latest = Math.max(...rule.revisionHistory.map((r) => r.version));
     if (latest !== rule.version) {
       ctx.addIssue({ code: 'custom', message: `${rule.id}: revisionHistory must contain an entry for version ${rule.version}` });
     }
     for (const c of rule.consequences) {
-      if (c.maximum?.amount != null && c.verification !== 'verified') {
+      if (c.maximum?.amount != null && c.verification === 'unverified') {
         ctx.addIssue({ code: 'custom', message: `${rule.id}: unverified consequences must not carry an amount` });
       }
     }

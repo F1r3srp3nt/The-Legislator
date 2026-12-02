@@ -110,6 +110,19 @@
           "ruleStatus": {
             "type": "string"
           },
+          "sourceVerification": {
+            "default": "none",
+            "type": "string",
+            "enum": [
+              "none",
+              "search_excerpt",
+              "full_text"
+            ]
+          },
+          "authoritative": {
+            "default": false,
+            "type": "boolean"
+          },
           "provision": {
             "type": "string"
           },

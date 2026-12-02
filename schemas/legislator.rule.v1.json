@@ -354,7 +354,8 @@
           "verification": {
             "type": "string",
             "enum": [
-              "verified",
+              "full_text",
+              "search_excerpt",
               "unverified"
             ]
           }
@@ -391,6 +392,55 @@
         },
         "notes": {
           "type": "string"
+        },
+        "sourceVerification": {
+          "default": {
+            "level": "none",
+            "provisionsChecked": []
+          },
+          "type": "object",
+          "properties": {
+            "level": {
+              "type": "string",
+              "enum": [
+                "none",
+                "search_excerpt",
+                "full_text"
+              ]
+            },
+            "fullTextUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "retrievedAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "contentSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "provisionsChecked": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "verifiedBy": {
+              "type": "string"
+            },
+            "verifiedAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "notes": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "level"
+          ]
         }
       },
       "required": [

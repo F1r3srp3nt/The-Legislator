@@ -135,6 +135,22 @@ export const ApplicabilityResult = z.object({
 });
 export type ApplicabilityResult = z.infer<typeof ApplicabilityResult>;
 
+export const RunnerKind = z.enum(['embedded', 'standalone', 'desktop']);
+export type RunnerKind = z.infer<typeof RunnerKind>;
+
+/** Identity of the runner that executed an assessment, recorded on the assessment and its report. */
+export const RunnerInfo = z.object({
+  id: z.string(),
+  name: z.string(),
+  kind: RunnerKind,
+  platform: z.string(),
+  arch: z.string(),
+  version: z.string(),
+  /** Free-text deployment label chosen by the operator (e.g. "ci-eu-north", "alice-macbook"). */
+  label: z.string().default(''),
+});
+export type RunnerInfo = z.infer<typeof RunnerInfo>;
+
 export const RequirementRef = z.object({
   ruleId: z.string(),
   ruleVersion: z.number().int(),
@@ -142,6 +158,10 @@ export const RequirementRef = z.object({
   jurisdiction: z.string(),
   sourceCategory: z.string(),
   ruleStatus: z.string(),
+  /** How the rule's source was verified: none, search_excerpt or full_text. */
+  sourceVerification: z.enum(['none', 'search_excerpt', 'full_text']).default('none'),
+  /** True only for active rules verified against the full authoritative text. */
+  authoritative: z.boolean().default(false),
   provision: z.string(),
   sourceUrl: z.string(),
   applicability: ApplicabilityStatus,
@@ -256,6 +276,8 @@ export const Report = z.object({
     startedAt: z.string().nullable(),
     finishedAt: z.string().nullable(),
     scope: z.record(z.string(), z.unknown()),
+    /** Which runner collected the inputs, in which environment. Null for assessments not yet executed. */
+    runner: RunnerInfo.nullable().default(null),
   }),
   ruleVersions: z.array(z.object({ ruleId: z.string(), version: z.number().int(), status: z.string(), contentHash: z.string() })),
   applicability: z.array(ApplicabilityResult),

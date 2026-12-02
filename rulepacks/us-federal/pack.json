@@ -1,13 +1,13 @@
 {
   "schemaVersion": "legislator.rulepack/v1",
   "id": "us-federal",
-  "version": "2026.12.0",
+  "version": "2026.12.1",
   "title": "United States — federal",
   "jurisdiction": "US",
   "description": "Federal statutes and FTC rules. There is no general federal privacy statute; FTC Act § 5 deception/unfairness is the primary basis.",
   "rules": [
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [
         "Deception requires a material misrepresentation — legal analysis needed."
@@ -25,7 +25,7 @@
           "sourceUrl": "https://www.federalregister.gov/documents/2026/09/15/2026-18853/civil-penalty-inflation-adjustments",
           "provision": "15 U.S.C. § 45(m)(1)(A); 16 CFR 1.98(d)",
           "sourceDate": "2026-09-15",
-          "verification": "verified"
+          "verification": "search_excerpt"
         }
       ],
       "revisionHistory": [
@@ -34,6 +34,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US.FTC-ACT.5.PRIVACY-REPRESENTATIONS",
@@ -42,7 +48,7 @@
       "category": "legislation",
       "jurisdiction": "US",
       "checkFamily": "F02-collection-vs-disclosure",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Federal Trade Commission Act § 5",
@@ -84,11 +90,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [
@@ -104,7 +116,7 @@
           "sourceUrl": "https://www.federalregister.gov/documents/2026/09/15/2026-18853/civil-penalty-inflation-adjustments",
           "provision": "15 U.S.C. § 45(m)(1)(A); 16 CFR 1.98(d)",
           "sourceDate": "2026-09-15",
-          "verification": "verified"
+          "verification": "search_excerpt"
         }
       ],
       "revisionHistory": [
@@ -113,6 +125,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US.FTC-ACT.5.DELETION-PROMISES",
@@ -121,7 +139,7 @@
       "category": "legislation",
       "jurisdiction": "US",
       "checkFamily": "F05-deletion",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Federal Trade Commission Act § 5",
@@ -163,11 +181,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [
         "Cannot detect fabrication from text."
@@ -185,7 +209,7 @@
           "sourceUrl": "https://www.federalregister.gov/documents/2026/09/15/2026-18853/civil-penalty-inflation-adjustments",
           "provision": "15 U.S.C. § 45(m)(1)(A); 16 CFR 1.98(d)",
           "sourceDate": "2026-09-15",
-          "verification": "verified"
+          "verification": "search_excerpt"
         },
         {
           "type": "refund_restitution",
@@ -202,6 +226,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US.FTC.16CFR465.REVIEWS",
@@ -210,7 +240,7 @@
       "category": "legislation",
       "jurisdiction": "US",
       "checkFamily": "F07-reviews-testimonials",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "16 CFR Part 465",
@@ -254,11 +284,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [
@@ -277,6 +313,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US.ROSCA.8403.DISCLOSURE-CONSENT",
@@ -285,7 +327,7 @@
       "category": "legislation",
       "jurisdiction": "US",
       "checkFamily": "F09-trial-renewal",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Restore Online Shoppers’ Confidence Act",
@@ -339,11 +381,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -353,6 +401,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US.ROSCA.8403.SIMPLE-CANCELLATION",
@@ -361,7 +415,7 @@
       "category": "legislation",
       "jurisdiction": "US",
       "checkFamily": "F08-cancellation",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "Restore Online Shoppers’ Confidence Act",
@@ -407,11 +461,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -421,6 +481,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US.FTC.16CFR425-2024.CLICK-TO-CANCEL",
@@ -472,11 +538,16 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
       }
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [
@@ -492,7 +563,7 @@
           "sourceUrl": "https://www.federalregister.gov/documents/2026/09/15/2026-18853/civil-penalty-inflation-adjustments",
           "provision": "15 U.S.C. § 45(m)(1)(A); 16 CFR 1.98(d)",
           "sourceDate": "2026-09-15",
-          "verification": "verified"
+          "verification": "search_excerpt"
         }
       ],
       "revisionHistory": [
@@ -501,6 +572,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US.COPPA.16CFR312.NOTICE",
@@ -509,7 +586,7 @@
       "category": "legislation",
       "jurisdiction": "US",
       "checkFamily": "F01-privacy-information",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [
           {
@@ -558,8 +635,14 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     }
   ]
 }

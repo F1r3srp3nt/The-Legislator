@@ -15,6 +15,12 @@ export interface Config {
   rulePacksDir: string;
   evidenceRetentionDays: number;
   maxConcurrentJobs: number;
+  /** Run scans inside the API process. Disable to require standalone/desktop runners. */
+  embeddedRunner: boolean;
+  /** Label recorded on assessments executed by the embedded runner. */
+  runnerLabel: string;
+  /** Exact origins allowed to call the API cross-origin (mobile WebViews, desktop dev). Empty = none. */
+  corsOrigins: string[];
   /** HCG Identity is migrating; nothing is assumed. These stay empty until a verified contract exists. */
   oidc: { issuer: string; audience: string; jwksUri: string };
 }
@@ -57,6 +63,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, overrides: Part
     authMode,
     masterKey,
     allowPrivateTargets: allowPrivate,
+    embeddedRunner: env.LEGISLATOR_EMBEDDED_RUNNER !== '0',
+    runnerLabel: (env.LEGISLATOR_RUNNER_LABEL ?? 'server').slice(0, 80),
+    corsOrigins: (env.LEGISLATOR_CORS_ORIGINS ?? '').split(',').map((o) => o.trim()).filter(Boolean),
     repoRoots: (env.LEGISLATOR_REPO_ROOTS ?? '').split(':').filter(Boolean).map((p) => resolve(p)),
     rulePacksDir: resolve(env.LEGISLATOR_RULEPACKS ?? resolve(import.meta.dirname, '../../rulepacks')),
     evidenceRetentionDays: Number(env.LEGISLATOR_EVIDENCE_RETENTION_DAYS ?? 365),

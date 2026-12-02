@@ -161,6 +161,10 @@ test('release gate: attaches to an exact build; exceptions need owner, reason, s
   const g = (await s.call(admin, 'GET', `/products/${productId}/release-gate?commit=abc1234def`)).body;
   assert.equal(g.decision, 'blocked');
   assert.ok(g.blockers.length > 0);
+  // No rule is full-text verified, so the only legal block is the finding confirmed by a recorded legal review.
+  for (const b of g.blockers.filter((x: any) => x.kind === 'legal')) assert.equal(b.category, 'confirmed_violation');
+  assert.ok(g.blockers.some((x: any) => x.kind === 'technical' && /not a legal verdict/.test(x.basis)), 'critical technical failures block as technical, not legal');
+  assert.ok(!g.blockers.some((x: any) => x.kind === 'legal' && x.category === 'suspected_violation'), 'excerpt-only rules never produce mandatory legal blocks');
   assert.equal((await s.call(admin, 'POST', `/products/${productId}/gate-exceptions`, { scope: { checkId: 'web.exposure.sensitive-paths' }, owner: 'cto', reason: 'short', expiresAt: '2099-01-01T00:00:00Z' })).status, 400);
   assert.equal((await s.call(admin, 'POST', `/products/${productId}/gate-exceptions`, { scope: {}, owner: 'cto', reason: 'Accepted for internal beta only', expiresAt: '2099-01-01T00:00:00Z' })).status, 400);
   assert.equal((await s.call(admin, 'POST', `/products/${productId}/gate-exceptions`, { scope: { checkId: 'x' }, owner: 'cto', reason: 'Accepted for internal beta only', expiresAt: '2020-01-01T00:00:00Z' })).status, 400, 'expiry must be in the future');

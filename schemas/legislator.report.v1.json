@@ -98,6 +98,54 @@
             "type": "string"
           },
           "additionalProperties": {}
+        },
+        "runner": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "embedded",
+                    "standalone",
+                    "desktop"
+                  ]
+                },
+                "platform": {
+                  "type": "string"
+                },
+                "arch": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "label": {
+                  "default": "",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "platform",
+                "arch",
+                "version"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -725,6 +773,19 @@
                 },
                 "ruleStatus": {
                   "type": "string"
+                },
+                "sourceVerification": {
+                  "default": "none",
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "search_excerpt",
+                    "full_text"
+                  ]
+                },
+                "authoritative": {
+                  "default": false,
+                  "type": "boolean"
                 },
                 "provision": {
                   "type": "string"

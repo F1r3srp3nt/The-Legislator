@@ -3,6 +3,7 @@ import type { CheckDefinition, CheckOutcome } from './checks/types.ts';
 import { MANUAL_SPEC_BY_ID } from './checks/manual.ts';
 import { evaluateApplicability, questionsFor } from './rules/applicability.ts';
 import type { LoadedRule } from './rules/registry.ts';
+import { isAuthoritative } from './schemas/rule.ts';
 import type { ProductProfile } from './schemas/profile.ts';
 import type {
   ApplicabilityResult,
@@ -73,7 +74,12 @@ export function categorize(
       rationale.push(`${rule.id} v${rule.version} is "draft" (not in force / not approved) → recommendation only.`);
     } else if (rule.status === 'unverified') {
       if (c !== 'recommendation') c = 'manual_legal_assessment_required';
-      rationale.push(`${rule.id} v${rule.version} is "unverified" → limited to manual legal assessment.`);
+      const level = rule.provenance.sourceVerification?.level ?? 'none';
+      rationale.push(`${rule.id} v${rule.version} is "unverified" (source verification: ${level.replace('_', ' ')}) → limited to manual legal assessment.`);
+    } else if (rule.status === 'active' && !isAuthoritative(rule)) {
+      // Defence in depth: the schema already refuses this, but rules loaded from storage are re-checked.
+      if (c !== 'recommendation') c = 'manual_legal_assessment_required';
+      rationale.push(`${rule.id} v${rule.version} lacks full-text source verification → not authoritative; limited to manual legal assessment.`);
     }
     if (applicability.status === 'unknown' && c !== 'recommendation') {
       c = 'manual_legal_assessment_required';
@@ -96,7 +102,7 @@ export function categorize(
   if (obs.method === 'human_attested' && best === 'suspected_violation') {
     rationale.push('Human-attested technical result; legal confirmation still requires a recorded legal review.');
   }
-  if (best === 'suspected_violation') rationale.push('Technical failure against applicable, verified legislation with high confidence. Not a confirmed violation.');
+  if (best === 'suspected_violation') rationale.push('Technical failure against applicable legislation whose full text was verified, with high confidence. Not a confirmed violation.');
   return { category: best, rationale };
 }
 
@@ -190,6 +196,8 @@ export function evaluate(input: EvaluateInput): EvaluationResult {
           jurisdiction: rule.jurisdiction,
           sourceCategory: rule.category,
           ruleStatus: rule.status,
+          sourceVerification: rule.provenance.sourceVerification?.level ?? 'none',
+          authoritative: isAuthoritative(rule),
           provision: rule.source.provision,
           sourceUrl: rule.source.url,
           applicability: a.status,

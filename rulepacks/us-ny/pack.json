@@ -1,13 +1,13 @@
 {
   "schemaVersion": "legislator.rulepack/v1",
   "id": "us-ny",
-  "version": "2026.12.0",
+  "version": "2026.12.1",
   "title": "United States — New York",
   "jurisdiction": "US-NY",
   "description": "New York statutes.",
   "rules": [
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [
@@ -23,7 +23,7 @@
           "sourceUrl": "https://www.nysenate.gov/legislation/laws/GBS/1703",
           "provision": "GBL § 1703",
           "sourceDate": "2025-11-05",
-          "verification": "verified"
+          "verification": "search_excerpt"
         }
       ],
       "revisionHistory": [
@@ -32,6 +32,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US-NY.GBL-ART47.1701.CRISIS-PROTOCOL",
@@ -40,7 +46,7 @@
       "category": "legislation",
       "jurisdiction": "US-NY",
       "checkFamily": "F10-ai-safety",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "N.Y. General Business Law Article 47 (AI companion models)",
@@ -79,11 +85,17 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -93,6 +105,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Downgraded active → unverified: excerpt-only research must not drive authoritative verdicts or mandatory legal release blocks. Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "US-NY.GBL-ART47.1702.NOT-HUMAN-NOTICE",
@@ -101,7 +119,7 @@
       "category": "legislation",
       "jurisdiction": "US-NY",
       "checkFamily": "F03-ai-disclosure",
-      "status": "active",
+      "status": "unverified",
       "source": {
         "amendments": [],
         "title": "N.Y. General Business Law Article 47",
@@ -141,8 +159,14 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": true,
-        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording."
-      }
+        "notes": "Checked 2026-12-02 against official-domain sources via search results (direct page fetch was unavailable). Re-check full text on the official site before relying on exact wording.",
+        "sourceVerification": {
+          "level": "search_excerpt",
+          "provisionsChecked": [],
+          "notes": "Located through official-domain search results on 2026-12-02. Full authoritative text not read."
+        }
+      },
+      "statusNote": "Not authoritative: source located via an official-domain search excerpt only (2026-12-02). The full authoritative text must be read and signed off by a named human verifier before this rule can be activated."
     }
   ]
 }

@@ -1,13 +1,13 @@
 {
   "schemaVersion": "legislator.rulepack/v1",
   "id": "standards",
-  "version": "2026.12.0",
+  "version": "2026.12.1",
   "title": "Technical standards and frameworks (references)",
   "jurisdiction": "INTL",
   "description": "Extension points for accessibility, cybersecurity, AI governance, payment security and supply chain. These are not laws; applicability arises from contracts, procurement, regulation that references them, or voluntary selection in the product profile.",
   "rules": [
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -17,6 +17,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "STD.W3C.WCAG-2.2",
@@ -59,11 +65,16 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Reference entry; requirement mapping not yet authored."
+        "notes": "Reference entry; requirement mapping not yet authored.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -73,6 +84,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "STD.ETSI.EN-301-549",
@@ -115,11 +132,16 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Reference entry; requirement mapping not yet authored."
+        "notes": "Reference entry; requirement mapping not yet authored.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -129,6 +151,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "STD.OWASP.ASVS",
@@ -171,11 +199,16 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Reference entry; requirement mapping not yet authored."
+        "notes": "Reference entry; requirement mapping not yet authored.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -185,6 +218,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "STD.OWASP.MASVS",
@@ -227,11 +266,16 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Reference entry; requirement mapping not yet authored."
+        "notes": "Reference entry; requirement mapping not yet authored.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -241,6 +285,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "STD.NIST.CSF-2.0",
@@ -283,11 +333,16 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Reference entry; requirement mapping not yet authored."
+        "notes": "Reference entry; requirement mapping not yet authored.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -297,6 +352,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "STD.NIST.AI-RMF-1.0",
@@ -339,11 +400,16 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Reference entry; requirement mapping not yet authored."
+        "notes": "Reference entry; requirement mapping not yet authored.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -353,6 +419,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "STD.ISO.IEC-27001-2022",
@@ -395,11 +467,16 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Reference entry; requirement mapping not yet authored."
+        "notes": "Reference entry; requirement mapping not yet authored.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -409,6 +486,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "STD.ISO.IEC-42001-2023",
@@ -451,11 +534,16 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Reference entry; requirement mapping not yet authored."
+        "notes": "Reference entry; requirement mapping not yet authored.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -465,6 +553,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "STD.PCI.DSS-4.0.1",
@@ -507,11 +601,16 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Reference entry; requirement mapping not yet authored."
+        "notes": "Reference entry; requirement mapping not yet authored.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     },
     {
-      "version": 1,
+      "version": 2,
       "lastReviewed": "2026-12-02",
       "automationLimitations": [],
       "consequences": [],
@@ -521,6 +620,12 @@
           "date": "2026-12-02",
           "change": "Initial rule authored for milestone 1.",
           "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
         }
       ],
       "id": "STD.OPENSSF.SLSA",
@@ -563,7 +668,12 @@
         "method": "manual_research",
         "researchedAt": "2026-12-02",
         "sourcesVerified": false,
-        "notes": "Reference entry; requirement mapping not yet authored."
+        "notes": "Reference entry; requirement mapping not yet authored.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
       }
     }
   ]

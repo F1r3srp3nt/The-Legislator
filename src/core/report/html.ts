@@ -76,6 +76,7 @@ export function renderReportHtml(r: Report): string {
 <p class="disclaimer">${esc(r.disclaimer)}</p>
 <table><tr><th>Organization</th><td>${esc(r.organization)}</td><th>Assessment</th><td><code>${esc(r.assessment.id)}</code> (${esc(r.assessment.status)})</td></tr>
 <tr><th>Environment</th><td>${esc(r.assessment.environment)}</td><th>Build</th><td>${esc(r.assessment.build.ref || '—')} <code>${esc(r.assessment.build.commit || '')}</code> ${esc(r.assessment.build.artifact || '')}</td></tr>
+<tr><th>Runner</th><td colspan="3">${r.assessment.runner ? `${esc(r.assessment.runner.name)} (${esc(r.assessment.runner.kind)} · ${esc(r.assessment.runner.platform)}/${esc(r.assessment.runner.arch)} · v${esc(r.assessment.runner.version)}${r.assessment.runner.label ? ` · ${esc(r.assessment.runner.label)}` : ''})` : 'not recorded'}</td></tr>
 <tr><th>Started</th><td>${esc(r.assessment.startedAt ?? '')}</td><th>Finished</th><td>${esc(r.assessment.finishedAt ?? '')}</td></tr>
 <tr><th>Report schema</th><td>${esc(r.schemaVersion)}</td><th>Generated</th><td>${esc(r.generatedAt)} by ${esc(r.generator.name)} ${esc(r.generator.version)}</td></tr></table>
 

@@ -1,0 +1,85 @@
+{
+  "$id": "https://schemas.legislator.hcg.invalid/legislator.runner-result.v1.json",
+  "title": "legislator.runner-result.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "legislator.runner-result/v1"
+    },
+    "jobId": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "cancelled",
+        "failed"
+      ]
+    },
+    "error": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "runner": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "embedded",
+            "standalone",
+            "desktop"
+          ]
+        },
+        "platform": {
+          "type": "string"
+        },
+        "arch": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "label": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "platform",
+        "arch",
+        "version"
+      ]
+    },
+    "inputs": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "scan": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "jobId",
+    "status",
+    "runner",
+    "inputs",
+    "scan"
+  ]
+}

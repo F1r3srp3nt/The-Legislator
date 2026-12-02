@@ -20,6 +20,8 @@ import { jsonSchemas } from '../core/schemas/export.ts';
 import { APP_NAME, APP_VERSION } from '../core/util.ts';
 import { redactValue } from '../core/redact.ts';
 import { AI_SAFETY_SCENARIOS } from '../core/checks/manual.ts';
+import { RunnerResult } from '../core/schemas/runner.ts';
+import { z } from 'zod';
 
 interface Ctx {
   req: http.IncomingMessage;
@@ -29,14 +31,17 @@ interface Ctx {
   user: { id: string; email: string; name: string; platformRole: string } | null;
   orgId: string | null;
   role: Role | null;
+  /** Set for routes authenticated with a runner token (perm 'runner'). */
+  runnerId: string | null;
 }
 type Handler = (ctx: Ctx) => unknown | Promise<unknown>;
 interface Route {
   method: string;
   pattern: RegExp;
   keys: string[];
-  perm: Permission | 'public' | 'authenticated' | 'registry';
+  perm: Permission | 'public' | 'authenticated' | 'registry' | 'runner';
   handler: Handler;
+  maxBody?: number;
 }
 
 const MAX_BODY = 1024 * 1024;
@@ -57,10 +62,10 @@ export function createApp(config: Config): App {
   const hooks = new Webhooks(service, config.allowPrivateTargets);
   const jobs = new JobRunner(service, config, hooks);
   const routes: Route[] = [];
-  const route = (method: string, path: string, perm: Route['perm'], handler: Handler) => {
+  const route = (method: string, path: string, perm: Route['perm'], handler: Handler, maxBody?: number) => {
     const keys: string[] = [];
     const pattern = new RegExp(`^${path.replace(/:([a-zA-Z]+)/g, (_m, k) => (keys.push(k), '([^/]+)'))}$`);
-    routes.push({ method, pattern, keys, perm, handler });
+    routes.push({ method, pattern, keys, perm, handler, maxBody });
   };
   const actor = (c: Ctx): Actor => ({ userId: c.user!.id, email: c.user!.email });
   const org = (c: Ctx) => c.orgId!;
@@ -79,7 +84,9 @@ export function createApp(config: Config): App {
     roles: ROLES,
     permissions: PERMISSION_MATRIX,
     webhookEvents: WEBHOOK_EVENTS,
-    capabilities: { privateTargets: config.allowPrivateTargets, repositoryInspection: config.repoRoots.length > 0 },
+    capabilities: { privateTargets: config.allowPrivateTargets, repositoryInspection: config.repoRoots.length > 0, embeddedRunner: config.embeddedRunner },
+    embeddedRunner: config.embeddedRunner ? service.embeddedRunnerInfo(config.runnerLabel) : null,
+    developmentAuth: config.authMode === 'local-dev',
   }));
   route('POST', '/api/v1/dev/login', 'public', (c) => {
     if (config.authMode !== 'local-dev') throw new HttpError(404, 'not_found', 'not found');
@@ -117,9 +124,11 @@ export function createApp(config: Config): App {
   // ---------------------------------------------------------- assessments
   route('GET', '/api/v1/assessments', 'read', (c) => service.listAssessments(org(c), c.url.searchParams.get('productId') ?? undefined));
   route('POST', '/api/v1/assessments', 'assessment:run', (c) => {
-    const b = c.body as { productId?: string; scope?: unknown; run?: boolean };
+    const b = c.body as { productId?: string; scope?: unknown; run?: boolean; runnerId?: string };
     if (!b?.productId) throw invalid('productId required');
-    const a = service.createAssessment(org(c), b.productId, b.scope, actor(c), { allowPrivateTargets: config.allowPrivateTargets, repoRoots: config.repoRoots });
+    const runnerId = String(b.runnerId ?? 'embedded');
+    if (runnerId === 'embedded' && !config.embeddedRunner) throw new HttpError(409, 'no_embedded_runner', 'This deployment has no embedded runner; choose a registered standalone or desktop runner');
+    const a = service.createAssessment(org(c), b.productId, b.scope, actor(c), { allowPrivateTargets: config.allowPrivateTargets, repoRoots: config.repoRoots }, runnerId);
     if (b.run !== false) jobs.enqueue(org(c), a.id);
     return service.getAssessment(org(c), a.id);
   });
@@ -152,7 +161,7 @@ export function createApp(config: Config): App {
   route('POST', '/api/v1/findings/:id/retest', 'assessment:run', (c) => {
     const f = service.getFinding(org(c), c.params.id);
     const prev = service.getAssessment(org(c), f.assessmentId);
-    const a = service.createAssessment(org(c), prev.productId, prev.scope, actor(c), { allowPrivateTargets: config.allowPrivateTargets, repoRoots: config.repoRoots });
+    const a = service.createAssessment(org(c), prev.productId, prev.scope, actor(c), { allowPrivateTargets: config.allowPrivateTargets, repoRoots: config.repoRoots }, prev.runnerTarget);
     if (['accepted', 'remediation_in_progress'].includes(f.finding.reviewState)) service.updateFinding(org(c), c.params.id, { reviewState: 'retest_pending', note: `retest ${a.id}` }, actor(c));
     jobs.enqueue(org(c), a.id);
     return { retestAssessmentId: a.id };
@@ -217,6 +226,50 @@ export function createApp(config: Config): App {
     return s;
   });
 
+  // ---------------------------------------------------------- runners (registration by users)
+  route('GET', '/api/v1/runners', 'read', (c) => {
+    const list = service.listRunners(org(c));
+    return config.embeddedRunner ? [{ ...service.embeddedRunnerInfo(config.runnerLabel), capabilities: { website: true, repository: config.repoRoots.length > 0, storage: true, privateTargets: config.allowPrivateTargets }, online: true, revoked: false }, ...list] : list;
+  });
+  route('POST', '/api/v1/runners', 'runner:manage', (c) => service.registerRunner(org(c), c.body, actor(c)));
+  route('DELETE', '/api/v1/runners/:id', 'runner:manage', (c) => (service.revokeRunner(org(c), c.params.id, actor(c)), { revoked: true }));
+
+  // ---------------------------------------------------------- runner protocol (runner tokens only)
+  const RunnerHello = z.object({ platform: z.string().max(40), arch: z.string().max(40), version: z.string().max(40) });
+  route('POST', '/api/v1/runner/heartbeat', 'runner', (c) => {
+    const p = RunnerHello.safeParse(c.body);
+    if (!p.success) throw invalid('heartbeat requires platform, arch, version');
+    return service.runnerHeartbeat(org(c), c.runnerId!, p.data);
+  });
+  route('POST', '/api/v1/runner/claim', 'runner', (c) => ({ job: service.claimJob(org(c), c.runnerId!) }));
+  route('POST', '/api/v1/runner/jobs/:id/progress', 'runner', (c) => service.runnerProgress(org(c), c.runnerId!, c.params.id, (c.body as { progress?: unknown })?.progress ?? {}));
+  route(
+    'POST',
+    '/api/v1/runner/jobs/:id/result',
+    'runner',
+    async (c) => {
+      const p = RunnerResult.safeParse(c.body);
+      if (!p.success) throw invalid(`runner result: ${p.error.issues.slice(0, 5).map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`);
+      if (p.data.jobId !== c.params.id) throw invalid('jobId mismatch');
+      service.remoteJob(org(c), c.runnerId!, c.params.id);
+      const reg = service.getRunner(org(c), c.runnerId!);
+      // Identity comes from the registration; platform details from the runner's own report.
+      service.setRunnerInfo(org(c), c.params.id, { id: reg.id, name: reg.name, kind: reg.kind, label: reg.label, platform: p.data.runner.platform, arch: p.data.runner.arch, version: p.data.runner.version });
+      if (p.data.status === 'failed') {
+        await jobs.fail(org(c), c.params.id, p.data.error ?? 'runner reported failure');
+        return { accepted: true, status: 'failed' };
+      }
+      try {
+        await jobs.finalize(org(c), c.params.id, p.data.inputs as never, p.data.scan as never, p.data.status === 'cancelled' ? 'cancelled' : 'completed');
+      } catch (e) {
+        await jobs.fail(org(c), c.params.id, `invalid runner result: ${(e as Error).message}`);
+        throw invalid('runner result could not be evaluated');
+      }
+      return { accepted: true, status: service.getAssessment(org(c), c.params.id).status };
+    },
+    32 * 1024 * 1024,
+  );
+
   // ---------------------------------------------------------- dispatcher
   const send = (res: http.ServerResponse, status: number, body: unknown) => {
     const headers: Record<string, string> = { 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'cache-control': 'no-store' };
@@ -227,14 +280,14 @@ export function createApp(config: Config): App {
     res.writeHead(status, { ...headers, 'content-type': 'application/json; charset=utf-8' }).end(JSON.stringify(body));
   };
 
-  const readBody = (req: http.IncomingMessage) =>
+  const readBody = (req: http.IncomingMessage, limit = MAX_BODY) =>
     new Promise<unknown>((resolveBody, reject) => {
       if (req.method === 'GET' || req.method === 'HEAD') return resolveBody(undefined);
       const chunks: Buffer[] = [];
       let size = 0;
       req.on('data', (c: Buffer) => {
         size += c.length;
-        if (size > MAX_BODY) {
+        if (size > limit) {
           reject(new HttpError(413, 'too_large', 'request body too large'));
           req.destroy();
         } else chunks.push(c);
@@ -274,16 +327,39 @@ export function createApp(config: Config): App {
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://localhost');
     if (!url.pathname.startsWith('/api/')) return serveStatic(url, res);
+    // CORS for native clients (mobile WebViews) — explicit origin allowlist only; bearer tokens, no cookies.
+    const origin = String(req.headers.origin ?? '');
+    if (origin && config.corsOrigins.includes(origin)) {
+      res.setHeader('access-control-allow-origin', origin);
+      res.setHeader('vary', 'Origin');
+      res.setHeader('access-control-allow-headers', 'authorization, content-type, x-legislator-org');
+      res.setHeader('access-control-allow-methods', 'GET, POST, PATCH, PUT, DELETE, OPTIONS');
+      res.setHeader('access-control-max-age', '600');
+    }
+    if (req.method === 'OPTIONS') {
+      res.writeHead(origin && config.corsOrigins.includes(origin) ? 204 : 403).end();
+      return;
+    }
     try {
       const r = routes.find((x) => x.method === req.method && x.pattern.test(url.pathname));
       if (!r) throw new HttpError(404, 'not_found', 'route not found');
       const m = url.pathname.match(r.pattern)!;
       const params = Object.fromEntries(r.keys.map((k, i) => [k, decodeURIComponent(m[i + 1])]));
-      const ctx: Ctx = { req, url, params, body: await readBody(req), user: null, orgId: null, role: null };
-      if (r.perm !== 'public') {
-        const auth = String(req.headers.authorization ?? '');
-        const token = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
-        ctx.user = token ? service.resolveToken(token) : null;
+      const ctx: Ctx = { req, url, params, body: undefined, user: null, orgId: null, role: null, runnerId: null };
+      const auth = String(req.headers.authorization ?? '');
+      const bearer = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
+      if (r.perm === 'runner') {
+        // Runner tokens are scoped to one runner in one organization and can only use the runner protocol.
+        const rr = bearer ? service.resolveRunnerToken(bearer) : null;
+        if (!rr) throw new HttpError(401, 'unauthorized', 'runner authentication required');
+        ctx.orgId = rr.orgId;
+        ctx.runnerId = rr.runnerId;
+      }
+      // Authenticate before reading large bodies.
+      if (r.perm !== 'public' && r.perm !== 'runner' && !(bearer && service.resolveToken(bearer))) throw new HttpError(401, 'unauthorized', 'authentication required');
+      ctx.body = await readBody(req, r.maxBody);
+      if (r.perm !== 'public' && r.perm !== 'runner') {
+        ctx.user = bearer ? service.resolveToken(bearer) : null;
         if (!ctx.user) throw new HttpError(401, 'unauthorized', 'authentication required');
         if (r.perm === 'registry') {
           if (ctx.user.platformRole !== 'registry_maintainer') throw new HttpError(403, 'forbidden', 'registry maintainer role required');
@@ -299,7 +375,7 @@ export function createApp(config: Config): App {
         }
       }
       const out = await r.handler(ctx);
-      send(res, req.method === 'POST' && /\/(products|assessments|secrets|webhooks|components|links|gate-exceptions)$/.test(url.pathname) ? 201 : 200, out ?? { ok: true });
+      send(res, req.method === 'POST' && /\/(products|assessments|secrets|webhooks|components|links|gate-exceptions|runners)$/.test(url.pathname) ? 201 : 200, out ?? { ok: true });
     } catch (e) {
       if (e instanceof HttpError) return send(res, e.status, { error: { code: e.code, message: redactValue(e.message).value } });
       console.error('[legislator] internal error', (e as Error).message);
