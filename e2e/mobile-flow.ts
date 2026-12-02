@@ -44,6 +44,10 @@ export async function mobileWorkflow(d: Driver, opts: { platform: 'android' | 'i
   let n = 0;
   const shot = async (name: string) => {
     const file = join(dir, `${String(++n).padStart(2, '0')}-${name}.png`);
+    // A native screen capture can return the previous frame if it runs before the WebView has
+    // painted the latest DOM change: wait for two animation frames and a short settle first.
+    await d.exec(() => new Promise<boolean>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(true))))).catch(() => undefined);
+    await sleep(600);
     await d.screenshot(file);
     log(`screenshot ${file}`);
   };
