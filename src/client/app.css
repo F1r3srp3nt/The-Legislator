@@ -21,9 +21,10 @@ h1 { font-size: 22px; margin: 0 0 14px; color: var(--chrome); } h2 { font-size: 
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .grid4 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 .stat { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 10px; } .stat b { display: block; font-size: 22px; }
 table { border-collapse: collapse; width: 100%; } th, td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; } th { color: var(--chrome); font-weight: 600; background: var(--panel2); }
-button, .btn { white-space: nowrap; background: #2b3038; color: var(--text); border: 1px solid #434a55; border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; }
+button, .btn { background: #2b3038; color: var(--text); border: 1px solid #434a55; border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; }
 button.primary { background: #3a3424; border-color: var(--accent); color: #f4ead0; } button.danger { border-color: var(--fail); color: var(--fail); }
 button:disabled { opacity: .5; cursor: not-allowed; }
+td button, .row > button, .row > .btn { white-space: nowrap; }
 input, select, textarea { background: #0f1114; color: var(--text); border: 1px solid #3a404a; border-radius: 6px; padding: 6px 8px; font: inherit; width: 100%; }
 textarea { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; min-height: 120px; }
 label { display: block; margin: 8px 0 3px; color: var(--muted); font-size: 13px; }

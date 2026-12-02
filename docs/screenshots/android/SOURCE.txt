@@ -1,0 +1,3 @@
+Native Android app on an Android emulator (API 34, Pixel 6 profile) in GitHub Actions.
+Tested commit: 55f171c83aee4b29b9b60a6ad732f1ac86dcc0cb (workflow run 46829722785, PR merge ref aa93fb48).
+Captured with adb screencap by e2e/android.e2e.ts.

@@ -65,7 +65,7 @@ jobs:
           node --disable-warning=ExperimentalWarning e2e/ios.e2e.ts
       - name: Record tested commit
         if: always()
-        run: mkdir -p out/e2e && echo "${GITHUB_SHA}" > out/e2e/TESTED_COMMIT.txt && cp appium.log out/e2e/ 2>/dev/null || true
+        run: mkdir -p out/e2e && echo "head ${{ github.event.pull_request.head.sha || github.sha }} (workflow ref ${GITHUB_SHA})" > out/e2e/TESTED_COMMIT.txt && cp appium.log out/e2e/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -59,7 +59,7 @@ jobs:
       - name: Record tested commit
         if: always()
         shell: bash
-        run: mkdir -p out/e2e && echo "${GITHUB_SHA}" > out/e2e/TESTED_COMMIT.txt
+        run: mkdir -p out/e2e && echo "head ${{ github.event.pull_request.head.sha || github.sha }} (workflow ref ${GITHUB_SHA})" > out/e2e/TESTED_COMMIT.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
