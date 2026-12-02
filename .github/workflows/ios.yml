@@ -33,6 +33,10 @@ jobs:
       - run: npm ci
       - run: npm run build:mobile
       - run: npx cap sync ios
+      - name: Make the WebView inspectable in this CI test build only
+        # Edits the generated copy in ios/App/App (git-ignored), never capacitor.config.json, so
+        # release builds keep Capacitor's default (inspection only in DEBUG builds).
+        run: node -e 'const f="ios/App/App/capacitor.config.json";const c=JSON.parse(require("fs").readFileSync(f));c.ios={...c.ios,webContentsDebuggingEnabled:true};require("fs").writeFileSync(f,JSON.stringify(c,null,2))'
       - name: Build for the iOS Simulator (Debug, unsigned)
         run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO build | tail -40
       - name: Build for devices (Release, unsigned — no signing credentials available)

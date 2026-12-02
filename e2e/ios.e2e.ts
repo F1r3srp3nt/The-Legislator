@@ -32,15 +32,17 @@ const driver = await remote({
     'appium:noReset': false,
     'appium:newCommandTimeout': 600,
     'appium:wdaLaunchTimeout': 600_000,
-    'appium:webviewConnectTimeout': 60_000,
+    'appium:webviewConnectTimeout': 120_000,
+    'appium:simulatorStartupTimeout': 600_000,
   },
 });
 try {
   let ctx: string | undefined;
-  for (let i = 0; i < 60 && !ctx; i++) {
-    const contexts = (await driver.getContexts()) as Array<string | { id: string }>;
-    ctx = contexts.map((c) => (typeof c === 'string' ? c : c.id)).find((c) => c.startsWith('WEBVIEW'));
-    if (!ctx) await new Promise((r) => setTimeout(r, 1000));
+  for (let i = 0; i < 90 && !ctx; i++) {
+    const contexts = ((await driver.getContexts()) as Array<string | { id: string }>).map((c) => (typeof c === 'string' ? c : c.id));
+    if (i % 10 === 0) console.log(`[ios-e2e] contexts: ${contexts.join(', ')}`);
+    ctx = contexts.find((c) => c.startsWith('WEBVIEW'));
+    if (!ctx) await new Promise((r) => setTimeout(r, 2000));
   }
   if (!ctx) throw new Error('app WebView not inspectable (is this a Debug build?)');
   await driver.switchContext(ctx);
