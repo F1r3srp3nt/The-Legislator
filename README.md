@@ -13,6 +13,38 @@ required wherever automation cannot reach a conclusion.
 > "100% compliant", and it never records a *confirmed violation* without a recorded review by an
 > authorized legal reviewer.
 
+## Apps and platforms (milestone 2)
+
+The Legislator runs as a **web dashboard** and as installable **macOS, Windows, iOS and Android**
+apps. All five share one client UI and one compliance engine on the server. Architecture
+decision, capability matrix, security model and build instructions per target are in
+[docs/PLATFORMS.md](docs/PLATFORMS.md).
+
+- **Desktop (Electron):** sign in, select permitted local repository folders, register the
+  computer as a runner, and run the supported local repository checks; plus everything the web
+  dashboard does.
+- **Mobile (Capacitor):** product setup, requesting scans on server or desktop runners, monitoring
+  jobs, reviewing findings and evidence, triage and legal review by role, and sharing reports.
+  Phones never scan; heavy and continuous work runs on runners.
+- **Runners:** the server's embedded runner, a standalone CLI runner
+  (`legislator runner --server https://… --allow-root …`, token from `LEGISLATOR_RUNNER_TOKEN`)
+  and the desktop app. They share the versioned contracts `legislator.runner-job/v1` and
+  `legislator.runner-result/v1`. Each assessment shows the runner and environment that performed
+  it.
+- **Legal-source verification:** rules researched only from official-domain search excerpts are
+  `unverified` or `draft`. They cannot produce suspected-violation categories or legal release
+  blocks until a named person verifies the full authoritative text (see
+  [research/check-families.md](research/check-families.md)).
+
+| Target | Build | CI |
+|---|---|---|
+| Web | `npm run build:web` | `core.yml` |
+| macOS, Windows (and Linux for development) | `npm run desktop:package` | `desktop.yml` (packaged-app E2E) |
+| Android | `npm run mobile:sync && (cd android && ./gradlew assembleDebug)` | `android.yml` (emulator E2E) |
+| iOS | `npm run mobile:sync`, then `xcodebuild` (see PLATFORMS.md) | `ios.yml` (simulator E2E) |
+
+No release has been published; all packages are unsigned CI artifacts.
+
 ## What milestone 1 does
 
 - **One evaluation core** (`src/core`), shared by the CLI and the web dashboard and API.
@@ -59,7 +91,8 @@ integration status is in [docs/integrations/HCG.md](docs/integrations/HCG.md).
 ## Requirements
 
 Node.js **22.18 or later**. TypeScript runs directly through Node's type stripping, and the
-database is the built-in `node:sqlite`. There is no native build step.
+database is the built-in `node:sqlite`. There is no native build step for the server. The
+Capacitor CLI (mobile builds only) needs Node.js 24.
 
 ```bash
 npm install
@@ -84,7 +117,7 @@ terminal:
 npm run fixture
 ```
 
-Build the dashboard bundle:
+Build the dashboard bundle (`npm run build` builds every client):
 
 ```bash
 npm run build:web
@@ -174,9 +207,13 @@ See [.env.example](.env.example). Production requires `LEGISLATOR_MASTER_KEY`, r
 src/core        schemas, rule registry & applicability, checks, evaluation, reports (shared core)
 src/scanner     SSRF-guarded fetch, website crawler, repository inspector
 src/connectors  connector registry; S3-compatible anonymous storage probe
-src/runner      input collection and assessment orchestration
+src/runner      input collection, assessment orchestration, remote runner client
 src/server      HTTP API, persistence (node:sqlite), RBAC, secrets, jobs, webhooks
-src/web         dashboard (dependency-free TypeScript SPA, strict CSP)
+src/client      shared client UI and platform adapter contract (web, desktop, mobile)
+src/web         web dashboard shell (strict CSP)
+src/desktop     Electron main process, preload bridge and renderer (macOS, Windows)
+src/mobile      Capacitor shell (iOS, Android); native projects in ios/ and android/
+e2e             end-to-end workflows: desktop (Playwright/Electron), Android (CDP), iOS (Appium)
 src/cli         command-line interface
 rulepacks       versioned rule packs per jurisdiction or source category
 schemas         generated JSON Schemas (npm run schemas)

@@ -2,10 +2,15 @@
 
 *a Hakmi Capital Group production*
 
-Status: first milestone (M1). This document records the practical architecture
+Status: milestone 2 (M2). This document records the practical architecture
 chosen after inspecting the repository, which contained only a one-line
 README on `main` (commit `0dea030`). There was no existing stack to stay
-compatible with, so the stack below was chosen fresh.
+compatible with, so the stack below was chosen fresh in M1.
+
+M2 adds installable apps for macOS, Windows, iOS and Android over the same
+core and API (**ADR-002**, [PLATFORMS.md](PLATFORMS.md)), independently
+deployable runners (section 7), and full-text source verification before a
+rule can be active (section 3).
 
 ## 1. Stack decision (ADR-001)
 
@@ -14,10 +19,10 @@ compatible with, so the stack below was chosen fresh.
 | Language | TypeScript (erasable syntax only) | One language for core, server, CLI and dashboard; strict typing for legal-data models. |
 | Runtime | Node.js ≥ 22.18 running `.ts` directly (type stripping) | No transpile step for server/CLI; `tsc --noEmit` is the type gate. |
 | Persistence | `node:sqlite` (built in) behind a store module | Zero native dependencies, file-based local deployments, easy fixtures. The store is the only module that speaks SQL so a Postgres store can replace it. |
-| Schemas | Zod v4 → exported JSON Schema (`schemas/*.json`) | Versioned, portable contracts (`legislator.profile/v1`, `legislator.report/v1`, …) for the API, CLI, exports, webhooks and a future macOS client. |
+| Schemas | Zod v4 → exported JSON Schema (`schemas/*.json`) | Versioned, portable contracts (`legislator.profile/v1`, `legislator.report/v1`, `legislator.runner-job/v1`, `legislator.runner-result/v1`, …) for the API, CLI, exports, webhooks, runners and the native clients. |
 | HTML parsing | cheerio | Mature, no browser required for the bounded static scanner. |
 | HTTP API | `node:http` + a small router | Full control over auth, limits and error shapes; no framework lock-in. |
-| Dashboard | Dependency-free TypeScript SPA bundled with esbuild | Talks only to the documented JSON API — the same API a future macOS client would use. |
+| Clients | One dependency-free TypeScript UI (`src/client`) bundled with esbuild for the web dashboard, Electron (macOS, Windows) and Capacitor (iOS, Android) — ADR-002 | Talks only to the documented JSON API; platform differences live behind a small adapter. |
 | Tests | `node:test` | Built in; fixtures run locally and deterministically. |
 
 Rejected for M1: a headless browser scanner (harder to keep inside network
@@ -28,10 +33,11 @@ surface than the dashboard currently needs).
 ## 2. Layers
 
 ```
-                 ┌───────────────┐   ┌──────────────┐
-                 │ Web dashboard │   │ CLI / runner │   (future: macOS client)
-                 └──────┬────────┘   └──────┬───────┘
-                        │ JSON API /api/v1  │ direct
+   ┌──────────────────────────────────────────┐   ┌──────────────┐
+   │ shared client UI: web · macOS · Windows  │   │ CLI          │
+   │ · iOS · Android (see PLATFORMS.md)       │   │              │
+   └──────────────────┬───────────────────────┘   └──────┬───────┘
+                      │ JSON API /api/v1                  │ direct
                  ┌──────▼───────────────────▼───────┐
                  │ server: auth, RBAC, org isolation│
                  │ jobs, audit log, secrets, gates, │
@@ -86,6 +92,14 @@ surface than the dashboard currently needs).
   activates it. On activation, affected assessments become *eligible for
   reassessment*; their stored reports are never rewritten.
 * Each assessment pins the exact rule versions it used.
+* **Source verification (M2).** `provenance.sourceVerification` records how
+  the source was checked: `none`, `search_excerpt` or `full_text`. Only a
+  rule with full-text verification (URL, content SHA-256, provisions checked,
+  named verifier, date) may be `active`; `isAuthoritative()` is the single
+  test. Non-authoritative rules can only yield "manual legal assessment
+  required" and never a legal release block. All M1 rules were researched
+  from official-domain search excerpts and are therefore `unverified` or
+  `draft` until a person verifies the full text.
 * Standards text is not stored. Packs hold references and mappings
   (`licensing.textStorage = reference_only`); customer-supplied licensed
   documents are a planned upload type.
@@ -113,3 +127,23 @@ status (`implemented`, `planned`). Integrations with HCG systems are documented
 in `docs/integrations/HCG.md` and are **planned** adapters — no endpoints or
 issuers are assumed. Local development authentication is isolated
 (`LEGISLATOR_AUTH_MODE=local-dev`) and refuses to start in production mode.
+
+## 7. Runners (M2)
+
+Scanning is separated from evaluation so that it can run where the data is:
+
+* **Embedded runner** — inside the server (default; disable with
+  `LEGISLATOR_EMBEDDED_RUNNER=0`).
+* **Standalone runner** — `legislator runner --server … --allow-root …` on a
+  server or CI machine, authenticated by an `lgr_` runner token from the
+  environment.
+* **Desktop runner** — the macOS/Windows app registers the computer and scans
+  only folders the user picked.
+
+Runners claim jobs (`legislator.runner-job/v1`), collect inputs with the shared
+inspectors under their **own** policy (allowed roots, private targets), redact
+them, and submit `legislator.runner-result/v1`. The server evaluates with the
+assessment's pinned rules, so every runner produces the same findings for the
+same inputs. Runner tokens are hashed, separate from user tokens, scoped to
+one organization and revocable; revocation cancels queued jobs. Each
+assessment records the requested runner and the runner that performed it.

@@ -3,15 +3,16 @@
 # published as a release.
 name: desktop
 on:
+  # Heavy native jobs run once per change: on pull requests, and on main after merge.
   push:
-    branches: [main, 'claude/**']
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: desktop-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false # queue new runs; never discard a native test run midway
 jobs:
   desktop:
     strategy:

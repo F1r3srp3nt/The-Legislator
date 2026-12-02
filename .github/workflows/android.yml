@@ -2,15 +2,16 @@
 # on an Android emulator (KVM-accelerated) against a local Legislator server.
 name: android
 on:
+  # Heavy native jobs run once per change: on pull requests, and on main after merge.
   push:
-    branches: [main, 'claude/**']
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: android-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false # queue new runs; never discard a native test run midway
 jobs:
   android:
     runs-on: ubuntu-24.04

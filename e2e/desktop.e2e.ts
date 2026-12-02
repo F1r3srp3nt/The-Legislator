@@ -76,7 +76,7 @@ try {
   await page.getByRole('button', { name: 'Add repository folder…' }).click();
   await page.locator('#roots').getByText(repo.split(/[\\/]/).pop()!, { exact: false }).waitFor();
   await page.getByRole('button', { name: /Register and start runner|Start runner/ }).click();
-  await page.locator('#local-runner').getByText('running').waitFor({ timeout: 20_000 });
+  await page.locator('#local-runner .pill', { hasText: /^running$/ }).waitFor({ timeout: 20_000 });
   await shot(page, 'this-computer');
 
   // 2. Request an assessment on the desktop runner

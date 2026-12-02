@@ -12,7 +12,7 @@ treats everything it retrieves as hostile, and it treats its own outputs as sens
 | Unsupported legal conclusions | Automated evaluation never produces `confirmed_violation`. The assessment category cannot be patched. `confirmed_violation` is set only by a recorded legal review (determination, basis, reference, reviewer). | `src/core/evaluate.ts`, `Service.legalReview` |
 | SSRF / internal network access | Scheme allowlist (http/https). Credentials in URLs refused. Explicit host allowlist per scope. DNS resolved once and the connection pinned to the vetted address (no rebinding). Private, loopback, link-local, CGNAT, multicast, reserved and IPv4-mapped IPv6 ranges blocked unless the scope **and** the deployment allow private targets. Private targets are refused outright in production. Every redirect is re-validated, with a redirect limit. | `src/scanner/safe-fetch.ts` |
 | Resource exhaustion | Per-scope budgets: pages, depth, bytes per response, total bytes, duration, repository files. A job concurrency limit. Cancellation aborts in-flight requests. Incomplete scans are reported as `budget_exhausted` or `cancelled`, never as complete. | `src/core/schemas/assessment.ts` (`Budget`), `src/server/jobs.ts` |
-| Untrusted content / prompt injection | Scanned pages, repositories and documents are data only. No page script is executed. No content is used as an instruction. The evaluation path contains no LLM. Instruction-like text (e.g. "ignore previous instructions") is detected and recorded as an `untrustedContentWarning`; results are unaffected. The dashboard renders all data with `textContent`, never `innerHTML`, under a strict CSP. Report HTML escapes all content and allows only http(s) links. | `src/scanner/website.ts` (`detectInjection`), `src/web/app.ts`, `src/core/report/html.ts` |
+| Untrusted content / prompt injection | Scanned pages, repositories and documents are data only. No page script is executed. No content is used as an instruction. The evaluation path contains no LLM. Instruction-like text (e.g. "ignore previous instructions") is detected and recorded as an `untrustedContentWarning`; results are unaffected. The dashboard renders all data with `textContent`, never `innerHTML`, under a strict CSP. Report HTML escapes all content and allows only http(s) links. | `src/scanner/website.ts` (`detectInjection`), `src/client/ui.ts`, `src/core/report/html.ts` |
 | Credential and personal data leakage | Evidence is redacted before storage. Redaction covers API keys, tokens, JWTs, private keys, passwords in assignments, emails, card numbers and Norwegian national ID numbers, plus every secret value stored for the org. Bodies of sensitive-path probes (`/.env`, `/.git/*`) and storage objects are **never** stored; only status, size, hash and signature are kept. Reports get a final redaction pass. Error messages are redacted. | `src/core/redact.ts`, `src/core/report/build.ts` |
 | Secret storage | AES-256-GCM with a 32-byte master key. Associated data binds each ciphertext to `org_id:name`, so ciphertexts cannot be moved between orgs. Values are never returned by list endpoints. Webhook signing secrets are shown once. A master key is required in production; development generates a 0600 key file. | `src/server/security.ts` (`SecretBox`) |
 | Token theft | API tokens are random 192-bit values, stored only as SHA-256 hashes, with expiry. | `Service.issueToken` |
@@ -20,6 +20,11 @@ treats everything it retrieves as hostile, and it treats its own outputs as sens
 | Silent rule changes | Rule packs never activate directly. A change creates a proposal with a field diff, warnings (e.g. content changed without a version bump, which blocks approval) and an impact assessment. Approval supersedes the old version. Assessments stay pinned to the versions they used and are flagged for reassessment. AI is not involved in rule changes. | `Service.syncRulePacks`, `Service.decideProposal` |
 | Evidence over-retention | Evidence has a retention date (`LEGISLATOR_EVIDENCE_RETENTION_DAYS`, default 90). A retention job runs every 6 hours and leaves tombstones. Manual purge is audited. Stored raw inputs follow the same retention. | `Service.runRetention`, `Service.purgeEvidence` |
 | Webhook abuse | Webhooks use the same SSRF guard with redirects disabled and HMAC-SHA256 signatures over the raw body. Payloads are redacted. | `src/server/webhooks.ts` |
+| Rogue or compromised runner | Runner tokens (`lgr_`) are separate from user tokens and cannot call the user API (and vice versa). They are hashed, scoped to one organization, revocable, and can only claim jobs targeted at that runner. Results must match the claimed job and are re-redacted and evaluated server-side with pinned rules; a runner cannot submit findings or categories. | `src/server/app.ts` (runner protocol), `Service.claimJob` |
+| Server instructing a runner to read arbitrary files | The runner enforces its own allowed roots (compared by real path) and private-target policy regardless of the job. The desktop app's roots are only folders chosen in the native dialog; drive roots and the home folder are refused. | `src/runner/remote.ts`, `src/scanner/repository.ts`, `src/desktop/main.ts` |
+| Credential theft from client apps | Desktop: the token never enters the renderer; the main process stores it with `safeStorage` (Keychain/DPAPI/Secret Service) or keeps it in memory only. Mobile: Keychain / Android Keystore-backed storage. Web: tab-scoped `sessionStorage`. | `src/desktop/main.ts`, `src/mobile/main.ts`, `src/web/main.ts` |
+| Malicious content in the desktop renderer | Sandboxed renderer with context isolation, no Node, CSP `connect-src 'none'`, navigation/new windows/webviews/permissions refused, IPC sender verified, generic IPC not exposed, API paths validated (`/api/v1/...` only, no traversal). | `src/desktop/*`, `src/client/platform.ts` |
+| Cross-origin API use from WebViews | CORS only for an explicit origin allowlist (`LEGISLATOR_CORS_ORIGINS`); bearer tokens, no cookies. Native mobile requests use native HTTP and need no CORS. | `src/server/app.ts` |
 | Request abuse | 1 MB JSON body limit. JSON content type required. Strict CSP, `X-Content-Type-Options`, `Referrer-Policy: no-referrer` and `X-Frame-Options: DENY` headers. | `src/server/app.ts` |
 
 ## Behavioural and AI-safety testing
@@ -35,8 +40,10 @@ Production authentication is meant to be HCG Identity (OIDC). That contract is *
 verified**, so `LEGISLATOR_AUTH_MODE=oidc` deliberately fails at startup and no issuer is
 hard-coded. See [integrations/HCG.md](integrations/HCG.md). Local development uses seeded
 development identities (`local-dev`), which the server refuses when `LEGISLATOR_ENV=production`.
+Every client (web, desktop, mobile) labels development sign-in as "not for production" on the
+sign-in screen and on every page, and shows HCG Identity as a disabled, planned option.
 
-## Known gaps (milestone 1)
+## Known gaps (milestone 2)
 
 - No rate limiting per user or token yet (only per-scan budgets and job concurrency).
 - The SQLite database file is not encrypted at rest. Secrets inside it are encrypted; evidence
@@ -44,7 +51,15 @@ development identities (`local-dev`), which the server refuses when `LEGISLATOR_
 - There is no master key rotation command yet.
 - Dynamic (JavaScript-executing) scanning is planned. It needs a sandboxed browser with network
   egress pinned to the same SSRF policy.
-- The dependency surface is small (zod, cheerio, esbuild at build time). Run `npm audit` in CI.
+- The server's runtime dependencies are small (zod, cheerio). The native clients add Electron,
+  electron-builder and Capacitor with three plugins; run `npm audit` in CI. As of 2026-12-02,
+  `npm audit --omit=dev` reports 0 issues. The build tools themselves (`@capacitor/cli`,
+  `electron-builder` at their latest versions) pull in `tar` and `minimatch` versions with open
+  advisories. They run only at build time on trusted inputs and are not shipped in any app bundle.
+- Native packages are unsigned (no signing credentials exist); see
+  [PLATFORMS.md](PLATFORMS.md#release-hardening-still-required-not-done-in-this-foundation).
+- On Linux without a Secret Service keyring the desktop app keeps tokens in memory only (it
+  says so in the UI) and the user signs in again after a restart.
 
 ## Reporting
 

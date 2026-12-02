@@ -13,10 +13,17 @@ wins and this document must be corrected.
 - Verification used official-domain search results and excerpts. **Full statutory text was not
   re-read line by line for every provision.** Each rule records this in `provenance.notes`. Before
   any rule is relied on for a legal position, a qualified person should re-check the full text.
-- A rule is `active` only when its source, provision and dates were confirmed on an official
-  domain (`provenance.sourcesVerified = true`). Anything not confirmed is marked `unverified`.
-  Proposals, unadopted text and rules not yet in force are marked `draft`. The schema enforces
-  this rule.
+- **Verification status (changed 2026-12-02, milestone 2).** Locating a source through an
+  official-domain search excerpt is **not** verification. Every rule records
+  `provenance.sourceVerification.level` (`none`, `search_excerpt` or `full_text`). A rule may be
+  `active` only when the full authoritative text was read: level `full_text`, the full-text URL,
+  a SHA-256 of the retrieved text, the provisions checked, a named verifier and a date. The
+  schema enforces this. All rules researched for milestone 1 were downgraded from `active` to
+  `unverified` (or stay `draft`), with a status note and a revision-history entry. While
+  unverified, a rule cannot produce a suspected-violation category or a legal release block; its
+  findings are limited to "manual legal assessment required". Technical release blocks (for
+  example an exposed `.env` file) remain possible and are labelled "not a legal verdict".
+  Proposals, unadopted text and rules not yet in force are marked `draft`.
 - **Consequences** record a statutory maximum only when it was confirmed, together with the
   conditions under which it applies. Unconfirmed consequence amounts are left empty and marked
   `unverified`; the schema rejects an unverified consequence that carries an amount.
