@@ -1,8 +1,10 @@
 /**
  * Verifies that a Release build of the iOS app does NOT expose its WKWebView to Web Inspector.
  * Runs the Release simulator build under Appium and lists contexts for a fixed period: only
- * NATIVE_APP may appear. The Debug end-to-end test (e2e/ios.e2e.ts) uses the same harness and
- * must find a WEBVIEW context, which shows this check can detect one when it exists.
+ * NATIVE_APP may appear. This runtime check only discriminates when the same harness finds a WEBVIEW
+ * context in the Debug test build (e2e/ios.e2e.ts records its mode in out/e2e/ios/MODE.txt). The
+ * deterministic checks are in the CI workflow: the Release bundle's capacitor.config.json does not
+ * enable inspection, and the Release configuration does not define DEBUG.
  *
  *   APP=ios/build-release-sim/Build/Products/Release-iphonesimulator/App.app UDID=<sim> node e2e/ios-release-inspection.ts
  */
@@ -26,6 +28,7 @@ const driver = await remote({
     'appium:wdaLaunchTimeout': 600_000,
     'appium:simulatorStartupTimeout': 600_000,
     'appium:webviewConnectTimeout': 5_000,
+    ...(process.env.SIM_VERSION ? { 'appium:platformVersion': process.env.SIM_VERSION } : {}),
   },
 });
 try {

@@ -261,7 +261,7 @@ async function loginScreen() {
               'div',
               { class: 'devzone' },
               h('div', { class: 'devbanner', role: 'note' }, 'Development sign-in — not for production. Seeded local identities only; the server refuses this in production mode.'),
-              h('table', {}, h('tbody', {}, users.map((u: Json) => h('tr', {}, h('td', {}, u.email), h('td', {}, u.role), h('td', { class: 'muted' }, u.org), h('td', {}, h('button', { onclick: () => pick(u.email), 'data-email': u.email }, 'Sign in')))))),
+              h('table', {}, h('tbody', {}, users.map((u: Json) => h('tr', {}, h('td', {}, u.email), h('td', {}, u.role), h('td', { class: 'muted' }, u.org), h('td', {}, h('button', { onclick: () => pick(u.email), 'data-email': u.email, 'aria-label': `Sign in as ${u.email}` }, 'Sign in')))))),
             )
           : h('p', { class: 'muted' }, 'This server does not offer development sign-in, and HCG Identity is not yet integrated.'),
       ),

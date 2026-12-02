@@ -42,6 +42,12 @@ jobs:
           for f in ios/build-device/Build/Products/Release-iphoneos/App.app/capacitor.config.json ios/build-release-sim/Build/Products/Release-iphonesimulator/App.app/capacitor.config.json; do
             node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1]));if(c.ios&&c.ios.webContentsDebuggingEnabled===true){console.error("inspection enabled in "+process.argv[1]);process.exit(1)}console.log("ok: "+process.argv[1]+" ios.webContentsDebuggingEnabled="+(c.ios&&c.ios.webContentsDebuggingEnabled))' "$f"
           done
+      - name: Release configuration does not define DEBUG (Capacitor's Debug-only inspection default)
+        # Capacitor sets isInspectable from ios.webContentsDebuggingEnabled, else true only under #if DEBUG.
+        run: |
+          conds=$(xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -showBuildSettings 2>/dev/null | awk -F' = ' '/ SWIFT_ACTIVE_COMPILATION_CONDITIONS = /{print $2}')
+          echo "Release SWIFT_ACTIVE_COMPILATION_CONDITIONS='$conds'"
+          if echo " $conds " | grep -q " DEBUG "; then echo "DEBUG is defined in Release"; exit 1; fi
       - name: Make the WebView inspectable in this CI test build only
         # Runs AFTER the Release builds. Edits the generated copy in ios/App/App (git-ignored), never
         # capacitor.config.json, so only this Debug test build is inspectable.
@@ -51,8 +57,11 @@ jobs:
       - name: Boot a simulator, install and launch
         id: sim
         run: |
-          UDID=$(xcrun simctl list devices available -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devices;const all=Object.entries(d).filter(([r])=>r.includes("iOS")).sort(([a],[b])=>a.localeCompare(b,undefined,{numeric:true})).flatMap(([,v])=>v);const p=all.filter(x=>/^iPhone \d+( Pro)?$/.test(x.name)).pop()||all.filter(x=>x.name.startsWith("iPhone")).pop();console.log(p.udid)')
+          read -r UDID SIM_VERSION SIM_NAME < <(xcrun simctl list devices available -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devices;const all=Object.entries(d).filter(([r])=>r.includes("iOS")).sort(([a],[b])=>a.localeCompare(b,undefined,{numeric:true})).flatMap(([r,v])=>v.map(x=>({...x,version:r.replace(/.*iOS-/,"").replace(/-/g,".")})));const p=all.filter(x=>/^iPhone \d+( Pro)?$/.test(x.name)).pop()||all.filter(x=>x.name.startsWith("iPhone")).pop();console.log(p.udid,p.version,p.name.replace(/ /g,"_"))')
+          echo "Simulator: $SIM_NAME, iOS $SIM_VERSION ($UDID)"
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          echo "version=$SIM_VERSION" >> "$GITHUB_OUTPUT"
+          mkdir -p out/e2e && echo "$SIM_NAME iOS $SIM_VERSION" > out/e2e/SIMULATOR.txt
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" ios/build/Build/Products/Debug-iphonesimulator/App.app
@@ -65,21 +74,24 @@ jobs:
         run: |
           npm install -g appium@3
           appium driver install xcuitest
+          appium driver list --installed 2>&1 | tee -a out/e2e/SIMULATOR.txt
           npm install --no-save webdriverio@9
       - name: End-to-end workflow on the simulator
         env:
           UDID: ${{ steps.sim.outputs.udid }}
+          SIM_VERSION: ${{ steps.sim.outputs.version }}
           APP: ${{ github.workspace }}/ios/build/Build/Products/Debug-iphonesimulator/App.app
         run: |
-          appium --port 4723 --log-level warn > appium.log 2>&1 &
+          appium --port 4723 --log-level info > appium.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:4723/status >/dev/null && break; sleep 2; done
           node --disable-warning=ExperimentalWarning e2e/ios.e2e.ts
       - name: Release build WebView is not inspectable (runtime check)
         env:
           UDID: ${{ steps.sim.outputs.udid }}
+          SIM_VERSION: ${{ steps.sim.outputs.version }}
           APP: ${{ github.workspace }}/ios/build-release-sim/Build/Products/Release-iphonesimulator/App.app
         run: |
-          curl -sf http://127.0.0.1:4723/status >/dev/null || (appium --port 4723 --log-level warn >> appium.log 2>&1 &)
+          curl -sf http://127.0.0.1:4723/status >/dev/null || (appium --port 4723 --log-level info >> appium.log 2>&1 &)
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:4723/status >/dev/null && break; sleep 2; done
           node --disable-warning=ExperimentalWarning e2e/ios-release-inspection.ts
       - name: Package the simulator build (runs only in the iOS Simulator; not installable on an iPhone)
