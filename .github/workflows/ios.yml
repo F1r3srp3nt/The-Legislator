@@ -60,15 +60,14 @@ jobs:
         # default. A build with CODE_SIGNING_ALLOWED=NO carries no entitlements: the Keychain then fails
         # with -34018 and Web Inspector lists no pages, which is what the 34d62b6 and 61cdd2b runs hit.
         run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= build | tail -40
-      - name: Simulator builds carry entitlements; only Debug allows debugging
+      - name: Show the simulator builds' signatures (diagnostic)
+        # Simulator apps keep their entitlements in a simulated-entitlements section, not in the code
+        # signature, so codesign does not list them. The Release runtime check below is the test.
         run: |
           for a in ios/build/Build/Products/Debug-iphonesimulator/App.app ios/build-release-sim/Build/Products/Release-iphonesimulator/App.app; do
             echo "== $a"; codesign -dv "$a" 2>&1 | grep -E "Signature|Identifier|TeamIdentifier" || true
-            codesign -d --entitlements - --xml "$a" 2>/dev/null > "$RUNNER_TEMP/ent.plist" || true
-            otool -X -s __TEXT __entitlements "$a/App" >/dev/null 2>&1 && echo "(binary has a simulated-entitlements section)"
-            plutil -p "$RUNNER_TEMP/ent.plist" 2>/dev/null || echo "(no signed entitlements)"
+            otool -X -s __TEXT __entitlements "$a/App" >/dev/null 2>&1 && echo "(binary has a simulated-entitlements section)" || true
           done
-          if codesign -d --entitlements - --xml ios/build-release-sim/Build/Products/Release-iphonesimulator/App.app 2>/dev/null | plutil -extract get-task-allow raw - 2>/dev/null | grep -q true; then echo "Release build allows get-task-allow"; exit 1; fi
       - name: Boot a simulator, install and launch
         id: sim
         run: |

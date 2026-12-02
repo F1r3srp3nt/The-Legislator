@@ -211,11 +211,50 @@ npm run mobile:sync
 ```
 
 ```bash
-xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath ios/build CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= build
 ```
 
+Simulator builds must be at least ad-hoc signed (identity `-`, Xcode's "Sign to Run Locally"; no
+certificate or team needed). A build made with `CODE_SIGNING_ALLOWED=NO` has no entitlements: the
+Keychain then fails with error -34018 and Web Inspector lists no pages.
+
 Alternatively, open `ios/App/App.xcodeproj` in Xcode. The end-to-end workflow needs Appium 3
-with the XCUITest driver and `webdriverio`; the `ios.yml` CI job shows the exact steps.
+with the XCUITest driver and `webdriverio`; the `ios.yml` CI job shows the exact steps. It first
+tries to attach to the WebView (Debug test build only) and otherwise drives the same workflow
+through the native accessibility tree; the mode used is written to `out/e2e/ios/MODE.txt`.
+
+### Installing the CI builds (testing only; nothing is released)
+
+The CI artifacts are test builds. None is signed for distribution.
+
+- **macOS** (`desktop-package-macOS`): open the `.dmg` (arm64 for Apple silicon, the other for
+  Intel) and drag *The Legislator* to Applications. The app has no Developer ID signature and is
+  not notarized, so Gatekeeper blocks the first launch. Allow it in System Settings → Privacy &
+  Security → "Open Anyway", or remove the download quarantine:
+
+  ```bash
+  xattr -dr com.apple.quarantine "/Applications/The Legislator.app"
+  ```
+- **Windows** (`desktop-package-Windows`): run `The Legislator Setup 0.1.0.exe` (it installs the x64
+  or arm64 build to match the PC), or unzip the `.zip` for your architecture and run
+  `The Legislator.exe`. No Authenticode signature: SmartScreen shows "Windows protected your PC";
+  choose "More info" → "Run anyway".
+- **Android** (`android-apks`): install `debug/app-debug.apk`, which is signed with the Android
+  debug key. Allow installs from unknown sources, or use `adb install app-debug.apk`.
+  `release/app-release-unsigned.apk` cannot be installed until it is signed. A phone cannot reach
+  `localhost` on your computer: run `adb reverse tcp:8787 tcp:8787` and connect to
+  `http://localhost:8787`, or use an HTTPS server.
+- **iOS Simulator** (`ios-simulator-app-NOT-FOR-IPHONE`): unzip, then
+  `xcrun simctl install booted "App.app"`. This build runs **only in the iOS Simulator** on a Mac.
+- **Physical iPhone**: no signed `.ipa` exists. Installing on an iPhone needs code signing:
+  - your own Mac with Xcode, an Apple ID added under Settings → Accounts, and a unique bundle
+    identifier: open `ios/App/App.xcodeproj`, choose your team under Signing & Capabilities, select
+    the iPhone and Run (with a free Apple ID the install expires after 7 days); or
+  - an Apple Developer Program membership for an ad hoc build (the iPhone's UDID registered in a
+    provisioning profile) or TestFlight.
+
+  On a phone, the app accepts only an HTTPS server URL; plain HTTP is limited to local development
+  hosts on the same device or emulator.
 
 ### CI
 
@@ -224,7 +263,7 @@ with the XCUITest driver and `webdriverio`; the `ios.yml` CI job shows the exact
 | `core.yml` | ubuntu-24.04 | typecheck, build all clients, rule-pack validation, unit/integration tests, demo |
 | `desktop.yml` | macos-latest, windows-latest, ubuntu-24.04 | typecheck; package unsigned; run the E2E workflow **against the packaged app**; upload screenshots and packages as 7–14-day CI artifacts |
 | `android.yml` | ubuntu-24.04 (KVM emulator, API 34) | Gradle debug build; E2E workflow on the emulator; unsigned release APK; artifacts |
-| `ios.yml` | macos-latest (iOS Simulator) | unsigned simulator and device builds; install, launch and screenshot; Appium E2E workflow; artifacts |
+| `ios.yml` | macos-latest (iOS Simulator) | unsigned device build and ad-hoc signed simulator builds; checks that Release builds do not enable WebView inspection; install, launch and screenshot; Appium E2E workflow; Release runtime inspection check; artifacts |
 
 No workflow publishes a release.
 
