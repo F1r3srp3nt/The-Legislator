@@ -125,8 +125,8 @@ and the HTML report show these.
 |---|---|---|---|
 | Credential storage | `sessionStorage` (cleared when the tab closes) | Electron `safeStorage`; memory only if no OS keystore | `capacitor-secure-storage-plugin` (Keychain / Android Keystore) |
 | Token exposure to UI code | page script holds the token | **never**: the main process attaches it; the renderer only calls `api:request` over IPC | WebView script calls the native HTTP plugin; the token lives in the native secure store and in memory |
-| Transport | same origin, strict CSP | HTTPS; plain HTTP only to loopback development hosts; redirects refused | native HTTP; HTTPS. Android release builds forbid cleartext; debug builds allow it only to `10.0.2.2`, `localhost` and `127.0.0.1`; iOS `NSAllowsLocalNetworking` (development) |
-| Renderer hardening | CSP `default-src 'self'` | `contextIsolation`, `sandbox`, no Node integration, CSP with `connect-src 'none'`, navigation and new windows refused (https links open in the system browser), permission requests denied, IPC sender checked against the bundled renderer URL, single instance, Electron fuses (`runAsNode` off, `NODE_OPTIONS` off, asar-only loading) | bundled files only; CSP; Android backups disabled |
+| Transport | same origin, strict CSP | HTTPS; plain HTTP only to loopback development hosts; redirects refused | native HTTP; HTTPS. Android release builds forbid cleartext; debug builds allow it only to `10.0.2.2`, `localhost` and `127.0.0.1`; iOS Release builds require HTTPS; Debug builds allow plain HTTP to local hosts |
+| Renderer hardening | CSP `default-src 'self'` | `contextIsolation`, `sandbox`, no Node integration, CSP with `connect-src 'none'`, navigation and new windows refused (https links open in the system browser), permission requests denied, IPC sender checked against the bundled renderer URL, single instance, Electron fuses (`runAsNode`, `NODE_OPTIONS` and the inspector off; asar-only loading with integrity check), no developer tools, exits when started with remote debugging | bundled files only; CSP; Android backups disabled |
 | Local file access | none | only folders chosen in the native dialog. A drive root or the whole home folder is refused. The runner enforces the list regardless of what the server requests | none |
 | Runner identity | — | separate `lgr_` runner token, registered via `POST /runners` (`runner:manage`), stored in `safeStorage`, revocable from any client | — |
 
@@ -162,11 +162,16 @@ Run from source:
 npm run desktop
 ```
 
-Package (unsigned) for the current OS:
+This starts the debuggable QA build, which has its own name and profile.
+
+Package for the current OS, without a developer signature:
 
 ```bash
 npm run desktop:package
 ```
+
+There are two packages. The default one is hardened: no debugger, no developer tools. The QA package
+(`npm run desktop:package:qa`) is for automated tests only and is never distributed.
 
 Outputs go to `out/desktop/`:
 - macOS: `.zip` and `.dmg`, arm64 and x64
@@ -177,8 +182,11 @@ electron-builder builds macOS packages only on macOS and Windows installers only
 with Wine. CI builds each on its own OS.
 
 Run the end-to-end workflow:
-- against a dev build: `npm run e2e:desktop`
-- against a packaged build: set `LEGISLATOR_DESKTOP_EXECUTABLE` to the packaged binary first
+- against a dev build: `npm run build:desktop:qa`, then `npm run e2e:desktop`
+- against a packaged build: set `LEGISLATOR_DESKTOP_EXECUTABLE` to the packaged QA binary first
+- hardened package: `node e2e/desktop-hardened.ts` with `LEGISLATOR_DESKTOP_EXECUTABLE` set to it
+
+To qualify a real Mac or Windows PC, use `npm run qualify:desktop` ([QUALIFICATION.md](QUALIFICATION.md)).
 
 On Linux without a display, use `xvfb-run -a npm run e2e:desktop`.
 
@@ -227,18 +235,10 @@ through the native accessibility tree; the mode used is written to `out/e2e/ios/
 
 The CI artifacts are test builds. None is signed for distribution.
 
-- **macOS** (`desktop-package-macOS`): open the `.dmg` (arm64 for Apple silicon, the other for
-  Intel) and drag *The Legislator* to Applications. The app has no Developer ID signature and is
-  not notarized, so Gatekeeper blocks the first launch. Allow it in System Settings → Privacy &
-  Security → "Open Anyway", or remove the download quarantine:
-
-  ```bash
-  xattr -dr com.apple.quarantine "/Applications/The Legislator.app"
-  ```
-- **Windows** (`desktop-package-Windows`): run `The Legislator Setup 0.1.0.exe` (it installs the x64
-  or arm64 build to match the PC), or unzip the `.zip` for your architecture and run
-  `The Legislator.exe`. No Authenticode signature: SmartScreen shows "Windows protected your PC";
-  choose "More info" → "Run anyway".
+- **macOS** and **Windows** (`desktop-package-*`): for developers inspecting a build. They have no
+  developer signature, so macOS and Windows warn about them or block them. That is correct for a
+  downloaded app without a known publisher. Do not switch those protections off. To try the app, build
+  it on the computer itself ([QUALIFICATION.md](QUALIFICATION.md)).
 - **Android** (`android-apks`): install `debug/app-debug.apk`, which is signed with the Android
   debug key. Allow installs from unknown sources, or use `adb install app-debug.apk`.
   `release/app-release-unsigned.apk` cannot be installed until it is signed. A phone cannot reach
@@ -246,24 +246,17 @@ The CI artifacts are test builds. None is signed for distribution.
   `http://localhost:8787`, or use an HTTPS server.
 - **iOS Simulator** (`ios-simulator-app-NOT-FOR-IPHONE`): unzip, then
   `xcrun simctl install booted "App.app"`. This build runs **only in the iOS Simulator** on a Mac.
-- **Physical iPhone**: no signed `.ipa` exists. Installing on an iPhone needs code signing:
-  - your own Mac with Xcode, an Apple ID added under Settings → Accounts, and a unique bundle
-    identifier: open `ios/App/App.xcodeproj`, choose your team under Signing & Capabilities, select
-    the iPhone and Run (with a free Apple ID the install expires after 7 days); or
-  - an Apple Developer Program membership for an ad hoc build (the iPhone's UDID registered in a
-    provisioning profile) or TestFlight.
-
-  On a phone, the app accepts only an HTTPS server URL; plain HTTP is limited to local development
-  hosts on the same device or emulator.
+- **Physical iPhone**: no signed `.ipa` exists. See [QUALIFICATION.md](QUALIFICATION.md#iphone) for
+  signing the app with your own Apple team.
 
 ### CI
 
 | Workflow | Runner | What it does |
 |---|---|---|
-| `core.yml` | ubuntu-24.04 | typecheck, build all clients, rule-pack validation, unit/integration tests, demo |
-| `desktop.yml` | macos-latest, windows-latest, ubuntu-24.04 | typecheck; package unsigned; run the E2E workflow **against the packaged app**; upload screenshots and packages as 7–14-day CI artifacts |
+| `core.yml` | ubuntu-24.04 | typecheck, build all clients, rule-pack validation, unit/integration tests, demo, layout and accessibility check at five widths |
+| `desktop.yml` | macos-latest, windows-latest, ubuntu-24.04 | typecheck and tests on each system; package the hardened and QA builds; run the ten-step workflow **against the packaged QA app**; check that the hardened app starts and refuses debuggers; macOS signature check; Windows installer install, run and uninstall; upload screenshots and the hardened packages as 7–14-day CI artifacts |
 | `android.yml` | ubuntu-24.04 (KVM emulator, API 34) | Gradle debug build; E2E workflow on the emulator; unsigned release APK; artifacts |
-| `ios.yml` | macos-latest (iOS Simulator) | unsigned device build and ad-hoc signed simulator builds; checks that Release builds do not enable WebView inspection; install, launch and screenshot; Appium E2E workflow; Release runtime inspection check; artifacts |
+| `ios.yml` | macos-latest (iOS Simulator) | unsigned device build and ad-hoc signed simulator builds; checks that Release builds do not enable WebView inspection and allow no plain HTTP; install, launch and screenshot; Appium E2E workflow; Release runtime inspection check; artifacts |
 
 No workflow publishes a release.
 
@@ -306,21 +299,25 @@ Not available to this work:
 - a local Android SDK: `dl.google.com` is not reachable from the development container, which also
   lacks KVM, so Android builds run only in CI
 
-## Release hardening still required (not done in this foundation)
+## Release blockers
 
-- **Signing.** None of these signing credentials exist:
-  - Apple Developer ID certificate and notarization (macOS)
-  - Windows Authenticode certificate
-  - Apple distribution certificate and provisioning profiles (iOS)
-  - Android upload keystore
+Done since the first native builds: the desktop inspector and developer tools are off in the default
+package, iOS Release builds have no plain-HTTP exception, and development sign-in is confined to
+loopback (see [SECURITY.md](SECURITY.md)).
 
-  All packages are unsigned. macOS Gatekeeper and Windows SmartScreen will warn on unsigned
-  builds, and unsigned iOS builds cannot be installed on devices.
-- **Desktop.**
-  - Disable the `enableNodeCliInspectArguments` fuse for release builds. It stays enabled so the
-    E2E harness can attach to the packaged app.
-  - Enable the hardened runtime and entitlements for notarization.
-- **iOS.** Remove `NSAllowsLocalNetworking` from App Store builds, through a Release-only
-  Info.plist.
-- **Mobile.** Push notifications for job completion, which need APNs/FCM credentials.
-- **Physical devices.** The apps have not been tested on any physical device.
+Still blocking a release:
+
+- **HCG Identity.** Production has no sign-in until the owner publishes the issuer and registers the
+  clients ([integrations/HCG-IDENTITY.md](integrations/HCG-IDENTITY.md)).
+- **Rules.** No rule is verified against its full authoritative text by a named person.
+- **Signing.** None of these exist for this project: Apple Developer ID certificate and notarization
+  (with the hardened runtime), Windows Authenticode certificate, Apple distribution certificate and
+  profiles, Android upload keystore.
+- **Bundle identifier.** `com.hakmicapital.legislator` differs from the identifiers of other HCG apps.
+  It must be settled before the first registration with Apple, Google or HCG Connect.
+- **Real devices.** No qualification on a person's Mac, a Windows PC, an iPhone or an Android phone
+  ([QUALIFICATION.md](QUALIFICATION.md)).
+- **Server.** No production host, backup and restore plan, or per-user rate limiting. The audit chain
+  needs an anchor outside the server.
+
+Not blocking: push notifications for finished jobs, which need APNs and FCM credentials.

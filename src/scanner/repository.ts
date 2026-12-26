@@ -102,15 +102,11 @@ export interface RepoInspectOptions {
 export function inspectRepository(opts: RepoInspectOptions): RepoInspection {
   const root = resolve(opts.path);
   const out: RepoInspection = { root: basename(root), inspectedAt: new Date().toISOString(), commit: '', ref: '', completeness: 'complete', filesInspected: 0, errors: [], manifests: [], dependencies: [], permissions: [], privacyManifests: [], deletionSignals: [], retentionSignals: [], docs: [], injectionSignals: [] };
-  let real: string;
-  try {
-    real = realpathSync(root);
-    if (!lstatSync(real).isDirectory()) throw new Error('not a directory');
-  } catch (e) {
+  const refuse = (message: string) => {
     out.completeness = 'failed';
-    out.errors.push(`Repository path not readable: ${(e as Error).message}`);
+    out.errors.push(message);
     return out;
-  }
+  };
   const realRoot = (r: string) => {
     try {
       return realpathSync(r);
@@ -118,11 +114,19 @@ export function inspectRepository(opts: RepoInspectOptions): RepoInspection {
       return resolve(r);
     }
   };
-  if (opts.allowedRoots && !opts.allowedRoots.map(realRoot).some((r) => real === r || real.startsWith(r.endsWith(sep) ? r : r + sep))) {
-    out.completeness = 'failed';
-    out.errors.push('Repository path is outside the configured allowed roots.');
-    return out;
+  const roots = opts.allowedRoots;
+  const inside = (p: string, r: string) => p === r || p.startsWith(r.endsWith(sep) ? r : r + sep);
+  // Every path outside the roots gets the same answer, whether or not it exists.
+  const outside = 'Repository path is outside the configured allowed roots.';
+  let real: string;
+  try {
+    real = realpathSync(root);
+  } catch (e) {
+    if (roots && !roots.some((r) => inside(root, resolve(r)) || inside(root, realRoot(r)))) return refuse(outside);
+    return refuse(`Repository path not readable: ${(e as Error).message}`);
   }
+  if (roots && !roots.some((r) => inside(real, realRoot(r)))) return refuse(outside);
+  if (!lstatSync(real).isDirectory()) return refuse('Repository path not readable: not a directory');
   Object.assign(out, readGitCommit(real));
 
   const stack = [real];

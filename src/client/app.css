@@ -90,5 +90,6 @@ main > footer { margin-top: 28px; border-top: 1px solid var(--line); padding-top
   .refine > .grow { flex-basis: 100%; }
   button, .btn { min-height: 44px; }
   input, select, textarea { font-size: 16px; }
+  input:not([type=checkbox]), select { min-height: 44px; }
   .login { margin: calc(16px + env(safe-area-inset-top)) 12px; }
 }

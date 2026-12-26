@@ -43,7 +43,8 @@ decision, capability matrix, security model and build instructions per target ar
 | Android | `npm run mobile:sync && (cd android && ./gradlew assembleDebug)` | `android.yml` (emulator E2E) |
 | iOS | `npm run mobile:sync`, then `xcodebuild` (see PLATFORMS.md) | `ios.yml` (simulator E2E) |
 
-No release has been published; all packages are unsigned CI artifacts.
+No release has been published. Packages have no developer signature and are development artifacts.
+To qualify a real Mac, iPhone or Windows PC, see [docs/QUALIFICATION.md](docs/QUALIFICATION.md).
 
 ## What milestone 1 does
 

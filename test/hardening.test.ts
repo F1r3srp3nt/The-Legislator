@@ -8,7 +8,9 @@ import { tmpdir } from 'node:os';
 import { loadConfig } from '../src/server/config.ts';
 import { redactText } from '../src/core/redact.ts';
 import { requirementStanding } from '../src/core/schemas/rule.ts';
-import { startServer, waitForAssessment, rules, SAMPLE_REPO } from './helpers.ts';
+import { Budget } from '../src/core/schemas/assessment.ts';
+import { inspectRepository } from '../src/scanner/repository.ts';
+import { startServer, waitForAssessment, rules, ROOT, SAMPLE_REPO } from './helpers.ts';
 import { demoProfile } from '../fixtures/profiles.ts';
 
 const dir = mkdtempSync(join(tmpdir(), 'legislator-config-'));
@@ -141,4 +143,12 @@ test('requirements carry their standing and source record; nothing researched so
   } finally {
     await s.close();
   }
+});
+
+test('a repository path outside the allowed roots gets the same answer whether or not it exists', () => {
+  const inspect = (path: string) => inspectRepository({ path, budget: Budget.parse({}), allowedRoots: [join(ROOT, 'fixtures')] });
+  const existing = inspect(join(ROOT, 'package.json')).errors;
+  assert.deepEqual(existing, inspect(join(ROOT, 'no-such-folder')).errors);
+  assert.match(existing[0], /outside the configured allowed roots/);
+  assert.match(inspect(join(ROOT, 'fixtures', 'no-such-folder')).errors[0], /not readable/);
 });
