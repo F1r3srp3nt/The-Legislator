@@ -17,7 +17,8 @@ const setup = resolve(process.argv[2] ?? '');
 assert.ok(existsSync(setup), `installer not found: ${setup}`);
 const log = (m: string) => console.log(`[windows-installer] ${m}`);
 const ps = (command: string) => execFileSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', command], { encoding: 'utf8' }).trim();
-const entry = () => ps("Get-ChildItem 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall','HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall' | Get-ItemProperty | Where-Object { $_.DisplayName -like 'The Legislator*' -and $_.DisplayName -notlike '*QA*' } | ForEach-Object { $_.PSPath }");
+/** The app's entry under "Installed apps", or ''. A new Windows account has no per-user key yet. */
+const entry = () => ps("'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall','HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall' | Where-Object { Test-Path $_ } | Get-ChildItem | Get-ItemProperty | Where-Object { $_.DisplayName -like 'The Legislator*' -and $_.DisplayName -notlike '*QA*' } | ForEach-Object { $_.PSPath }");
 assert.equal(entry(), '', 'The Legislator is already installed; not touching it');
 
 const quoted = (p: string) => `'${p.replace(/'/g, "''")}'`;
