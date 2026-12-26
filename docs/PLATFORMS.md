@@ -262,19 +262,19 @@ No workflow publishes a release.
 
 ## Verification status (2026-12-26)
 
-**Tested commit: `2e2a0e0`** (2e2a0e0b8b08ae5b78c8218078626f248003d953). Later commits change docs and
+**Tested commit: `254fe06`** (254fe06e0e2d033bbc1bb4d2cc9abc4789520224). Later commits change docs and
 screenshots only. Evidence comes from GitHub Actions; screenshots are in `docs/screenshots/`, and each
 folder's `SOURCE.txt` names the commit and run. These are CI machines, an emulator and a Simulator.
 **No personal computer or physical device has been qualified** ([QUALIFICATION.md](QUALIFICATION.md)).
 
 | Platform | Run | Checked | Package and signature |
 |---|---|---|---|
-| Core and web | core 51974411048 | 68 tests; 15 screens at five widths in Chrome, with no sideways scrolling and no serious axe findings | served by the server |
-| macOS arm64 | desktop 51974411068: hardened-app checks passed; the ten-step workflow is **pending** | ten-step workflow in the packaged QA app with the Keychain; hardened app starts and refuses debuggers; signature state | `.dmg` and `.zip`, ad-hoc signature, not notarized. The Intel build was not run. |
-| Windows x64 | desktop 51974411068 | the same with DPAPI; the installer installs per user, runs and uninstalls | NSIS installer and `.zip`, no Authenticode signature. The arm64 build was not run. |
-| Linux x64 (development) | desktop 51974411068 | the same; tokens are kept in memory only (no keyring on the runner) | AppImage |
-| Android | android 51974411061 | workflow on an API 34 emulator; the release APK is not debuggable | debug APK (debug key), unsigned release APK |
-| iOS | ios 51970666100, on `103e9bb` | workflow in the iPhone Simulator with the Keychain; Release builds are not inspectable and allow no plain HTTP | Simulator `.app` only. **No `.ipa`.** Device build compiles, unsigned. |
+| Core and web | core 51977569795 | 69 tests; 15 screens at five widths in Chrome, with no sideways scrolling and no serious axe findings | served by the server |
+| macOS arm64 | desktop 51977569736 | ten-step workflow in the packaged QA app with the Keychain; hardened app starts and refuses debuggers; ad-hoc signature valid | `.dmg` and `.zip`, ad-hoc signature, not notarized. The Intel build was not run. |
+| Windows x64 | desktop 51977569736 | the same with DPAPI; the installer installs per user, runs and uninstalls | NSIS installer and `.zip`, no Authenticode signature. The arm64 build was not run. |
+| Linux x64 (development) | desktop 51977569736 | the same; tokens are kept in memory only (no keyring on the runner) | AppImage |
+| Android | android 51977569750 | workflow on an API 34 emulator; the release APK is not debuggable | debug APK (debug key), unsigned release APK |
+| iOS | ios 51977569765 | workflow in the iPhone Simulator with the Keychain; Release builds are not inspectable and allow no plain HTTP | Simulator `.app` only. **No `.ipa`.** Device build compiles, unsigned. |
 
 The ten steps are: launch, sign in, permit a repository, inspect it, get findings from pinned rules,
 review evidence, acknowledge, reassess, export, then restart and verify the saved state. The test answers the

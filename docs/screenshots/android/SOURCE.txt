@@ -1,3 +1,3 @@
 Native Android app (debug APK) on an Android emulator (API 34, Pixel 6 profile) in GitHub Actions.
-Tested commit: 2e2a0e0b8b08ae5b78c8218078626f248003d953 (android workflow run 51974411061).
+Tested commit: 254fe06e0e2d033bbc1bb4d2cc9abc4789520224 (android workflow run 51977569750).
 Captured with adb screencap by e2e/android.e2e.ts. Signed in with local development authentication (auditor@hcg.local).

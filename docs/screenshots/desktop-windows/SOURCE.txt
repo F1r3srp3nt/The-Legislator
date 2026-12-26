@@ -1,3 +1,3 @@
 Windows 10.0.26100 x64 (GitHub windows-latest), packaged QA app; 00-hardened-build.png is the hardened app.
-Tested commit: 2e2a0e0b8b08ae5b78c8218078626f248003d953 (desktop workflow run 51974411068).
+Tested commit: 254fe06e0e2d033bbc1bb4d2cc9abc4789520224 (desktop workflow run 51977569736).
 Captured by e2e/desktop.e2e.ts (Playwright attached to the packaged app) and e2e/desktop-hardened.ts. The system folder and save dialogs are answered by the test; everything else is the real app. Local development authentication (admin@hcg.local), synthetic data.
