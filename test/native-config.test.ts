@@ -40,6 +40,12 @@ test('desktop: the default package is not debuggable; the QA package has its own
   }
 });
 
+test('desktop: local macOS builds are signed ad hoc, never with a certificate from the Keychain', () => {
+  assert.match(read('electron-builder.yml'), /^  identity: "-"\n  sign: \.\/scripts\/sign-adhoc\.cjs$/m);
+  assert.ok(!/^\s+(sign|identity):/m.test(read('electron-builder.qa.yml')), 'the QA build inherits it');
+  assert.match(read('scripts/sign-adhoc.cjs'), /'--sign', '-', app/);
+});
+
 test('no WebView inspection override is committed for either phone platform', () => {
   assert.ok(!read('capacitor.config.json').includes('webContentsDebuggingEnabled'));
 });

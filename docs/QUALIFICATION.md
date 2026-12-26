@@ -54,7 +54,8 @@ npm run qualify:desktop -- --hands-on-only
 
 ### Signing on the Mac
 
-The local build has an **ad-hoc** signature: valid on that Mac, but it names no developer.
+The local build has an **ad-hoc** signature: valid on that Mac, but it names no developer. The build never
+uses a certificate from your Keychain, even if one is there.
 
 | Goal | What it takes |
 |---|---|

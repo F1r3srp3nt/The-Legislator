@@ -1,3 +1,3 @@
-Ubuntu 24.04 x64 (GitHub ubuntu-24.04, Xvfb), packaged unsigned app (linux-unpacked) from electron-builder. Development platform only.
-Tested commit: 065c160acc1af256b4a3ee3c13cb8c708139f37a (desktop workflow run 46850616616; PR merge ref 11e69bc6).
-Captured by e2e/desktop.e2e.ts. Tokens are memory-only on this runner (no Secret Service keyring). Local development authentication (admin@hcg.local).
+Linux x64 (GitHub ubuntu-24.04, Xvfb), packaged QA app.
+Tested commit: 2e2a0e0b8b08ae5b78c8218078626f248003d953 (desktop workflow run 51974411068).
+Captured by e2e/desktop.e2e.ts (Playwright attached to the packaged app) and e2e/desktop-hardened.ts. The system folder and save dialogs are answered by the test; everything else is the real app. Local development authentication (admin@hcg.local), synthetic data.

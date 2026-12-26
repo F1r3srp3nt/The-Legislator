@@ -138,10 +138,11 @@ Open http://127.0.0.1:8787 and sign in as one of the seeded **local development*
 - `viewer@hcg.local`
 - `owner@other.local` (a separate tenant, for isolation checks)
 
-Screenshots from a local run against the fixtures are in `docs/screenshots/`:
-[assessment](docs/screenshots/assessment.png), [finding detail](docs/screenshots/finding-detail.png),
-[human review queue](docs/screenshots/review-queue.png) and
-[standards and jurisdiction coverage](docs/screenshots/coverage.png).
+Screenshots from CI with synthetic data are in `docs/screenshots/`, for example
+[assessment](docs/screenshots/web/assessment-1320.png), [finding](docs/screenshots/web/finding-1320.png),
+[findings on a phone width](docs/screenshots/web/findings-375.png) and
+[standards and jurisdiction coverage](docs/screenshots/web/coverage-1320.png). Each folder's `SOURCE.txt`
+names the tested commit.
 
 ## CLI
 

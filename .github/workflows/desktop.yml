@@ -39,6 +39,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     env:
+      # electron-builder skips signing on pull requests to protect certificates. CI has none; this only
+      # allows the ad-hoc signature from scripts/sign-adhoc.cjs.
+      CSC_FOR_PULL_REQUEST: 'true'
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'
     steps:
       - uses: actions/checkout@v4
@@ -67,7 +70,7 @@ jobs:
           codesign -dv "$app" 2>&1 | grep -E "Identifier|Signature|TeamIdentifier"
           spctl --assess --type execute --verbose=2 "$app" 2>&1 || echo "Gatekeeper does not accept this build as a download, as expected without a Developer ID signature"
       - name: End-to-end workflow against the packaged app (macOS/Windows)
-        if: runner.os != 'Linux'
+        if: ${{ !cancelled() && runner.os != 'Linux' }}
         env:
           LEGISLATOR_DESKTOP_EXECUTABLE: ${{ github.workspace }}/${{ matrix.qaexe }}
         run: node --disable-warning=ExperimentalWarning e2e/desktop.e2e.ts

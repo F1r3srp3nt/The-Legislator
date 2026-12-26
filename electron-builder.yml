@@ -39,7 +39,9 @@ mac:
   # developer, cannot be notarized and is not a distribution signature. Real signing uses the owner's
   # certificate on the owner's Mac (docs/PLATFORMS.md). Hardened runtime needs that certificate:
   # with an ad-hoc signature its library validation rejects Electron's own framework.
+  # The signing step is ours so that a certificate in the Keychain can never be picked up by accident.
   identity: "-"
+  sign: ./scripts/sign-adhoc.cjs
   hardenedRuntime: false
 win:
   target:
