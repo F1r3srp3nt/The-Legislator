@@ -78,17 +78,17 @@ jobs:
         run: |
           xvfb-run -a -s "-screen 0 1600x1000x24" node --disable-warning=ExperimentalWarning e2e/desktop.e2e.ts
       - name: Hardened package starts, and refuses debuggers (macOS/Windows)
-        if: runner.os != 'Linux'
+        if: ${{ !cancelled() && runner.os != 'Linux' }}
         env:
           LEGISLATOR_DESKTOP_EXECUTABLE: ${{ github.workspace }}/${{ matrix.exe }}
         run: node --disable-warning=ExperimentalWarning e2e/desktop-hardened.ts
       - name: Hardened package starts, and refuses debuggers (Linux)
-        if: runner.os == 'Linux'
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
         env:
           LEGISLATOR_DESKTOP_EXECUTABLE: ${{ github.workspace }}/${{ matrix.exe }}
         run: xvfb-run -a -s "-screen 0 1600x1000x24" node --disable-warning=ExperimentalWarning e2e/desktop-hardened.ts
       - name: Windows installer installs per user, runs and uninstalls
-        if: runner.os == 'Windows'
+        if: ${{ !cancelled() && runner.os == 'Windows' }}
         run: |
           $setup = (Get-ChildItem out/desktop/*Setup*.exe | Select-Object -First 1).FullName
           node --disable-warning=ExperimentalWarning e2e/windows-installer.ts "$setup"

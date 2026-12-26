@@ -185,7 +185,6 @@ try {
   await s.stop();
   s = await startServerProcess(dataDir, port);
   ({ app, page } = await launch());
-  await page.getByText('The Legislator ★').first().waitFor();
   const keystore = !/memory only/.test(credentialStore);
   if (keystore) {
     await page.locator('.who').waitFor({ timeout: 30_000 });

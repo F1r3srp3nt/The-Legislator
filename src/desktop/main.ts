@@ -287,6 +287,10 @@ app.whenReady().then(() => {
   }
   session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
   session.defaultSession.setPermissionCheckHandler(() => false);
+  // Chromium otherwise downloads spelling dictionaries from Google, even with spellcheck: false. Only an
+  // empty language list prevents it; setSpellCheckerEnabled(false) does not. No effect on macOS, which
+  // uses the system spell checker.
+  session.defaultSession.setSpellCheckerLanguages([]);
   load();
   registerIpc();
   createWindow();
