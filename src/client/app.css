@@ -26,6 +26,9 @@ button.primary { background: #3a3424; border-color: var(--accent); color: #f4ead
 button:disabled { opacity: .5; cursor: not-allowed; }
 td button, .row > button, .row > .btn { white-space: nowrap; }
 input, select, textarea { background: #0f1114; color: var(--text); border: 1px solid #3a404a; border-radius: 6px; padding: 6px 8px; font: inherit; width: 100%; }
+/* Drawn here because WebKit ignores the height of native drop-downs and hides their arrow on dark backgrounds.
+   Gradients instead of an image: the content security policy allows no data: images. */
+select:not([multiple]) { appearance: none; padding-right: 32px; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: right 17px center, right 12px center; background-size: 5px 5px; background-repeat: no-repeat; }
 textarea { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; min-height: 120px; }
 label { display: block; margin: 8px 0 3px; color: var(--muted); font-size: 13px; }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
