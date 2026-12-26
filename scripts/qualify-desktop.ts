@@ -15,6 +15,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync
 import { join, relative } from 'node:path';
 import { ROOT, SAMPLE_REPO } from '../test/helpers.ts';
 import { demoProfile } from '../fixtures/profiles.ts';
+import { signatureStatus } from '../e2e/powershell.ts';
 import { freePort, startServerProcess } from '../e2e/server-process.ts';
 
 const args = new Set(process.argv.slice(2));
@@ -82,7 +83,13 @@ if (!args.has('--hands-on-only')) {
     facts.keychainItem = spawnSync('security', ['find-generic-password', '-s', 'The Legislator QA Safe Storage']).status === 0 ? 'present: "The Legislator QA Safe Storage" (value not read)' : 'not found';
     facts.signingIdentities = `${(read('security', ['find-identity', '-v', '-p', 'codesigning']).match(/(\d+) valid identities found/) ?? [, 'unknown'])[1]} available on this Mac (names not recorded)`;
   }
-  if (win) facts.signature = read('powershell', ['-NoProfile', '-Command', `(Get-AuthenticodeSignature '${app.replace(/'/g, "''")}').Status`]);
+  if (win) {
+    try {
+      facts.signature = signatureStatus(app);
+    } catch (e) {
+      facts.signature = `not available (${(e as Error).message.split('\n')[0]})`;
+    }
+  }
 
   const flow = existsSync(join(out, 'RESULT.json')) ? JSON.parse(readFileSync(join(out, 'RESULT.json'), 'utf8')) : null;
   const ok = Object.values(results).every((r) => r === 'passed');

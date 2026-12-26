@@ -11,26 +11,24 @@ import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { ROOT } from '../test/helpers.ts';
+import { powershell as ps, quoted, signatureStatus } from './powershell.ts';
 
 if (process.platform !== 'win32') throw new Error('Windows only');
 const setup = resolve(process.argv[2] ?? '');
 assert.ok(existsSync(setup), `installer not found: ${setup}`);
 const log = (m: string) => console.log(`[windows-installer] ${m}`);
-const ps = (command: string) => execFileSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', command], { encoding: 'utf8' }).trim();
 /** The app's entry under "Installed apps", or ''. A new Windows account has no per-user key yet. */
 const entry = () => ps("'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall','HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall' | Where-Object { Test-Path $_ } | Get-ChildItem | Get-ItemProperty | Where-Object { $_.DisplayName -like 'The Legislator*' -and $_.DisplayName -notlike '*QA*' } | ForEach-Object { $_.PSPath }");
 assert.equal(entry(), '', 'The Legislator is already installed; not touching it');
 
-const quoted = (p: string) => `'${p.replace(/'/g, "''")}'`;
-const signature = ps(`(Get-AuthenticodeSignature ${quoted(setup)}).Status`);
-log(`installer signature: ${signature}`);
+log(`installer signature: ${signatureStatus(setup)}`);
 const parent = mkdtempSync(join(tmpdir(), 'legislator-install-'));
 const target = join(parent, 'app');
 try {
   // /S = silent, /D = folder (last argument, unquoted by NSIS rules; this path has no spaces).
   ps(`$p = Start-Process -FilePath ${quoted(setup)} -ArgumentList '/S','/D=${target}' -Wait -PassThru; if ($p.ExitCode -ne 0) { throw "exit $($p.ExitCode)" }`);
   const exe = join(target, 'The Legislator.exe');
-  assert.ok(existsSync(exe), 'installed for the current user, without administrator rights');
+  assert.ok(existsSync(exe), 'the app is in the chosen folder');
   assert.match(entry(), /HKEY_CURRENT_USER/, 'registered per user, not for the whole machine');
   log(`installed: ${target}`);
   execFileSync(process.execPath, ['--disable-warning=ExperimentalWarning', join(ROOT, 'e2e', 'desktop-hardened.ts')], { stdio: 'inherit', env: { ...process.env, LEGISLATOR_DESKTOP_EXECUTABLE: exe } });
