@@ -24,9 +24,9 @@ electronFuses:
   enableCookieEncryption: true
   enableNodeOptionsEnvironmentVariable: false
   onlyLoadAppFromAsar: true
-  # Kept enabled so the packaged app can be driven by the E2E harness (Playwright attaches via
-  # the inspector). Release builds must disable it — tracked in docs/PLATFORMS.md.
-  enableNodeCliInspectArguments: true
+  # Off here. Only the separately named QA package (electron-builder.qa.yml) can be attached to.
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
   loadBrowserProcessSpecificV8Snapshot: false
 mac:
   category: public.app-category.business
@@ -35,7 +35,11 @@ mac:
       arch: [arm64, x64]
     - target: dmg
       arch: [arm64, x64]
-  identity: null
+  # "-" is an ad-hoc signature: valid for launching on the Mac that built it, but it identifies no
+  # developer, cannot be notarized and is not a distribution signature. Real signing uses the owner's
+  # certificate on the owner's Mac (docs/PLATFORMS.md). Hardened runtime needs that certificate:
+  # with an ad-hoc signature its library validation rejects Electron's own framework.
+  identity: "-"
   hardenedRuntime: false
 win:
   target:

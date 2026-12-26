@@ -9,14 +9,28 @@
  * - The local runner reads only folders the user picked in a native dialog; the server cannot
  *   widen that list. Scan inputs are redacted before upload (and again on the server).
  * - Navigation, new windows, webviews and permission requests are refused.
+ * - The default build refuses to start under a debugger or with web security switched off, and has
+ *   no developer tools. Automated tests use a separate QA build (own name, app ID and profile).
  */
-import { app, BrowserWindow, dialog, ipcMain, safeStorage, session, shell, type IpcMainInvokeEvent } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Menu, safeStorage, session, shell, type IpcMainInvokeEvent } from 'electron';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { RemoteRunner, type JobOutcome } from '../runner/remote.ts';
 import { assertApiPath, normalizeServerUrl, type ApiResponse, type LocalRunnerStatus } from '../client/platform.ts';
+
+/** Set by scripts/build-clients.mjs: true only in the separately named, debuggable QA build. */
+declare const __QA_BUILD__: boolean;
+
+// Chromium switches are not covered by the Electron fuses. Any of these would let another local process
+// read the session or drive the app, so the default build stops before it opens a window.
+const REFUSED_SWITCHES = ['remote-debugging-port', 'remote-debugging-pipe', 'remote-debugging-address', 'remote-allow-origins', 'inspect', 'inspect-brk', 'inspect-port', 'disable-web-security', 'load-extension', 'js-flags', ...(process.platform === 'linux' ? [] : ['no-sandbox'])];
+const refused = __QA_BUILD__ ? [] : REFUSED_SWITCHES.filter((s) => app.commandLine.hasSwitch(s));
+if (refused.length) {
+  console.error(`The Legislator does not start with: ${refused.map((s) => `--${s}`).join(', ')}`);
+  process.exit(78);
+}
 
 // Test isolation: a separate profile directory (never used for real credentials in CI).
 if (process.env.LEGISLATOR_DESKTOP_USER_DATA) app.setPath('userData', process.env.LEGISLATOR_DESKTOP_USER_DATA);
@@ -172,8 +186,8 @@ function registerIpc() {
     store.serverUrl = next;
     save();
   });
-  handle('auth:dev', async (email: string) => {
-    const r = await call('POST', '/api/v1/dev/login', { email: String(email) }, false);
+  handle('auth:dev', async (email: string, passcode?: string) => {
+    const r = await call('POST', '/api/v1/dev/login', { email: String(email), passcode: passcode === undefined ? undefined : String(passcode) }, false);
     if (r.status !== 200) throw new Error((r.data as { error?: { message?: string } })?.error?.message ?? `HTTP ${r.status}`);
     memory.sessionToken = String((r.data as { token: string }).token);
     save();
@@ -225,7 +239,7 @@ function registerIpc() {
     return runnerStatus();
   });
   handle('desktop:cancel', () => runtime.runner?.cancelCurrent());
-  handle('desktop:info', () => ({ platformName: `${{ darwin: 'macOS', win32: 'Windows', linux: 'Linux' }[process.platform as string] ?? process.platform} ${os.release()} (${process.arch})`, credentialStore: keystore().description }));
+  handle('desktop:info', () => ({ platformName: `${{ darwin: 'macOS', win32: 'Windows', linux: 'Linux' }[process.platform as string] ?? process.platform} ${os.release()} (${process.arch})${__QA_BUILD__ ? ' · QA build, debuggable — not for real data' : ''}`, credentialStore: keystore().description }));
 }
 
 // ------------------------------------------------------------ windows and hardening
@@ -235,9 +249,9 @@ function createWindow() {
     height: 900,
     minWidth: 420,
     backgroundColor: '#121417',
-    title: 'The Legislator ★',
+    title: `The Legislator ★${__QA_BUILD__ ? ' — QA build' : ''}`,
     show: false,
-    webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, webSecurity: true, spellcheck: false },
+    webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, webSecurity: true, spellcheck: false, devTools: __QA_BUILD__ },
   });
   win.once('ready-to-show', () => win?.show());
   void win.loadFile(RENDERER);
@@ -260,6 +274,17 @@ app.on('web-contents-created', (_e, contents) => {
   });
 });
 app.whenReady().then(() => {
+  // The default Electron menu offers Reload and Developer Tools; keep only what the app needs.
+  if (!__QA_BUILD__) {
+    Menu.setApplicationMenu(
+      Menu.buildFromTemplate([
+        ...(process.platform === 'darwin' ? [{ role: 'appMenu' as const }] : [{ label: 'File', submenu: [{ role: 'quit' as const }] }]),
+        { role: 'editMenu' },
+        { label: 'View', submenu: [{ role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }, { type: 'separator' }, { role: 'togglefullscreen' }] },
+        { role: 'windowMenu' },
+      ]),
+    );
+  }
   session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
   session.defaultSession.setPermissionCheckHandler(() => false);
   load();

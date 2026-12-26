@@ -46,14 +46,6 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<!-- Development: allows plain HTTP only to local hosts (localhost, *.local, unqualified names)
-		     so a simulator can reach a Legislator server on the same Mac. Remote servers still require
-		     HTTPS. Release hardening (docs/PLATFORMS.md) removes this from App Store builds. -->
-		<key>NSAllowsLocalNetworking</key>
-		<true/>
-	</dict>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 </dict>

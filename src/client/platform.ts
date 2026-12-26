@@ -54,7 +54,7 @@ export interface Platform {
   /** Unauthenticated API call (meta, development user list). */
   requestPublic(method: string, path: string, body?: unknown): Promise<ApiResponse>;
   /** Local development sign-in (refused by servers in production). */
-  signInDevelopment(email: string): Promise<void>;
+  signInDevelopment(email: string, passcode?: string): Promise<void>;
   signedIn(): Promise<boolean>;
   signOut(): Promise<void>;
   setOrganization(orgId: string): Promise<void>;

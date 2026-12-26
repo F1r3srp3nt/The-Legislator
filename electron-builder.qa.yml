@@ -1,0 +1,11 @@
+# QA package: the same sources and settings as electron-builder.yml, but debuggable so that the E2E
+# harness can attach. It has its own name, app ID, profile folder and Keychain item, so it never
+# replaces or shares data with an installed copy of The Legislator. Never distribute it.
+extends: ./electron-builder.yml
+appId: com.hakmicapital.legislator.qa
+productName: The Legislator QA
+directories:
+  app: dist/desktop-qa
+  output: out/desktop-qa
+electronFuses:
+  enableNodeCliInspectArguments: true

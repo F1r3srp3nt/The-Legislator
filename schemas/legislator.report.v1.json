@@ -787,10 +787,38 @@
                   "default": false,
                   "type": "boolean"
                 },
+                "standing": {
+                  "type": "string",
+                  "enum": [
+                    "verified_requirement",
+                    "informational_guidance",
+                    "draft_interpretation",
+                    "unverified_source",
+                    "not_in_force"
+                  ]
+                },
                 "provision": {
                   "type": "string"
                 },
                 "sourceUrl": {
+                  "type": "string"
+                },
+                "sourceTitle": {
+                  "type": "string"
+                },
+                "sourceAuthority": {
+                  "type": "string"
+                },
+                "sourceVersion": {
+                  "type": "string"
+                },
+                "effectiveDate": {
+                  "type": "string"
+                },
+                "applicationDate": {
+                  "type": "string"
+                },
+                "ruleReviewed": {
                   "type": "string"
                 },
                 "applicability": {

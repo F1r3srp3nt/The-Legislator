@@ -7,6 +7,7 @@ import { redactValue } from '../redact.ts';
 export const REPORT_DISCLAIMER =
   'The Legislator reports technical observations and evidence-linked assessments for the rule packs, checks and scope listed. ' +
   'It does not assess "all laws", does not certify conformity with any standard, and does not guarantee compliance. ' +
+  'It is not legal advice and does not replace advice from a qualified lawyer. ' +
   'Assessment categories other than "confirmed violation" are not legal conclusions; a confirmed violation requires a recorded, authorized human legal review or an authoritative determination. ' +
   'Statutory maximum penalties are shown with their legal preconditions for reference only and are not liability estimates.';
 

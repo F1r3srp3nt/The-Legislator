@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { RequirementStanding } from './rule.ts';
 import {
   AssessmentCategory,
   CheckFamily,
@@ -162,8 +163,17 @@ export const RequirementRef = z.object({
   sourceVerification: z.enum(['none', 'search_excerpt', 'full_text']).default('none'),
   /** True only for active rules verified against the full authoritative text. */
   authoritative: z.boolean().default(false),
+  /** Derived from rule status, source category and source verification (requirementStanding). */
+  standing: RequirementStanding.optional(),
   provision: z.string(),
   sourceUrl: z.string(),
+  /** Source record copied from the pinned rule. Optional: absent in findings stored before these fields existed. */
+  sourceTitle: z.string().optional(),
+  sourceAuthority: z.string().optional(),
+  sourceVersion: z.string().optional(),
+  effectiveDate: z.string().optional(),
+  applicationDate: z.string().optional(),
+  ruleReviewed: z.string().optional(),
   applicability: ApplicabilityStatus,
   applicabilityRationale: z.array(z.string()),
 });

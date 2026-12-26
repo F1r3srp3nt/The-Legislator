@@ -26,8 +26,8 @@ const web: Platform = {
   setServerUrl: async () => undefined,
   request: (m, p, b) => httpRequest('', m, p, b, auth()),
   requestPublic: (m, p, b) => httpRequest('', m, p, b, {}),
-  async signInDevelopment(email) {
-    const r = await httpRequest('', 'POST', '/api/v1/dev/login', { email }, {});
+  async signInDevelopment(email, passcode) {
+    const r = await httpRequest('', 'POST', '/api/v1/dev/login', { email, passcode }, {});
     if (r.status !== 200) throw new Error(r.data?.error?.message ?? `HTTP ${r.status}`);
     sessionStorage.setItem('lgt', r.data.token);
   },

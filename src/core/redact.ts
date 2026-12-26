@@ -14,7 +14,7 @@ const PATTERNS: Array<{ name: string; re: RegExp; replace?: (m: string, ...g: st
   { name: 'stripe_key', re: /\b(sk|rk|pk)_(live|test)_[A-Za-z0-9]{10,}\b/g },
   { name: 'google_api_key', re: /\bAIza[0-9A-Za-z_-]{30,}\b/g },
   { name: 'anthropic_openai_key', re: /\bsk-(ant-)?[A-Za-z0-9_-]{20,}\b/g },
-  { name: 'legislator_token', re: /\blgt_[A-Za-z0-9_-]{16,}\b/g },
+  { name: 'legislator_token', re: /\b(?:lgt_|lgr_|whsec_)[A-Za-z0-9_-]{16,}/g },
   {
     name: 'assignment',
     re: /\b([A-Za-z0-9_.-]*(?:password|passwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key|client[_-]?secret|auth[_-]?token|authorization)[A-Za-z0-9_.-]*)(\s*[:=]\s*|"\s*:\s*")(["']?)([^\s"'&,;<>]{4,})/gi,

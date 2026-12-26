@@ -73,8 +73,8 @@ const mobile: Platform = {
   },
   request: (m, p, b) => request(m, p, b, true),
   requestPublic: (m, p, b) => request(m, p, b, false),
-  async signInDevelopment(email) {
-    const r = await request('POST', '/api/v1/dev/login', { email }, false);
+  async signInDevelopment(email, passcode) {
+    const r = await request('POST', '/api/v1/dev/login', { email, passcode }, false);
     if (r.status !== 200) throw new Error(r.data?.error?.message ?? `HTTP ${r.status}`);
     cache.token = String(r.data.token);
     await secureSet(KEY.token, cache.token);

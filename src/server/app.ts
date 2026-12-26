@@ -4,12 +4,13 @@
  * use, HCG systems and a future macOS client.
  */
 import http from 'node:http';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { join, resolve, extname } from 'node:path';
 import { openDb } from './db.ts';
 import { HttpError, Service, notFound, invalid, type Actor } from './service.ts';
 import { SecretBox, can, PERMISSION_MATRIX, ROLES, type Permission, type Role } from './security.ts';
-import type { Config } from './config.ts';
+import { LOOPBACK_HOSTS, type Config } from './config.ts';
 import { JobRunner } from './jobs.ts';
 import { Webhooks, WEBHOOK_EVENTS } from './webhooks.ts';
 import { renderReportHtml } from '../core/report/html.ts';
@@ -33,6 +34,8 @@ interface Ctx {
   role: Role | null;
   /** Set for routes authenticated with a runner token (perm 'runner'). */
   runnerId: string | null;
+  /** The presented user bearer token ('' when none). Never logged or returned. */
+  token: string;
 }
 type Handler = (ctx: Ctx) => unknown | Promise<unknown>;
 interface Route {
@@ -87,9 +90,22 @@ export function createApp(config: Config): App {
     capabilities: { privateTargets: config.allowPrivateTargets, repositoryInspection: config.repoRoots.length > 0, embeddedRunner: config.embeddedRunner },
     embeddedRunner: config.embeddedRunner ? service.embeddedRunnerInfo(config.runnerLabel) : null,
     developmentAuth: config.authMode === 'local-dev',
+    developmentPasscodeRequired: config.authMode === 'local-dev' && !!config.devPasscode,
   }));
+  const passcodeFailures = { count: 0, at: 0 };
   route('POST', '/api/v1/dev/login', 'public', (c) => {
     if (config.authMode !== 'local-dev') throw new HttpError(404, 'not_found', 'not found');
+    if (config.devPasscode) {
+      const digest = (v: string) => createHash('sha256').update(v).digest();
+      const waiting = passcodeFailures.count >= 5 && Date.now() - passcodeFailures.at < 30_000;
+      if (waiting) throw new HttpError(429, 'too_many_attempts', 'too many wrong passcodes; wait 30 seconds');
+      if (!timingSafeEqual(digest(String((c.body as { passcode?: string })?.passcode ?? '')), digest(config.devPasscode))) {
+        passcodeFailures.count++;
+        passcodeFailures.at = Date.now();
+        throw new HttpError(401, 'unauthorized', 'development passcode required');
+      }
+      passcodeFailures.count = 0;
+    }
     const email = String((c.body as { email?: string })?.email ?? '');
     const u = service.userByEmail(email);
     if (!u) throw new HttpError(401, 'unauthorized', 'unknown development user');
@@ -100,6 +116,12 @@ export function createApp(config: Config): App {
   route('GET', '/api/v1/dev/users', 'public', () => {
     if (config.authMode !== 'local-dev' || config.env === 'production') throw new HttpError(404, 'not_found', 'not found');
     return db.prepare('SELECT u.email, u.name, m.role, o.name AS org FROM users u JOIN memberships m ON m.user_id = u.id JOIN orgs o ON o.id = m.org_id ORDER BY o.name, u.email').all();
+  });
+  // Ends this session on the server too, so a copied token stops working. Other devices are unaffected.
+  route('POST', '/api/v1/auth/sign-out', 'authenticated', (c) => {
+    service.revokeToken(c.token);
+    for (const m of service.memberships(c.user!.id)) service.audit(m.orgId, c.user!.email, 'auth.sign_out', c.user!.id);
+    return { signedOut: true };
   });
   route('GET', '/api/v1/me', 'authenticated', (c) => ({ user: c.user, organizations: service.memberships(c.user!.id), currentOrg: c.orgId, role: c.role }));
 
@@ -218,7 +240,7 @@ export function createApp(config: Config): App {
     if (!events.length) throw invalid(`events must include one of: ${WEBHOOK_EVENTS.join(', ')}`);
     return service.createWebhook(org(c), String(b?.url ?? ''), events, c.user!.email);
   });
-  route('POST', '/api/v1/admin/retention/run', 'evidence:delete', () => ({ purged: service.runRetention() }));
+  route('POST', '/api/v1/admin/retention/run', 'evidence:delete', (c) => ({ purged: service.runRetention(new Date(), org(c)) }));
   route('GET', '/api/v1/schemas', 'public', () => Object.keys(jsonSchemas()));
   route('GET', '/api/v1/schemas/:name', 'public', (c) => {
     const s = jsonSchemas()[c.params.name];
@@ -324,7 +346,16 @@ export function createApp(config: Config): App {
     }).end(readFileSync(entry[0]));
   };
 
+  // Host allowlist. With development sign-in this stops DNS rebinding: a web page whose name resolves
+  // to 127.0.0.1 would otherwise be "same origin" with this server and could sign in as any user.
+  const enforceHost = config.authMode === 'local-dev' || config.allowedHosts.length > 0;
+  const hostAllowed = (header: string) => {
+    const name = header.toLowerCase().replace(/:\d+$/, '');
+    return LOOPBACK_HOSTS.has(name) || config.allowedHosts.includes(name);
+  };
+
   const server = http.createServer(async (req, res) => {
+    if (enforceHost && !hostAllowed(String(req.headers.host ?? ''))) return send(res, 421, { error: { code: 'misdirected', message: 'this server does not answer for that host name (see LEGISLATOR_ALLOWED_HOSTS)' } });
     const url = new URL(req.url ?? '/', 'http://localhost');
     if (!url.pathname.startsWith('/api/')) return serveStatic(url, res);
     // CORS for native clients (mobile WebViews) — explicit origin allowlist only; bearer tokens, no cookies.
@@ -345,9 +376,10 @@ export function createApp(config: Config): App {
       if (!r) throw new HttpError(404, 'not_found', 'route not found');
       const m = url.pathname.match(r.pattern)!;
       const params = Object.fromEntries(r.keys.map((k, i) => [k, decodeURIComponent(m[i + 1])]));
-      const ctx: Ctx = { req, url, params, body: undefined, user: null, orgId: null, role: null, runnerId: null };
+      const ctx: Ctx = { req, url, params, body: undefined, user: null, orgId: null, role: null, runnerId: null, token: '' };
       const auth = String(req.headers.authorization ?? '');
       const bearer = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
+      ctx.token = bearer;
       if (r.perm === 'runner') {
         // Runner tokens are scoped to one runner in one organization and can only use the runner protocol.
         const rr = bearer ? service.resolveRunnerToken(bearer) : null;

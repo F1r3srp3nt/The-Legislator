@@ -9,7 +9,7 @@ import { canonicalJson, newId, nowIso, sha256 } from '../core/util.ts';
 import { redactValue } from '../core/redact.ts';
 import { ProductProfile, parseProfile, Component, ComponentLink } from '../core/schemas/profile.ts';
 import { AssessmentScope, type RunnerInfo, type Finding, type Observation, type ReviewTask, type Evidence, type Question, type Report, type ScanSummary, ReviewState } from '../core/schemas/assessment.ts';
-import { Rule } from '../core/schemas/rule.ts';
+import { Rule, requirementStanding } from '../core/schemas/rule.ts';
 import { computeRuleChanges, loadRulePacks, ruleHash, type LoadedRule, type RuleChange } from '../core/rules/registry.ts';
 import { evaluate, type EvaluationResult } from '../core/evaluate.ts';
 import type { InspectionInputs, ManualResult } from '../core/inputs.ts';
@@ -37,6 +37,11 @@ const PLATFORM_ORG = '_platform';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- SQLite rows are untyped at this boundary
 type Row = Record<string, any>;
 const j = <T>(s: unknown): T => JSON.parse(String(s)) as T;
+
+/** Guidance is never a legal obligation, even when its full text was verified. */
+const GUIDANCE = new Set(['recommended_practice', 'regulator_guidance']);
+/** Sent with every gate result: the gate informs a release decision and never makes one. */
+export const GATE_AUTHORITY = 'Compliance observation only. The release decision belongs to the release authority of the responsible application; "pass" is not an approval.';
 
 export const GatePolicy = z.object({
   /**
@@ -98,7 +103,7 @@ export class Service {
   constructor(db: DB, box: SecretBox, opts: { evidenceRetentionDays?: number } = {}) {
     this.db = db;
     this.box = box;
-    this.evidenceRetentionDays = opts.evidenceRetentionDays ?? 365;
+    this.evidenceRetentionDays = opts.evidenceRetentionDays ?? 90;
   }
 
   // ------------------------------------------------------------ identity
@@ -129,6 +134,9 @@ export class Service {
     const token = newToken();
     this.db.prepare('INSERT INTO api_tokens (id, user_id, token_hash, label, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?)').run(newId('tok'), userId, hashToken(token), label, nowIso(), new Date(Date.now() + ttlHours * 3600_000).toISOString());
     return token;
+  }
+  revokeToken(token: string): void {
+    this.db.prepare('UPDATE api_tokens SET revoked = 1 WHERE token_hash = ?').run(hashToken(token));
   }
   resolveToken(token: string): { id: string; email: string; name: string; platformRole: string } | null {
     const r = this.db.prepare('SELECT u.* FROM api_tokens t JOIN users u ON u.id = t.user_id WHERE t.token_hash = ? AND t.revoked = 0 AND t.expires_at > ?').get(hashToken(token), nowIso()) as Row | undefined;
@@ -257,6 +265,7 @@ export class Service {
   listRules(filter: { jurisdiction?: string; family?: string; category?: string; state?: string } = {}) {
     return (this.db.prepare('SELECT id, rule_id, version, pack_id, content_hash, rule_json, state, activated_at FROM rule_versions WHERE state = ? ORDER BY rule_id').all(filter.state ?? 'active') as Row[])
       .map((r) => ({ versionId: String(r.id), packId: String(r.pack_id), state: String(r.state), contentHash: String(r.content_hash), activatedAt: r.activated_at, rule: j<Rule>(r.rule_json) }))
+      .map((x) => ({ ...x, standing: requirementStanding(x.rule) }))
       .filter((x) => (!filter.jurisdiction || x.rule.jurisdiction === filter.jurisdiction) && (!filter.family || x.rule.checkFamily === filter.family) && (!filter.category || x.rule.category === filter.category));
   }
   ruleHistory(ruleId: string) {
@@ -676,7 +685,9 @@ export class Service {
     this.db.prepare('UPDATE findings SET review_state = ?, updated_at = ? WHERE id = ? AND org_id = ?').run(state, nowIso(), id, orgId);
     this.findingEvent(orgId, id, actor, 'state', { state, note });
   }
-  updateFinding(orgId: string, id: string, patch: Record<string, unknown>, actor: Actor) {
+  updateFinding(orgId: string, id: string, input: Record<string, unknown>, actor: Actor) {
+    // Notes are free text typed by people: redact before they reach the event history.
+    const patch = input.note === undefined ? input : { ...input, note: redactValue(String(input.note).slice(0, 4000), this.allSecretValues(orgId)).value };
     const { finding } = this.getFinding(orgId, id);
     const allowed = new Set(['owner', 'reviewState', 'note']);
     for (const k of Object.keys(patch)) if (!allowed.has(k)) throw invalid(`field "${k}" cannot be changed here${k === 'category' ? ' (assessment category changes only through a recorded legal review)' : ''}`);
@@ -747,11 +758,14 @@ export class Service {
     this.db.prepare('UPDATE evidence SET json = ?, purged = 1 WHERE id = ? AND org_id = ?').run(JSON.stringify(tombstone), id, orgId);
     this.audit(orgId, actor, 'evidence.purge', id, { reason });
   }
-  runRetention(now = new Date()): number {
-    const rows = this.db.prepare('SELECT id, org_id FROM evidence WHERE purged = 0 AND retention_until < ?').all(now.toISOString()) as Row[];
+  /** Purges expired evidence: for one organization when requested by a user, for all when run by the scheduler. */
+  runRetention(now = new Date(), orgId?: string): number {
+    const scope = orgId ? ' AND org_id = ?' : '';
+    const args = orgId ? [orgId] : [];
+    const rows = this.db.prepare(`SELECT id, org_id FROM evidence WHERE purged = 0 AND retention_until < ?${scope}`).all(now.toISOString(), ...args) as Row[];
     for (const r of rows) this.purgeEvidence(String(r.org_id), String(r.id), 'system', 'retention period expired');
     // Stored raw inputs follow the same retention as evidence.
-    this.db.prepare("UPDATE assessments SET inputs_json = NULL WHERE inputs_json IS NOT NULL AND finished_at < ?").run(new Date(now.getTime() - this.evidenceRetentionDays * 86400_000).toISOString());
+    this.db.prepare("UPDATE assessments SET inputs_json = NULL WHERE inputs_json IS NOT NULL AND finished_at < ?" + scope).run(new Date(now.getTime() - this.evidenceRetentionDays * 86400_000).toISOString(), ...args);
     return rows.length;
   }
 
@@ -808,7 +822,7 @@ export class Service {
     const product = this.getProduct(orgId, productId);
     const policy = product.gatePolicy;
     const candidates = this.listAssessments(orgId, productId).filter((a) => a.status === 'completed' && ((build.commit && a.build.commit === build.commit) || (build.ref && a.build.ref === build.ref)));
-    if (!candidates.length) return { decision: 'no_assessment' as const, reason: 'No completed assessment is attached to this exact build. Releases without an assessment are not approved by The Legislator.', policy, blockers: [], excepted: [] };
+    if (!candidates.length) return { decision: 'no_assessment' as const, reason: 'No completed assessment is attached to this exact build. The Legislator has no observation for this build.', authority: GATE_AUTHORITY, policy, blockers: [], excepted: [] };
     const asm = candidates[0];
     const exceptions = this.listGateExceptions(orgId, productId).filter((e) => !e.revoked && !e.expired);
     const blockers: Array<{ id: string; title: string; category: string; severity: string; kind: 'legal' | 'technical'; basis: string }> = [];
@@ -817,7 +831,7 @@ export class Service {
     for (const f of this.listFindings(orgId, { assessmentId: asm.id })) {
       if (['dismissed', 'verified_fixed'].includes(f.reviewState)) continue;
       if (policy.onlyReviewed && !(f.reviewState === 'accepted' || f.category === 'confirmed_violation')) continue;
-      const authoritative = f.requirements.filter((q) => q.authoritative).map((q) => `${q.ruleId} v${q.ruleVersion}`);
+      const authoritative = f.requirements.filter((q) => q.authoritative && !GUIDANCE.has(q.sourceCategory)).map((q) => `${q.ruleId} v${q.ruleVersion}`);
       const sevOk = SEVERITY_RANK[f.severity as Severity] >= SEVERITY_RANK[policy.minSeverity];
       let kind: 'legal' | 'technical' | null = null;
       let basis = '';
@@ -829,7 +843,7 @@ export class Service {
           kind = 'legal';
           basis = `Authoritative (full-text verified) requirement(s): ${authoritative.join(', ')}.`;
         } else {
-          advisory.push({ id: f.id, title: f.title, category: f.category, reason: 'No authoritative requirement: rules are draft, unverified or excerpt-only. Not a mandatory legal block.' });
+          advisory.push({ id: f.id, title: f.title, category: f.category, reason: 'No authoritative requirement: rules are guidance, draft, unverified or excerpt-only. Not a mandatory legal block.' });
         }
       }
       if (!kind && policy.technical.enabled && SEVERITY_RANK[f.severity as Severity] >= SEVERITY_RANK[policy.technical.minSeverity]) {
@@ -850,6 +864,7 @@ export class Service {
     return {
       decision: blockers.length || coverageBlock ? ('blocked' as const) : ('pass' as const),
       reason: blockers.length ? `${blockers.length} blocking finding(s): ${blockers.filter((b) => b.kind === 'legal').length} legal, ${blockers.filter((b) => b.kind === 'technical').length} technical` : coverageBlock ? `${untested} check(s) not tested and the policy requires full coverage` : 'No blocking findings under the configured policy. This is not a compliance certification.',
+      authority: GATE_AUTHORITY,
       assessmentId: asm.id,
       build: asm.build,
       policy,

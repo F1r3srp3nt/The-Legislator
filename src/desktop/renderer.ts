@@ -7,7 +7,7 @@ interface Bridge {
   requestPublic(m: string, p: string, b?: unknown): Promise<ApiResponse>;
   serverUrl(): Promise<string>;
   setServerUrl(u: string): Promise<void>;
-  signInDevelopment(email: string): Promise<void>;
+  signInDevelopment(email: string, passcode?: string): Promise<void>;
   signedIn(): Promise<boolean>;
   signOut(): Promise<void>;
   setOrganization(o: string): Promise<void>;
@@ -44,7 +44,7 @@ const desktop: Platform = {
   setServerUrl: (u) => clean(B.setServerUrl(u)),
   request: (m, p, b) => clean(B.request(m, p, b)),
   requestPublic: (m, p, b) => clean(B.requestPublic(m, p, b)),
-  signInDevelopment: (e) => clean(B.signInDevelopment(e)),
+  signInDevelopment: (e, p) => clean(B.signInDevelopment(e, p)),
   signedIn: () => B.signedIn(),
   signOut: () => B.signOut(),
   setOrganization: (o) => clean(B.setOrganization(o)),

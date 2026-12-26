@@ -24,10 +24,18 @@ export const CATEGORY_LABEL: Record<string, string> = {
 };
 export const RESULT_LABEL: Record<string, string> = { passed: 'Passed', failed: 'Failed', not_tested: 'Not tested', inconclusive: 'Inconclusive', not_applicable: 'Not applicable' };
 
+export const STANDING_LABEL: Record<string, string> = {
+  verified_requirement: 'Verified authoritative requirement',
+  informational_guidance: 'Informational guidance',
+  draft_interpretation: 'Draft interpretation',
+  unverified_source: 'Unverified source',
+  not_in_force: 'Superseded or not in force',
+};
+
 export const STAR_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1.8l2.6 6.9 7.4.4-5.8 4.6 2 7.1L12 16.8 5.8 20.8l2-7.1L2 9.1l7.4-.4z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 5.6l1.6 4.2 4.5.2-3.5 2.8 1.2 4.3L12 14.7l-3.8 2.4 1.2-4.3L5.9 10l4.5-.2z" fill="currentColor"/></svg>';
 
 const STYLE = `
-:root{--bg:#141619;--panel:#1c1f24;--line:#2c3037;--text:#e7e9ec;--muted:#a3a9b3;--chrome:#c9ced6;--accent:#d8c690;--pass:#7fd1a1;--fail:#ff8a80;--inc:#f3c969;--nt:#9aa4b2;--na:#6f7782}
+:root{--bg:#141619;--panel:#1c1f24;--line:#2c3037;--text:#e7e9ec;--muted:#a3a9b3;--chrome:#c9ced6;--accent:#d8c690;--pass:#7fd1a1;--fail:#ff8a80;--inc:#f3c969;--nt:#9aa4b2;--na:#939ba7}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{padding:28px 40px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#1b1e23,#141619)}
 .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:650;letter-spacing:.02em;color:var(--chrome)}.brand svg{color:var(--accent)}
@@ -40,6 +48,7 @@ table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid va
 .c-suspected_violation,.c-confirmed_violation{color:var(--fail)}.c-potential_risk{color:var(--inc)}.c-manual_legal_assessment_required{color:#9ecbff}.c-recommendation{color:var(--muted)}
 .muted{color:var(--muted)}a{color:#9ecbff}code{font-size:12px;color:var(--chrome)}.disclaimer{border-left:3px solid var(--accent);padding:8px 12px;background:#1a1c20;color:var(--muted)}
 ul{margin:4px 0 4px 18px;padding:0}
+@media (max-width:800px){header,main{padding:16px}table{display:block;overflow-x:auto}p,li,h1,h3{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 `;
 
 export function renderReportHtml(r: Report): string {
@@ -55,8 +64,8 @@ export function renderReportHtml(r: Report): string {
   <p><strong>Expected:</strong> ${esc(f.expectedRequirement)}</p>
   <p><strong>Why this category:</strong></p><ul>${f.categoryRationale.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
   <p><strong>Requirements (pinned versions) and applicability:</strong></p>
-  <table><tr><th>Rule</th><th>Jurisdiction</th><th>Source category / status</th><th>Provision</th><th>Applicability</th></tr>
-  ${f.requirements.map((q) => `<tr><td><code>${esc(q.ruleId)}</code> v${esc(q.ruleVersion)}<br>${esc(q.title)}</td><td>${esc(q.jurisdiction)}</td><td>${esc(q.sourceCategory)} / ${esc(q.ruleStatus)}</td><td>${link(q.sourceUrl, q.provision)}</td><td>${esc(q.applicability)}<ul>${q.applicabilityRationale.slice(0, 6).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></td></tr>`).join('')}
+  <table><tr><th>Rule</th><th>Jurisdiction</th><th>Standing</th><th>Source</th><th>Source version and dates</th><th>Applicability</th></tr>
+  ${f.requirements.map((q) => `<tr><td><code>${esc(q.ruleId)}</code> v${esc(q.ruleVersion)}<br>${esc(q.title)}</td><td>${esc(q.jurisdiction)}</td><td>${esc(STANDING_LABEL[q.standing ?? ''] ?? 'Not recorded')}<br><span class="muted">${esc(q.sourceCategory)} / ${esc(q.ruleStatus)}; source checked: ${esc((q.sourceVerification ?? 'none').replace('_', ' '))}</span></td><td>${link(q.sourceUrl, q.provision)}<br><span class="muted">${esc([q.sourceTitle, q.sourceAuthority].filter(Boolean).join(' · ') || 'authority not recorded')}</span></td><td>${esc(q.sourceVersion || 'version not recorded')}<br>${esc(q.effectiveDate ? `effective ${q.effectiveDate}` : 'effective date not recorded')}${q.applicationDate ? `<br>applies from ${esc(q.applicationDate)}` : ''}</td><td>${esc(q.applicability)}<ul>${q.applicabilityRationale.slice(0, 6).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></td></tr>`).join('')}
   </table>
   <p><strong>Evidence</strong> (collected ${esc(f.collectedAt)}):</p><ul>${f.evidenceIds.map((id) => `<li><a href="#${esc(id)}">${esc(id)}</a> — ${esc(evidenceById.get(id)?.summary ?? '')}</li>`).join('')}</ul>
   <p><strong>Limitations:</strong></p><ul>${f.limitations.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>

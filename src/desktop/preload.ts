@@ -11,7 +11,7 @@ contextBridge.exposeInMainWorld('legislatorDesktop', {
   requestPublic: (method: string, path: string, body?: unknown) => invoke('api:public', method, path, body),
   serverUrl: () => invoke('server:get'),
   setServerUrl: (url: string) => invoke('server:set', url),
-  signInDevelopment: (email: string) => invoke('auth:dev', email),
+  signInDevelopment: (email: string, passcode?: string) => invoke('auth:dev', email, passcode),
   signedIn: () => invoke('auth:signedIn'),
   signOut: () => invoke('auth:signOut'),
   setOrganization: (org: string) => invoke('org:set', org),

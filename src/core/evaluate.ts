@@ -3,7 +3,7 @@ import type { CheckDefinition, CheckOutcome } from './checks/types.ts';
 import { MANUAL_SPEC_BY_ID } from './checks/manual.ts';
 import { evaluateApplicability, questionsFor } from './rules/applicability.ts';
 import type { LoadedRule } from './rules/registry.ts';
-import { isAuthoritative } from './schemas/rule.ts';
+import { isAuthoritative, requirementStanding } from './schemas/rule.ts';
 import type { ProductProfile } from './schemas/profile.ts';
 import type {
   ApplicabilityResult,
@@ -106,6 +106,14 @@ export function categorize(
   return { category: best, rationale };
 }
 
+/** States which text the rule was written against, or that this was not recorded. Never guesses. */
+function sourceVersion(rule: Rule): string {
+  if (rule.source.version) return rule.source.version;
+  const read = rule.provenance.sourceVerification?.retrievedAt;
+  if (read) return `full text retrieved ${read}`;
+  return rule.source.publicationDate ? `original publication ${rule.source.publicationDate}; consolidated version not recorded` : 'version not recorded';
+}
+
 function emptyCell(): CoverageCell {
   return { passed: 0, failed: 0, inconclusive: 0, not_tested: 0, not_applicable: 0 };
 }
@@ -200,6 +208,13 @@ export function evaluate(input: EvaluateInput): EvaluationResult {
           authoritative: isAuthoritative(rule),
           provision: rule.source.provision,
           sourceUrl: rule.source.url,
+          standing: requirementStanding(rule),
+          sourceTitle: rule.source.title,
+          sourceAuthority: rule.source.authority,
+          sourceVersion: sourceVersion(rule),
+          effectiveDate: rule.source.effectiveDate,
+          applicationDate: rule.source.applicationDate,
+          ruleReviewed: rule.lastReviewed,
           applicability: a.status,
           applicabilityRationale: [...a.rationale, ...a.caveats],
         }));

@@ -45,6 +45,13 @@ jobs:
           for f in ios/build-device/Build/Products/Release-iphoneos/App.app/capacitor.config.json ios/build-release-sim/Build/Products/Release-iphonesimulator/App.app/capacitor.config.json; do
             node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1]));if(c.ios&&c.ios.webContentsDebuggingEnabled===true){console.error("inspection enabled in "+process.argv[1]);process.exit(1)}console.log("ok: "+process.argv[1]+" ios.webContentsDebuggingEnabled="+(c.ios&&c.ios.webContentsDebuggingEnabled))' "$f"
           done
+      - name: Release builds allow no plain HTTP; both configurations use the same bundle identifier
+        run: |
+          for a in ios/build-device/Build/Products/Release-iphoneos/App.app ios/build-release-sim/Build/Products/Release-iphonesimulator/App.app; do
+            if plutil -extract NSAppTransportSecurity raw -o - "$a/Info.plist" >/dev/null 2>&1; then echo "App Transport Security exception in $a"; exit 1; fi
+            id=$(plutil -extract CFBundleIdentifier raw -o - "$a/Info.plist"); echo "ok: $a has no transport exception; bundle ID $id"
+            test "$id" = com.hakmicapital.legislator
+          done
       - name: Release configuration does not define DEBUG (Capacitor's Debug-only inspection default)
         # Capacitor sets isInspectable from ios.webContentsDebuggingEnabled, else true only under #if DEBUG.
         run: |

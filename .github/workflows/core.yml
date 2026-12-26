@@ -21,3 +21,11 @@ jobs:
       - run: ./bin/legislator.mjs rules validate
       - run: npm test
       - run: npm run demo
+      - name: Layout and accessibility at phone, tablet and desktop widths
+        run: npm run e2e:responsive
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: responsive-screenshots
+          path: out/e2e/responsive/
+          retention-days: 14

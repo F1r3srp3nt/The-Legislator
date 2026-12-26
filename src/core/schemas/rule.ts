@@ -63,6 +63,19 @@ export function isAuthoritative(rule: { status: string; provenance: { sourceVeri
   return rule.status === 'active' && v?.level === 'full_text' && !!v.verifiedBy && !!v.verifiedAt && !!v.contentSha256 && !!v.fullTextUrl;
 }
 
+/**
+ * How far a requirement may be relied on, for display and for the release gate. Derived, never
+ * stored on the rule, so it cannot drift from the status and source verification it summarizes.
+ */
+export const RequirementStanding = z.enum(['verified_requirement', 'informational_guidance', 'draft_interpretation', 'unverified_source', 'not_in_force']);
+export type RequirementStanding = z.infer<typeof RequirementStanding>;
+export function requirementStanding(rule: { status: string; category: string; provenance: { sourceVerification?: SourceVerification } }): RequirementStanding {
+  if (['superseded', 'suspended', 'repealed'].includes(rule.status)) return 'not_in_force';
+  if (rule.status === 'draft') return 'draft_interpretation';
+  if (!isAuthoritative(rule)) return 'unverified_source';
+  return rule.category === 'recommended_practice' || rule.category === 'regulator_guidance' ? 'informational_guidance' : 'verified_requirement';
+}
+
 export const Consequence = z.object({
   type: z.enum([
     'administrative_fine',
@@ -113,6 +126,8 @@ export const Rule = z
       authority: z.string(),
       url: z.string().url(),
       provision: z.string(),
+      /** Edition or consolidated version the rule was written against, e.g. "consolidated 2025-01-01". */
+      version: z.string().optional(),
       publicationDate: IsoDate.optional(),
       effectiveDate: IsoDate.optional(),
       applicationDate: IsoDate.optional(),

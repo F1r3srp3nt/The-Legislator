@@ -25,6 +25,7 @@ const state = {
 type Child = Node | string | number | null | undefined | false | Child[];
 function h(tag: string, attrs: Record<string, unknown> = {}, ...children: Child[]): HTMLElement {
   const el = document.createElement(tag);
+  if (tag === 'pre') el.tabIndex = 0; // scrollable: reachable and scrollable by keyboard
   for (const [k, v] of Object.entries(attrs)) {
     if (v === undefined || v === null || v === false) continue;
     if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v as EventListener);
@@ -67,6 +68,82 @@ const resultPill = (r: string) => pill(`r-${r}`, RESULT[r] ?? r);
 const catPill = (c: string) => pill(`c-${c}`, CATEGORY[c] ?? c);
 const fmt = (s: string | null | undefined) => (s ? new Date(s).toLocaleString() : '—');
 
+/**
+ * A data table that becomes a list of cards on narrow screens (app.css, `.cards`). It is the same
+ * <table> and the same data at every width: CSS changes the layout and repeats each column heading
+ * as a label. Explicit ARIA roles keep the table semantics that `display: grid/block` would remove.
+ *  - lead: column shown first on a card (its title);  wide: columns that take the full card width.
+ */
+function cards(opts: { lead?: number; wide?: number[]; id?: string; label?: string }, head: HTMLElement, body: HTMLElement): HTMLElement {
+  const labels = [...head.querySelectorAll('th')].map((t) => t.textContent ?? '');
+  head.setAttribute('role', 'rowgroup');
+  body.setAttribute('role', 'rowgroup');
+  head.querySelectorAll('tr').forEach((r) => r.setAttribute('role', 'row'));
+  head.querySelectorAll('th').forEach((t) => (t.setAttribute('role', 'columnheader'), t.setAttribute('scope', 'col')));
+  for (const tr of body.querySelectorAll(':scope > tr')) {
+    tr.setAttribute('role', 'row');
+    [...tr.children].forEach((td, i) => {
+      td.setAttribute('role', 'cell');
+      if (labels[i]) td.setAttribute('data-label', labels[i]);
+      if (i === (opts.lead ?? 0)) td.classList.add('lead');
+      else if (opts.wide?.includes(i)) td.classList.add('wide');
+      if (!td.childNodes.length) td.classList.add('empty');
+    });
+  }
+  return h('table', { class: 'cards', role: 'table', id: opts.id, 'aria-label': opts.label }, head, body);
+}
+const thead = (...labels: string[]) => h('thead', {}, h('tr', {}, labels.map((l) => h('th', {}, l))));
+
+/** Filter and sort controls over a list already loaded from the API. Choices survive re-rendering. */
+interface Refine<T> {
+  id: string;
+  noun: string;
+  text: (x: T) => string;
+  facets?: Array<{ key: string; label: string; of: (x: T) => string; show?: (v: string) => string }>;
+  sorts: Array<{ key: string; label: string; cmp: (a: T, b: T) => number }>;
+}
+const refineState = new Map<string, Record<string, string>>();
+function refine<T>(o: Refine<T>, items: T[], draw: (list: T[]) => HTMLElement): HTMLElement {
+  if (items.length < 2) return draw(items);
+  const st = refineState.get(o.id) ?? {};
+  refineState.set(o.id, st);
+  const out = h('div');
+  const count = h('span', { class: 'small muted', role: 'status', 'aria-live': 'polite' });
+  const update = () => {
+    const q = (st.q ?? '').trim().toLowerCase();
+    let list = items.filter((x) => (!q || o.text(x).toLowerCase().includes(q)) && (o.facets ?? []).every((f) => !st[f.key] || f.of(x) === st[f.key]));
+    const sort = o.sorts.find((x) => x.key === st.sort);
+    if (sort) list = [...list].sort(sort.cmp);
+    count.textContent = `${list.length} of ${items.length} ${o.noun}`;
+    out.replaceChildren(list.length ? draw(list) : h('p', { class: 'muted' }, `No ${o.noun} match these filters.`));
+  };
+  const set = (k: string) => (e: Event) => ((st[k] = (e.target as HTMLInputElement).value), update());
+  const select = (key: string, label: string, options: Array<[string, string]>) =>
+    h('div', {}, h('label', { for: `${o.id}-${key}` }, label), h('select', { id: `${o.id}-${key}`, onchange: set(key) }, options.map(([v, l]) => h('option', { value: v, selected: v === (st[key] ?? '') ? 'selected' : undefined }, l))));
+  const bar = h(
+    'div',
+    { class: 'refine', role: 'search', 'aria-label': `Filter and sort ${o.noun}` },
+    h('div', { class: 'grow' }, h('label', { for: `${o.id}-q` }, 'Filter by text'), h('input', { id: `${o.id}-q`, type: 'search', value: st.q ?? '', oninput: set('q'), autocomplete: 'off' })),
+    (o.facets ?? []).map((f) => select(f.key, f.label, [['', 'All'], ...[...new Set(items.map(f.of))].sort().map((v): [string, string] => [v, f.show?.(v) ?? v])])),
+    select('sort', 'Sort by', [['', 'Default order'], ...o.sorts.map((x): [string, string] => [x.key, x.label])]),
+    count,
+  );
+  update();
+  return h('div', {}, bar, out);
+}
+const SEVERITY = ['critical', 'high', 'medium', 'low', 'info'];
+const byText = <T>(f: (x: T) => string) => (a: T, b: T) => f(a).localeCompare(f(b));
+
+/** How far a requirement may be relied on. Keys come from the shared core (requirementStanding). */
+const STANDING: Record<string, [string, string]> = {
+  verified_requirement: ['r-passed', 'Verified authoritative requirement'],
+  informational_guidance: ['r-not_tested', 'Informational guidance'],
+  draft_interpretation: ['r-inconclusive', 'Draft interpretation'],
+  unverified_source: ['r-inconclusive', 'Unverified source'],
+  not_in_force: ['r-not_applicable', 'Superseded or not in force'],
+};
+const standingPill = (s: string | undefined) => pill(STANDING[s ?? '']?.[0] ?? 'r-inconclusive', STANDING[s ?? '']?.[1] ?? 'Not recorded');
+
 // ------------------------------------------------------------------ API
 class ApiError extends Error {
   status: number;
@@ -108,6 +185,11 @@ async function exportReport(path: string, filename: string, status: HTMLElement 
     show(errorBox(e));
   }
 }
+/** Voluntary sign-out also ends the session on the server; if it is unreachable, the local copy is still removed. */
+async function signOut() {
+  await Promise.race([P.request('POST', '/api/v1/auth/sign-out').catch(() => undefined), new Promise((r) => setTimeout(r, 3000))]);
+  await logout();
+}
 async function logout() {
   await P.signOut();
   state.signedIn = false;
@@ -128,6 +210,7 @@ const NAV: Array<[string, string]> = [
   ['#/changes', 'Regulatory changes'],
   ['#/audit', 'Audit history & exports'],
 ];
+const LEGAL_NOTICE = 'The Legislator supports compliance work. It is not legal advice and does not replace a qualified lawyer. A result here is not a certification.';
 const isDevAuth = () => state.meta?.authMode === 'local-dev';
 function devBanner() {
   return isDevAuth() && h('div', { class: 'devbanner', role: 'note' }, 'Development sign-in — not for production. HCG Identity is not connected.');
@@ -162,12 +245,12 @@ function layout(content: HTMLElement): HTMLElement {
           state.me.organizations.length > 1
             ? h('select', { 'aria-label': 'Organization', onchange: async (e: Event) => { state.org = (e.target as HTMLSelectElement).value; await P.setOrganization(state.org); render(); } }, state.me.organizations.map((o: Json) => h('option', { value: o.orgId, selected: o.orgId === state.org ? 'selected' : undefined }, `${o.orgName} (${o.role})`)))
             : h('div', {}, `${state.me.organizations[0]?.orgName ?? ''} · ${state.me.role}`),
-          h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { onclick: logout }, 'Sign out')),
+          h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { onclick: signOut }, 'Sign out')),
           h('p', { class: 'small muted' }, `${P.label} · credentials: ${P.credentialStore}`),
           isDevAuth() && h('p', { class: 'small devtag' }, 'Development sign-in'),
         ),
     ),
-    h('main', { id: 'main' }, devBanner(), content),
+    h('main', { id: 'main' }, devBanner(), content, h('footer', { class: 'small muted' }, LEGAL_NOTICE)),
   );
 }
 
@@ -183,9 +266,8 @@ function coverageTable(coverage: Json) {
     {},
     h('div', { class: 'grid4' }, ['passed', 'failed', 'inconclusive', 'not_tested', 'not_applicable'].map((k) => h('div', { class: `stat r-${k}` }, h('b', {}, totals[k]), RESULT[k]))),
     h('p', { class: 'notice' }, coverage.statement),
-    h(
-      'table',
-      {},
+    cards(
+      { wide: [1, 7], label: 'Coverage by check family' },
       h('thead', {}, h('tr', {}, h('th', {}, 'Check family'), h('th', {}, 'Results'), ...['passed', 'failed', 'inconclusive', 'not_tested', 'not_applicable'].map((k) => h('th', {}, RESULT[k])), h('th', {}, 'Rules: applicable / unknown / n.a.'))),
       h('tbody', {}, Object.entries(coverage.byFamily).filter(([k]) => k.startsWith('F')).map(([k, c]: [string, Json]) => h('tr', {}, h('td', {}, familyTitle(k)), h('td', {}, coverageBar(c)), ...['passed', 'failed', 'inconclusive', 'not_tested', 'not_applicable'].map((x) => h('td', { class: `r-${x}` }, c[x])), h('td', {}, `${c.rulesApplicable} / ${c.rulesUnknown} / ${c.rulesNotApplicable}`)))),
     ),
@@ -226,9 +308,10 @@ async function loginScreen() {
       h('div', { class: 'row' }, h('input', { id: 'srv', name: 'server', value: current, placeholder: 'https://legislator.example', required: 'required', inputmode: 'url', autocomplete: 'url' }), h('button', { type: 'submit' }, 'Connect')),
       h('p', { class: 'small muted' }, 'HTTPS is required. Plain HTTP is accepted only for local development hosts (localhost, 127.0.0.1, Android emulator 10.0.2.2).'),
     );
+  const passcode = state.meta?.developmentPasscodeRequired ? (h('input', { id: 'devpass', type: 'password', autocomplete: 'off' }) as HTMLInputElement) : null;
   const pick = async (email: string) => {
     try {
-      await P.signInDevelopment(email);
+      await P.signInDevelopment(email, passcode?.value);
       state.signedIn = true;
       state.me = await api('GET', '/me');
       state.org = state.me.organizations[0]?.orgId ?? '';
@@ -261,6 +344,7 @@ async function loginScreen() {
               'div',
               { class: 'devzone' },
               h('div', { class: 'devbanner', role: 'note' }, 'Development sign-in — not for production. Seeded local identities only; the server refuses this in production mode.'),
+              passcode && h('div', {}, h('label', { for: 'devpass' }, 'Development passcode (set by the person running this server)'), passcode),
               h('table', {}, h('tbody', {}, users.map((u: Json) => h('tr', {}, h('td', {}, u.email, h('div', { class: 'small muted' }, `${u.role} · ${u.org}`)), h('td', { style: 'text-align:right' }, h('button', { onclick: () => pick(u.email), 'data-email': u.email, 'aria-label': `Sign in as ${u.email}` }, 'Sign in')))))),
             )
           : h('p', { class: 'muted' }, 'This server does not offer development sign-in, and HCG Identity is not yet integrated.'),
@@ -301,7 +385,20 @@ async function productsScreen() {
     'div',
     {},
     h('h1', {}, 'Products & system inventory'),
-    h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Product'), h('th', {}, 'Markets'), h('th', {}, 'Types'), h('th', {}, 'Components'), h('th', {}, 'Updated'))), h('tbody', {}, products.map((p: Json) => h('tr', {}, h('td', {}, h('a', { href: `#/products/${p.id}` }, p.name)), h('td', {}, `${p.profile.markets.served.join(', ') || 'unknown'} (${p.profile.markets.completeness})`), h('td', {}, p.profile.productTypes.join(', ') || 'unknown'), h('td', {}, p.components.length), h('td', {}, fmt(p.updatedAt)))))),
+    refine<Json>(
+      {
+        id: 'products',
+        noun: 'products',
+        text: (p) => `${p.name} ${p.description ?? ''} ${p.profile.markets.served.join(' ')} ${p.profile.productTypes.join(' ')}`,
+        sorts: [
+          { key: 'name', label: 'Name', cmp: byText((p) => p.name) },
+          { key: 'updated', label: 'Recently updated', cmp: (a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)) },
+          { key: 'components', label: 'Most components', cmp: (a, b) => b.components.length - a.components.length },
+        ],
+      },
+      products,
+      (list) => cards({ label: 'Products' }, h('thead', {}, h('tr', {}, h('th', {}, 'Product'), h('th', {}, 'Markets'), h('th', {}, 'Types'), h('th', {}, 'Components'), h('th', {}, 'Updated'))), h('tbody', {}, list.map((p: Json) => h('tr', {}, h('td', {}, h('a', { href: `#/products/${p.id}` }, p.name)), h('td', {}, `${p.profile.markets.served.join(', ') || 'unknown'} (${p.profile.markets.completeness})`), h('td', {}, p.profile.productTypes.join(', ') || 'unknown'), h('td', {}, p.components.length), h('td', {}, fmt(p.updatedAt)))))),
+    ),
     products.length === 0 && h('p', { class: 'muted' }, 'No products yet.'),
     create,
   );
@@ -393,7 +490,7 @@ async function productScreen(id: string) {
     h('p', { class: 'small muted' }, 'Unknown facts keep rules in "unknown applicability" — they are never silently treated as not applicable.'),
     qList,
     h('h2', {}, 'System inventory'),
-    h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Kind'), h('th', {}, 'Name'), h('th', {}, 'Environment'), h('th', {}, 'Location'))), h('tbody', {}, p.components.map((c: Json) => h('tr', {}, h('td', {}, c.kind), h('td', {}, c.name), h('td', {}, c.environment), h('td', {}, c.location))))),
+    cards({ lead: 1, wide: [3], label: 'System inventory' }, h('thead', {}, h('tr', {}, h('th', {}, 'Kind'), h('th', {}, 'Name'), h('th', {}, 'Environment'), h('th', {}, 'Location'))), h('tbody', {}, p.components.map((c: Json) => h('tr', {}, h('td', {}, c.kind), h('td', {}, c.name), h('td', {}, c.environment), h('td', {}, c.location))))),
     p.links.length > 0 && h('ul', {}, p.links.map((l: Json) => h('li', {}, `${nameOf(l.from)} — ${l.relation} → ${nameOf(l.to)}${l.dataCategories.length ? ` (${l.dataCategories.join(', ')})` : ''}`))),
     comp,
     link,
@@ -408,7 +505,7 @@ async function productScreen(id: string) {
 
 function assessmentsTable(list: Json[]) {
   if (!list.length) return h('p', { class: 'muted' }, 'No assessments yet.');
-  return h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Assessment'), h('th', {}, 'Status'), h('th', {}, 'Environment / build'), h('th', {}, 'Coverage'), h('th', {}, 'Created'))), h('tbody', {}, list.map((a) => h('tr', {}, h('td', {}, h('a', { href: `#/assessments/${a.id}` }, a.id), a.reassessmentEligible && h('div', {}, pill('r-inconclusive', 'eligible for reassessment'))), h('td', {}, a.status), h('td', {}, `${a.environment} · ${a.build.ref || '—'} ${a.build.commit ? a.build.commit.slice(0, 10) : ''}`), h('td', {}, a.coverage ? coverageBar(a.coverage.totals) : '—'), h('td', {}, fmt(a.createdAt))))));
+  return cards({ wide: [2, 3], label: 'Assessments' }, h('thead', {}, h('tr', {}, h('th', {}, 'Assessment'), h('th', {}, 'Status'), h('th', {}, 'Environment / build'), h('th', {}, 'Coverage'), h('th', {}, 'Created'))), h('tbody', {}, list.map((a) => h('tr', {}, h('td', {}, h('a', { href: `#/assessments/${a.id}` }, a.id), a.reassessmentEligible && h('div', {}, pill('r-inconclusive', 'eligible for reassessment'))), h('td', {}, a.status), h('td', {}, `${a.environment} · ${a.build.ref || '—'} ${a.build.commit ? a.build.commit.slice(0, 10) : ''}`), h('td', {}, a.coverage ? coverageBar(a.coverage.totals) : '—'), h('td', {}, fmt(a.createdAt))))));
 }
 
 function runnerLabel(r: Json): string {
@@ -540,20 +637,42 @@ async function assessmentScreen(id: string) {
     h('h2', {}, 'Coverage'),
     coverageTable(a.coverage),
     !active && h('h2', {}, `Findings (${findings.length})`),
-    !active && findingsTable(findings),
+    !active && findingsList('assessment-findings', findings),
     !active && h('h2', {}, 'Technical observations'),
-    !active && h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Result'), h('th', {}, 'Check'), h('th', {}, 'Mode / method'), h('th', {}, 'Summary'))), h('tbody', {}, observations.map((o: Json) => h('tr', {}, h('td', {}, resultPill(o.result)), h('td', {}, h('code', {}, o.checkId), h('div', { class: 'small muted' }, familyTitle(o.family))), h('td', {}, `${o.mode} / ${o.method}`), h('td', {}, o.summary))))),
+    !active && cards({ lead: 1, wide: [3], label: 'Technical observations' }, h('thead', {}, h('tr', {}, h('th', {}, 'Result'), h('th', {}, 'Check'), h('th', {}, 'Mode / method'), h('th', {}, 'Summary'))), h('tbody', {}, observations.map((o: Json) => h('tr', {}, h('td', {}, resultPill(o.result)), h('td', {}, h('code', {}, o.checkId), h('div', { class: 'small muted' }, familyTitle(o.family))), h('td', {}, `${o.mode} / ${o.method}`), h('td', {}, o.summary))))),
   );
 }
 
+function findingsList(id: string, list: Json[]) {
+  return refine<Json>(
+    {
+      id,
+      noun: 'findings',
+      text: (f) => `${f.title} ${f.checkId} ${f.component} ${f.owner} ${familyTitle(f.family)} ${f.requirements.map((q: Json) => `${q.ruleId} ${q.jurisdiction}`).join(' ')}`,
+      facets: [
+        { key: 'severity', label: 'Severity', of: (f) => f.severity },
+        { key: 'category', label: 'Category', of: (f) => f.category, show: (v) => CATEGORY[v] ?? v },
+        { key: 'state', label: 'Review state', of: (f) => f.reviewState, show: (v) => v.replace(/_/g, ' ') },
+      ],
+      sorts: [
+        { key: 'severity', label: 'Most severe', cmp: (a, b) => SEVERITY.indexOf(a.severity) - SEVERITY.indexOf(b.severity) },
+        { key: 'newest', label: 'Newest evidence', cmp: (a, b) => String(b.collectedAt).localeCompare(String(a.collectedAt)) },
+        { key: 'title', label: 'Title', cmp: byText((f) => f.title) },
+        { key: 'owner', label: 'Owner', cmp: byText((f) => f.owner || '\uffff') },
+      ],
+    },
+    list,
+    findingsTable,
+  );
+}
 function findingsTable(list: Json[]) {
   if (!list.length) return h('p', { class: 'muted' }, 'No findings. That is not a compliance certification — check coverage, untested and inconclusive items.');
-  return h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Assessment category'), h('th', {}, 'Finding'), h('th', {}, 'Severity / confidence'), h('th', {}, 'Requirements'), h('th', {}, 'State / owner'))), h('tbody', {}, list.map((f) => h('tr', {}, h('td', {}, catPill(f.category)), h('td', {}, h('a', { href: `#/findings/${f.id}` }, f.title), h('div', { class: 'small muted' }, familyTitle(f.family))), h('td', {}, `${f.severity} / ${f.confidence}`), h('td', { class: 'small' }, f.requirements.map((q: Json) => h('div', {}, `${q.ruleId} v${q.ruleVersion} (${q.applicability})`))), h('td', {}, f.reviewState, h('div', { class: 'small muted' }, f.owner || 'unassigned'))))));
+  return cards({ lead: 1, wide: [0, 3], label: 'Findings' }, h('thead', {}, h('tr', {}, h('th', {}, 'Assessment category'), h('th', {}, 'Finding'), h('th', {}, 'Severity / confidence'), h('th', {}, 'Requirements'), h('th', {}, 'State / owner'))), h('tbody', {}, list.map((f) => h('tr', {}, h('td', {}, catPill(f.category)), h('td', {}, h('a', { href: `#/findings/${f.id}` }, f.title), h('div', { class: 'small muted' }, familyTitle(f.family))), h('td', {}, `${f.severity} / ${f.confidence}`), h('td', { class: 'small' }, f.requirements.map((q: Json) => h('div', {}, `${q.ruleId} v${q.ruleVersion} (${q.applicability})`))), h('td', {}, f.reviewState, h('div', { class: 'small muted' }, f.owner || 'unassigned'))))));
 }
 
 async function findingsScreen() {
   const list = await api('GET', '/findings');
-  return h('div', {}, h('h1', {}, 'Findings & evidence'), h('p', { class: 'notice' }, 'Technical results and legal assessments are separate. A failed check is never automatically a confirmed violation; confirmation requires a recorded legal review by an authorized reviewer.'), findingsTable(list));
+  return h('div', {}, h('h1', {}, 'Findings & evidence'), h('p', { class: 'notice' }, 'Technical results and legal assessments are separate. A failed check is never automatically a confirmed violation; confirmation requires a recorded legal review by an authorized reviewer.'), findingsList('findings', list));
 }
 
 async function findingScreen(id: string) {
@@ -618,7 +737,20 @@ async function findingScreen(id: string) {
       h('div', { class: 'card' }, h('h2', {}, 'Context'), h('p', {}, `Product ${f.product} · environment ${f.environment} · component ${f.component}`), h('p', {}, `Build ${f.build.ref || '—'} ${f.build.commit || ''} · collected ${fmt(f.collectedAt)}`), h('h2', {}, 'Limitations'), h('ul', {}, f.limitations.map((x: string) => h('li', {}, x)))),
     ),
     h('h2', {}, 'Requirements and applicability'),
-    h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Rule'), h('th', {}, 'Jurisdiction'), h('th', {}, 'Category / status'), h('th', {}, 'Provision'), h('th', {}, 'Applicability'))), h('tbody', {}, f.requirements.map((q: Json) => h('tr', {}, h('td', {}, h('code', {}, `${q.ruleId} v${q.ruleVersion}`), h('div', { class: 'small' }, q.title)), h('td', {}, q.jurisdiction), h('td', {}, `${q.sourceCategory} / ${q.ruleStatus}`), h('td', {}, h('a', { href: q.sourceUrl, target: '_blank', rel: 'noopener noreferrer' }, q.provision)), h('td', {}, q.applicability, h('ul', { class: 'small' }, q.applicabilityRationale.slice(0, 5).map((x: string) => h('li', {}, x)))))))),
+    h('p', { class: 'small muted' }, 'Only a verified authoritative requirement can support a mandatory legal release block. Every other standing is advisory until a qualified person has checked the full source.'),
+    cards(
+      { wide: [1, 3, 4, 6], label: 'Requirements' },
+      thead('Rule', 'Standing', 'Jurisdiction', 'Source', 'Source version and dates', 'Category / rule status', 'Applicability'),
+      h('tbody', {}, f.requirements.map((q: Json) => h('tr', {},
+        h('td', {}, h('code', {}, `${q.ruleId} v${q.ruleVersion}`), h('div', { class: 'small' }, q.title)),
+        h('td', {}, standingPill(q.standing), h('div', { class: 'small muted' }, `source checked: ${String(q.sourceVerification ?? 'none').replace('_', ' ')}`)),
+        h('td', {}, q.jurisdiction),
+        h('td', {}, h('a', { href: q.sourceUrl, target: '_blank', rel: 'noopener noreferrer' }, q.provision), h('div', { class: 'small muted' }, [q.sourceTitle, q.sourceAuthority].filter(Boolean).join(' · ') || 'authority not recorded')),
+        h('td', { class: 'small' }, h('div', {}, q.sourceVersion || 'version not recorded'), h('div', {}, q.effectiveDate ? `effective ${q.effectiveDate}` : 'effective date not recorded'), q.applicationDate && h('div', {}, `applies from ${q.applicationDate}`), q.ruleReviewed && h('div', { class: 'muted' }, `rule reviewed ${q.ruleReviewed}`)),
+        h('td', {}, `${q.sourceCategory} / ${q.ruleStatus}`),
+        h('td', {}, q.applicability, h('ul', { class: 'small' }, q.applicabilityRationale.slice(0, 5).map((x: string) => h('li', {}, x)))),
+      ))),
+    ),
     h('h2', {}, 'Remediation and verification'),
     h('ul', {}, f.remediation.map((x: string) => h('li', {}, x))),
     h('ul', { class: 'muted' }, f.verificationSteps.map((x: string) => h('li', {}, x))),
@@ -627,7 +759,7 @@ async function findingScreen(id: string) {
     triage,
     legal,
     h('h2', {}, 'Audit history'),
-    h('table', {}, h('tbody', {}, d.events.map((e: Json) => h('tr', {}, h('td', {}, fmt(e.at)), h('td', {}, e.actor), h('td', {}, e.action), h('td', { class: 'small' }, JSON.stringify(e.data)))))),
+    cards({ wide: [3], label: 'Finding history' }, thead('Time', 'Actor', 'Action', 'Details'), h('tbody', {}, d.events.map((e: Json) => h('tr', {}, h('td', {}, fmt(e.at)), h('td', {}, e.actor), h('td', {}, e.action), h('td', { class: 'small' }, JSON.stringify(e.data)))))),
     d.legalReviews.length > 0 && h('div', {}, h('h2', {}, 'Legal reviews'), h('pre', {}, JSON.stringify(d.legalReviews, null, 2))),
   );
 }
@@ -687,13 +819,41 @@ async function coverageScreen() {
     {},
     h('h1', {}, 'Standards & jurisdiction coverage'),
     h('p', { class: 'notice' }, c.statement),
-    h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Family'), ...c.jurisdictions.map((j: string) => h('th', {}, j)))), h('tbody', {}, c.matrix.map((row: Json) => h('tr', {}, h('td', {}, row.title), ...row.cells.map((cell: Json) => h('td', { class: 'small' }, cell.rules ? `${cell.rules} rule(s)` : '—', cell.rules ? h('div', { class: 'muted' }, Object.entries(cell.byStatus).map(([k, v]) => `${k}:${v}`).join(' ')) : null)))))),
+    cards({ label: 'Rules by family and jurisdiction' }, h('thead', {}, h('tr', {}, h('th', {}, 'Family'), ...c.jurisdictions.map((j: string) => h('th', {}, j)))), h('tbody', {}, c.matrix.map((row: Json) => h('tr', {}, h('td', {}, row.title), ...row.cells.map((cell: Json) => h('td', { class: 'small' }, cell.rules ? `${cell.rules} rule(s)` : '—', cell.rules ? h('div', { class: 'muted' }, Object.entries(cell.byStatus).map(([k, v]) => `${k}:${v}`).join(' ')) : null)))))),
     h('h2', {}, 'Rules'),
-    h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Rule'), h('th', {}, 'Category'), h('th', {}, 'Status'), h('th', {}, 'Source'), h('th', {}, 'Dates'))), h('tbody', {}, rules.map((r: Json) => h('tr', {}, h('td', {}, h('code', {}, `${r.rule.id} v${r.rule.version}`), h('div', { class: 'small' }, r.rule.title)), h('td', {}, r.rule.category), h('td', {}, r.rule.status, r.rule.statusNote && h('div', { class: 'small muted' }, r.rule.statusNote)), h('td', { class: 'small' }, h('a', { href: r.rule.source.url, target: '_blank', rel: 'noopener noreferrer' }, r.rule.source.provision), h('div', { class: 'muted' }, r.rule.source.title)), h('td', { class: 'small' }, [r.rule.source.effectiveDate && `effective ${r.rule.source.effectiveDate}`, r.rule.source.applicationDate && `applies ${r.rule.source.applicationDate}`, `reviewed ${r.rule.lastReviewed}`].filter(Boolean).join(' · ')))))),
+    refine<Json>(
+      {
+        id: 'rules',
+        noun: 'rules',
+        text: (r) => `${r.rule.id} ${r.rule.title} ${r.rule.source.title} ${r.rule.source.provision}`,
+        facets: [
+          { key: 'jurisdiction', label: 'Jurisdiction', of: (r) => r.rule.jurisdiction },
+          { key: 'standing', label: 'Standing', of: (r) => r.standing ?? '', show: (v) => STANDING[v]?.[1] ?? 'Not recorded' },
+          { key: 'category', label: 'Category', of: (r) => r.rule.category, show: (v) => v.replace(/_/g, ' ') },
+        ],
+        sorts: [
+          { key: 'id', label: 'Rule ID', cmp: byText((r) => r.rule.id) },
+          { key: 'reviewed', label: 'Longest since review', cmp: byText((r) => r.rule.lastReviewed) },
+        ],
+      },
+      rules,
+      (list) => cards(
+        { wide: [1, 4], label: 'Rules' },
+        thead('Rule', 'Standing', 'Jurisdiction', 'Category', 'Source', 'Dates'),
+        h('tbody', {}, list.map((r: Json) => h('tr', {},
+          h('td', {}, h('code', {}, `${r.rule.id} v${r.rule.version}`), h('div', { class: 'small' }, r.rule.title)),
+          h('td', {}, standingPill(r.standing), h('div', { class: 'small muted' }, `status ${r.rule.status}${r.rule.statusNote ? ` — ${r.rule.statusNote}` : ''}`)),
+          h('td', {}, r.rule.jurisdiction),
+          h('td', {}, r.rule.category.replace(/_/g, ' ')),
+          h('td', { class: 'small' }, h('a', { href: r.rule.source.url, target: '_blank', rel: 'noopener noreferrer' }, r.rule.source.provision), h('div', { class: 'muted' }, `${r.rule.source.title} · ${r.rule.source.authority}`)),
+          h('td', { class: 'small' }, [r.rule.source.effectiveDate ? `effective ${r.rule.source.effectiveDate}` : 'effective date not recorded', r.rule.source.applicationDate && `applies ${r.rule.source.applicationDate}`, `reviewed ${r.rule.lastReviewed}`].filter(Boolean).join(' · ')),
+        ))),
+      ),
+    ),
     h('h2', {}, 'Checks'),
-    h('table', {}, h('tbody', {}, c.checks.map((k: Json) => h('tr', {}, h('td', {}, h('code', {}, k.id)), h('td', {}, k.title), h('td', {}, `${k.mode} / ${k.kind}`), h('td', { class: 'small muted' }, `max automated conclusion: ${k.conclusionCeiling}`))))),
+    cards({ wide: [1, 3], label: 'Checks' }, thead('Check', 'Title', 'Mode', 'Limit'), h('tbody', {}, c.checks.map((k: Json) => h('tr', {}, h('td', {}, h('code', {}, k.id)), h('td', {}, k.title), h('td', {}, `${k.mode} / ${k.kind}`), h('td', { class: 'small muted' }, `max automated conclusion: ${k.conclusionCeiling}`))))),
     h('h2', {}, 'Connectors'),
-    h('table', {}, h('tbody', {}, c.connectors.map((k: Json) => h('tr', {}, h('td', {}, k.title), h('td', {}, pill(k.status === 'implemented' ? 'r-passed' : 'r-not_tested', k.status)), h('td', { class: 'small' }, k.access), h('td', { class: 'small muted' }, k.notes))))),
+    cards({ wide: [2, 3], label: 'Connectors' }, thead('Connector', 'Status', 'Access', 'Notes'), h('tbody', {}, c.connectors.map((k: Json) => h('tr', {}, h('td', {}, k.title), h('td', {}, pill(k.status === 'implemented' ? 'r-passed' : 'r-not_tested', k.status)), h('td', { class: 'small' }, k.access), h('td', { class: 'small muted' }, k.notes))))),
   );
 }
 
@@ -718,7 +878,7 @@ async function changesScreen() {
         p.changes.map((c: Json) =>
           h('details', {}, h('summary', {}, `${c.kind} ${c.ruleId} ${c.fromVersion ?? '∅'} → ${c.toVersion ?? '∅'}${c.material ? ' · material' : ''}`),
             c.warnings.map((w: string) => h('div', { class: 'error' }, w)),
-            h('table', {}, h('tbody', {}, c.fields.map((fd: Json) => h('tr', {}, h('td', {}, h('code', {}, fd.path)), h('td', { class: 'diff-del small' }, JSON.stringify(fd.before)), h('td', { class: 'diff-add small' }, JSON.stringify(fd.after)))))),
+            cards({ wide: [1, 2], label: 'Changed fields' }, thead('Field', 'Before', 'After'), h('tbody', {}, c.fields.map((fd: Json) => h('tr', {}, h('td', {}, h('code', {}, fd.path)), h('td', { class: 'diff-del small' }, JSON.stringify(fd.before)), h('td', { class: 'diff-add small' }, JSON.stringify(fd.after)))))),
             h('div', { class: 'small muted' }, `Impact: ${JSON.stringify(p.impact.rules[c.ruleId] ?? {})}`),
           ),
         ),
@@ -738,11 +898,11 @@ async function auditScreen() {
     {},
     h('h1', {}, 'Audit history & exports'),
     h('h2', {}, 'Reports'),
-    h('table', {}, h('tbody', {}, assessments.filter((a: Json) => a.status === 'completed').map((a: Json) => h('tr', {}, h('td', {}, h('a', { href: `#/assessments/${a.id}` }, a.id)), h('td', {}, `${a.build.ref || '—'} ${a.build.commit ? a.build.commit.slice(0, 10) : ''}`), h('td', {}, fmt(a.finishedAt)), h('td', {}, h('button', { onclick: () => exportReport(`/assessments/${a.id}/report.json`, `${a.id}.report.json`) }, 'JSON (legislator.report/v1)'), ' ', h('button', { onclick: () => exportReport(`/assessments/${a.id}/report.html`, `${a.id}.report.html`) }, 'HTML')))))),
+    cards({ wide: [3], label: 'Completed assessment reports' }, thead('Assessment', 'Build', 'Finished', 'Export'), h('tbody', {}, assessments.filter((a: Json) => a.status === 'completed').map((a: Json) => h('tr', {}, h('td', {}, h('a', { href: `#/assessments/${a.id}` }, a.id)), h('td', {}, `${a.build.ref || '—'} ${a.build.commit ? a.build.commit.slice(0, 10) : ''}`), h('td', {}, fmt(a.finishedAt)), h('td', {}, h('button', { onclick: () => exportReport(`/assessments/${a.id}/report.json`, `${a.id}.report.json`) }, 'JSON (legislator.report/v1)'), ' ', h('button', { onclick: () => exportReport(`/assessments/${a.id}/report.html`, `${a.id}.report.html`) }, 'HTML')))))),
     h('h2', {}, 'Audit log'),
     log.error ? errorBox(log.error) : h('div', {},
       h('p', {}, pill(log.verification.ok ? 'r-passed' : 'r-failed', log.verification.ok ? 'hash chain verified' : `hash chain broken at ${log.verification.brokenAt}`), ` ${log.verification.entries} entries`),
-      h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Time'), h('th', {}, 'Actor'), h('th', {}, 'Action'), h('th', {}, 'Target'), h('th', {}, 'Data'))), h('tbody', {}, log.entries.map((e: Json) => h('tr', {}, h('td', { class: 'small' }, fmt(e.at)), h('td', {}, e.actor), h('td', {}, e.action), h('td', { class: 'small' }, e.target), h('td', { class: 'small muted' }, JSON.stringify(e.data).slice(0, 200)))))),
+      cards({ lead: 2, wide: [3, 4], label: 'Audit log' }, h('thead', {}, h('tr', {}, h('th', {}, 'Time'), h('th', {}, 'Actor'), h('th', {}, 'Action'), h('th', {}, 'Target'), h('th', {}, 'Data'))), h('tbody', {}, log.entries.map((e: Json) => h('tr', {}, h('td', { class: 'small' }, fmt(e.at)), h('td', {}, e.actor), h('td', {}, e.action), h('td', { class: 'small' }, e.target), h('td', { class: 'small muted' }, JSON.stringify(e.data).slice(0, 200)))))),
     ),
   );
 }
@@ -753,7 +913,7 @@ async function gateScreen(productId: string) {
   const check = h('form', { class: 'card', onsubmit: async (e: Event) => { e.preventDefault(); const v = formJson(e.target as HTMLFormElement); try { const g = await api('GET', `/products/${productId}/release-gate?ref=${encodeURIComponent(v.ref)}&commit=${encodeURIComponent(v.commit)}`); out.replaceChildren(h('div', { class: 'card' }, h('h2', {}, pill(g.decision === 'pass' ? 'r-passed' : 'r-failed', g.decision), g.reason), h('pre', {}, JSON.stringify(g, null, 2)))); } catch (err) { out.replaceChildren(errorBox(err)); } } },
     h('h2', {}, 'Evaluate a build'), h('div', { class: 'row' }, h('input', { name: 'ref', placeholder: 'build ref', 'aria-label': 'Build ref' }), h('input', { name: 'commit', placeholder: 'commit SHA', 'aria-label': 'Commit' }), h('button', { type: 'submit' }, 'Evaluate')));
   const exc = h('form', { class: 'card', onsubmit: async (e: Event) => { e.preventDefault(); const v = formJson(e.target as HTMLFormElement); try { await api('POST', `/products/${productId}/gate-exceptions`, { scope: { [v.kind]: v.value }, owner: v.owner, reason: v.reason, expiresAt: new Date(v.expires).toISOString() }); render(); } catch (err) { out.replaceChildren(errorBox(err)); } } },
-    h('h2', {}, 'Add exception (owner, reason, scope, expiry required)'), h('div', { class: 'row' }, h('select', { name: 'kind', 'aria-label': 'Scope kind' }, ['fingerprint', 'checkId', 'ruleId'].map((k) => h('option', { value: k }, k))), h('input', { name: 'value', placeholder: 'scope value', required: 'required', 'aria-label': 'Scope value' })), h('label', {}, 'Owner'), h('input', { name: 'owner', required: 'required' }), h('label', {}, 'Reason'), h('input', { name: 'reason', required: 'required', minlength: '10' }), h('label', {}, 'Expires'), h('input', { name: 'expires', type: 'date', required: 'required' }), h('button', { type: 'submit' }, 'Add exception'));
+    h('h2', {}, 'Add exception (owner, reason, scope, expiry required)'), h('div', { class: 'row' }, h('select', { name: 'kind', 'aria-label': 'Scope kind' }, ['fingerprint', 'checkId', 'ruleId'].map((k) => h('option', { value: k }, k))), h('input', { name: 'value', placeholder: 'scope value', required: 'required', 'aria-label': 'Scope value' })), h('label', { for: 'xo' }, 'Owner'), h('input', { id: 'xo', name: 'owner', required: 'required' }), h('label', { for: 'xr' }, 'Reason'), h('input', { id: 'xr', name: 'reason', required: 'required', minlength: '10' }), h('label', { for: 'xe' }, 'Expires'), h('input', { id: 'xe', name: 'expires', type: 'date', required: 'required' }), h('button', { type: 'submit' }, 'Add exception'));
   return h('div', {}, h('h1', {}, `Release gate — ${p.name}`), h('p', { class: 'muted' }, 'Release assessments attach to an exact build. HCG systems can call GET /api/v1/products/:id/release-gate?ref=…&commit=… and configure which verified findings block a release.'), h('h2', {}, 'Policy'), h('pre', {}, JSON.stringify(p.gatePolicy, null, 2)), check, exc, out);
 }
 
@@ -795,7 +955,7 @@ async function runnersScreen() {
     h('p', { class: 'muted' }, 'Runners execute scans and send redacted inputs to this server for evaluation with the pinned rules. The server runner, standalone CLI runners and desktop apps all use the same versioned job contracts (legislator.runner-job/v1, legislator.runner-result/v1).'),
     (P.kind === 'ios' || P.kind === 'android') && h('p', { class: 'notice' }, 'Phones are not runners: iOS and Android suspend background apps, so continuous monitoring and heavy scans run on a desktop or server runner.'),
     msg,
-    h('table', { id: 'runners' }, h('thead', {}, h('tr', {}, h('th', {}, 'Runner'), h('th', {}, 'Kind'), h('th', {}, 'Platform'), h('th', {}, 'Capabilities'), h('th', {}, 'Status'), h('th', {}, ''))),
+    cards({ id: 'runners', wide: [3], label: 'Runners' }, thead('Runner', 'Kind', 'Platform', 'Capabilities', 'Status', 'Actions'),
       h('tbody', {}, runners.map((r: Json) => h('tr', {},
         h('td', {}, r.name, r.label && h('div', { class: 'small muted' }, r.label)),
         h('td', {}, r.kind),
