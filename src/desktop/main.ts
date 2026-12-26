@@ -16,7 +16,7 @@ import { app, BrowserWindow, dialog, ipcMain, Menu, safeStorage, session, shell,
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { RemoteRunner, type JobOutcome } from '../runner/remote.ts';
 import { assertApiPath, normalizeServerUrl, type ApiResponse, type LocalRunnerStatus } from '../client/platform.ts';
 
@@ -44,7 +44,14 @@ interface Stored {
 }
 
 const RENDERER = path.join(__dirname, 'renderer', 'index.html');
-const RENDERER_URL = pathToFileURL(RENDERER).href;
+/** True only for the bundled page. Compares paths, not URLs: Node writes "~" as "%7E" and Chromium does not. */
+function isRenderer(url: string | undefined): boolean {
+  try {
+    return path.normalize(fileURLToPath(url!.split(/[?#]/)[0])) === path.normalize(RENDERER);
+  } catch {
+    return false;
+  }
+}
 let win: BrowserWindow | null = null;
 let store: Stored = { serverUrl: '', org: '', roots: [] };
 const memory = { sessionToken: '', runnerToken: '' };
@@ -168,7 +175,7 @@ async function enableRunner(): Promise<LocalRunnerStatus> {
 // ------------------------------------------------------------ IPC (validated sender)
 function handle(channel: string, fn: (...args: any[]) => unknown) { // eslint-disable-line @typescript-eslint/no-explicit-any
   ipcMain.handle(channel, async (e: IpcMainInvokeEvent, ...args: unknown[]) => {
-    if (!win || e.sender !== win.webContents || e.senderFrame?.url.split('#')[0] !== RENDERER_URL) throw new Error('unauthorized IPC sender');
+    if (!win || e.sender !== win.webContents || !isRenderer(e.senderFrame?.url)) throw new Error('unauthorized IPC sender');
     return fn(...args);
   });
 }

@@ -85,8 +85,11 @@ jobs:
       - name: Hardened package starts, and refuses debuggers (Linux)
         if: ${{ !cancelled() && runner.os == 'Linux' }}
         env:
-          LEGISLATOR_DESKTOP_EXECUTABLE: ${{ github.workspace }}/${{ matrix.exe }}
-        run: xvfb-run -a -s "-screen 0 1600x1000x24" node --disable-warning=ExperimentalWarning e2e/desktop-hardened.ts
+          # A folder name whose characters Node and Chromium write differently in URLs.
+          LEGISLATOR_DESKTOP_EXECUTABLE: ${{ runner.temp }}/RUN~1 [ø]/app/the-legislator
+        run: |
+          mkdir -p "$RUNNER_TEMP/RUN~1 [ø]" && cp -r out/desktop/linux-unpacked "$RUNNER_TEMP/RUN~1 [ø]/app"
+          xvfb-run -a -s "-screen 0 1600x1000x24" node --disable-warning=ExperimentalWarning e2e/desktop-hardened.ts
       - name: Windows installer installs per user, runs and uninstalls
         if: ${{ !cancelled() && runner.os == 'Windows' }}
         run: |
