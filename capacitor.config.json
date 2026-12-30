@@ -1,5 +1,5 @@
 {
-  "appId": "com.hakmicapital.legislator",
+  "appId": "com.hakmicapitalgroup.legislator",
   "appName": "The Legislator",
   "webDir": "dist/mobile",
   "loggingBehavior": "debug",

@@ -22,7 +22,7 @@ const driver = await remote({
     'appium:automationName': 'XCUITest',
     'appium:udid': udid,
     'appium:app': app,
-    'appium:bundleId': 'com.hakmicapital.legislator',
+    'appium:bundleId': 'com.hakmicapitalgroup.legislator',
     'appium:noReset': false,
     'appium:newCommandTimeout': 300,
     'appium:wdaLaunchTimeout': 600_000,

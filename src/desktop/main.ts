@@ -246,7 +246,7 @@ function registerIpc() {
     return runnerStatus();
   });
   handle('desktop:cancel', () => runtime.runner?.cancelCurrent());
-  handle('desktop:info', () => ({ platformName: `${{ darwin: 'macOS', win32: 'Windows', linux: 'Linux' }[process.platform as string] ?? process.platform} ${os.release()} (${process.arch})${__QA_BUILD__ ? ' · QA build, debuggable — not for real data' : ''}`, credentialStore: keystore().description }));
+  handle('desktop:info', () => ({ platformName: `${{ darwin: 'macOS', win32: 'Windows', linux: 'Linux' }[process.platform as string] ?? process.platform} ${process.getSystemVersion()} (${process.arch})${__QA_BUILD__ ? ' · QA build, debuggable — not for real data' : ''}`, credentialStore: keystore().description }));
 }
 
 // ------------------------------------------------------------ windows and hardening

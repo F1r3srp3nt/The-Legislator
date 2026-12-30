@@ -1,6 +1,6 @@
 # Desktop packaging (macOS, Windows; Linux for development). Unsigned until signing credentials
 # exist: see docs/PLATFORMS.md. `--publish never` is always passed; releases are not published.
-appId: com.hakmicapital.legislator
+appId: com.hakmicapitalgroup.legislator
 productName: The Legislator
 copyright: Hakmi Capital Group
 # Two-package layout: dist/desktop is the app (self-contained esbuild bundles and a generated

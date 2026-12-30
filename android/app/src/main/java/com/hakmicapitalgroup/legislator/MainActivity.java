@@ -1,4 +1,4 @@
-package com.hakmicapital.legislator;
+package com.hakmicapitalgroup.legislator;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">The Legislator</string>
     <string name="title_activity_main">The Legislator</string>
-    <string name="package_name">com.hakmicapital.legislator</string>
-    <string name="custom_url_scheme">com.hakmicapital.legislator</string>
+    <string name="package_name">com.hakmicapitalgroup.legislator</string>
+    <string name="custom_url_scheme">com.hakmicapitalgroup.legislator</string>
 </resources>

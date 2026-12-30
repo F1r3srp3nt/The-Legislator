@@ -12,7 +12,7 @@ import { _android as android } from 'playwright-core';
 import { startMobileEnv, mobileWorkflow } from './mobile-flow.ts';
 import { ROOT } from '../test/helpers.ts';
 
-const PKG = 'com.hakmicapital.legislator';
+const PKG = 'com.hakmicapitalgroup.legislator';
 const apk = process.env.APK ?? 'android/app/build/outputs/apk/debug/app-debug.apk';
 const adb = (...args: string[]) => execFileSync('adb', args, { encoding: 'buffer', maxBuffer: 64 * 1024 * 1024 });
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

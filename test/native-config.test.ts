@@ -46,6 +46,16 @@ test('desktop: local macOS builds are signed ad hoc, never with a certificate fr
   assert.match(read('scripts/sign-adhoc.cjs'), /'--sign', '-', app/);
 });
 
+test('every platform uses the same app identifier', () => {
+  const id = 'com.hakmicapitalgroup.legislator';
+  assert.equal(JSON.parse(read('capacitor.config.json')).appId, id);
+  assert.match(read('electron-builder.yml'), new RegExp(`^appId: ${id}$`, 'm'));
+  assert.match(read('ios/App/Signing.xcconfig'), new RegExp(`^PRODUCT_BUNDLE_IDENTIFIER = ${id}$`, 'm'));
+  const gradle = read('android/app/build.gradle');
+  assert.ok(gradle.includes(`namespace = "${id}"`) && gradle.includes(`applicationId "${id}"`));
+  assert.match(read('android/app/src/main/java/com/hakmicapitalgroup/legislator/MainActivity.java'), new RegExp(`^package ${id};`));
+});
+
 test('no WebView inspection override is committed for either phone platform', () => {
   assert.ok(!read('capacitor.config.json').includes('webContentsDebuggingEnabled'));
 });

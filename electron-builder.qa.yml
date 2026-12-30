@@ -2,7 +2,7 @@
 # harness can attach. It has its own name, app ID, profile folder and Keychain item, so it never
 # replaces or shares data with an installed copy of The Legislator. Never distribute it.
 extends: ./electron-builder.yml
-appId: com.hakmicapital.legislator.qa
+appId: com.hakmicapitalgroup.legislator.qa
 productName: The Legislator QA
 directories:
   app: dist/desktop-qa

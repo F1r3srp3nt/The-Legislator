@@ -50,7 +50,7 @@ jobs:
           for a in ios/build-device/Build/Products/Release-iphoneos/App.app ios/build-release-sim/Build/Products/Release-iphonesimulator/App.app; do
             if plutil -extract NSAppTransportSecurity raw -o - "$a/Info.plist" >/dev/null 2>&1; then echo "App Transport Security exception in $a"; exit 1; fi
             id=$(plutil -extract CFBundleIdentifier raw -o - "$a/Info.plist"); echo "ok: $a has no transport exception; bundle ID $id"
-            test "$id" = com.hakmicapital.legislator
+            test "$id" = com.hakmicapitalgroup.legislator
           done
       - name: Release configuration does not define DEBUG (Capacitor's Debug-only inspection default)
         # Capacitor sets isInspectable from ios.webContentsDebuggingEnabled, else true only under #if DEBUG.
@@ -86,11 +86,11 @@ jobs:
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" ios/build/Build/Products/Debug-iphonesimulator/App.app
-          xcrun simctl launch "$UDID" com.hakmicapital.legislator
+          xcrun simctl launch "$UDID" com.hakmicapitalgroup.legislator
           sleep 10
           mkdir -p out/e2e/ios
           xcrun simctl io "$UDID" screenshot out/e2e/ios/00-launched.png
-          xcrun simctl terminate "$UDID" com.hakmicapital.legislator || true
+          xcrun simctl terminate "$UDID" com.hakmicapitalgroup.legislator || true
       - name: Install Appium (XCUITest) and WebdriverIO
         run: |
           npm install -g appium@3

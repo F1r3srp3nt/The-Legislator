@@ -262,8 +262,8 @@ No workflow publishes a release.
 
 ## Verification status (2026-12-26)
 
-**Tested commit: `254fe06`** (254fe06e0e2d033bbc1bb4d2cc9abc4789520224). Later commits change docs and
-screenshots only. Evidence comes from GitHub Actions; screenshots are in `docs/screenshots/`, and each
+**Tested commit: `254fe06`** (254fe06e0e2d033bbc1bb4d2cc9abc4789520224). The app
+identifier and the macOS version label changed after it; see the pull request for the runs on the newest commit. Evidence comes from GitHub Actions; screenshots are in `docs/screenshots/`, and each
 folder's `SOURCE.txt` names the commit and run. These are CI machines, an emulator and a Simulator.
 **No personal computer or physical device has been qualified** ([QUALIFICATION.md](QUALIFICATION.md)).
 
@@ -288,6 +288,9 @@ one in the Debug build.
 
 ## Release blockers
 
+Settled: the app identifier is `com.hakmicapitalgroup.legislator` on every platform (founder decision,
+2026-12-30). It is not registered with Apple, Google or HCG Connect yet.
+
 Done since the first native builds: the desktop inspector and developer tools are off in the default
 package, iOS Release builds have no plain-HTTP exception, and development sign-in is confined to
 loopback (see [SECURITY.md](SECURITY.md)).
@@ -300,8 +303,6 @@ Still blocking a release:
 - **Signing.** None of these exist for this project: Apple Developer ID certificate and notarization
   (with the hardened runtime), Windows Authenticode certificate, Apple distribution certificate and
   profiles, Android upload keystore.
-- **Bundle identifier.** `com.hakmicapital.legislator` differs from the identifiers of other HCG apps.
-  It must be settled before the first registration with Apple, Google or HCG Connect.
 - **Real devices.** No qualification on a person's Mac, a Windows PC, an iPhone or an Android phone
   ([QUALIFICATION.md](QUALIFICATION.md)).
 - **Server.** No production host, backup and restore plan, or per-user rate limiting. The audit chain

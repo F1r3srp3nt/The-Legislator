@@ -5,5 +5,5 @@
 //   PRODUCT_BUNDLE_IDENTIFIER = <only if the default below is not available to that team>
 //
 // See docs/PLATFORMS.md, "Physical iPhone".
-PRODUCT_BUNDLE_IDENTIFIER = com.hakmicapital.legislator
+PRODUCT_BUNDLE_IDENTIFIER = com.hakmicapitalgroup.legislator
 #include? "Signing.local.xcconfig"

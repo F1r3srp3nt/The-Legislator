@@ -71,7 +71,7 @@ Simulator results do not count here, and the Simulator app cannot be installed o
 
 | Item | State |
 |---|---|
-| Bundle identifier | `com.hakmicapital.legislator`. Other HCG apps use `com.hakmicapitalgroup.<product>`. **Decide before the first registration with Apple**, because changing it later creates a different app. |
+| Bundle identifier | `com.hakmicapitalgroup.legislator`, matching other HCG apps (decided 2026-12-30). Not registered with Apple yet. |
 | Entitlements | None needed. The Keychain works with the default access group that signing adds. |
 | Keychain | Session and server address, readable after the first unlock |
 | Team and provisioning | Automatic signing, no team set |
@@ -95,7 +95,7 @@ installed app stops working after 7 days.
    ```
 
 3. In Xcode choose your iPhone, set Product → Scheme → Edit Scheme → Run to **Release**, and run. Xcode
-   may register the bundle identifier and the iPhone with your Apple team, so decide the identifier first.
+   may register the bundle identifier and the iPhone with your Apple team.
 
 **Server for the phone.** Development sign-in listens only on the Mac itself. To reach it from the
 phone, put a TLS proxy that you control in front of it, on a private network. Name its host and set a
