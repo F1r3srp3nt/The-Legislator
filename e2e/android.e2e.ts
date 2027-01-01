@@ -28,11 +28,11 @@ try {
   if (!device) throw new Error('no Android device');
   console.log(`[android-e2e] device ${device.model()} serial ${device.serial()}`);
   // Launch and attach to the app's WebView. On a cold emulator the first attach can land on a page
-  // that never renders; relaunch and re-attach (at most three attempts) before giving up. Each attempt
+  // that never renders; relaunch and re-attach (at most five attempts) before giving up. Each attempt
   // attaches to the WebView of the *current* app process (matched by pid), never a stale one, and
   // a failed attempt leaves a screenshot, the page HTML and the app's log lines for diagnosis.
   let page;
-  for (let attempt = 1; attempt <= 3 && !page; attempt++) {
+  for (let attempt = 1; attempt <= 5 && !page; attempt++) {
     adb('shell', 'am', 'force-stop', PKG);
     adb('logcat', '-c');
     adb('shell', 'am', 'start', '-W', '-n', `${PKG}/.MainActivity`);
@@ -49,8 +49,12 @@ try {
     const p = await webview.page();
     await p.waitForLoadState('load', { timeout: 30_000 }).catch(() => undefined);
     const ready = await p.waitForSelector('#srv, #app h1, .login', { timeout: 45_000 }).then(() => true, () => false);
-    console.log(`[android-e2e] attempt ${attempt}: pid ${pid} webview ${p.url()} ready=${ready}`);
-    if (ready) {
+    // Just after boot Android can recreate the activity once, which replaces its WebView. Continue only
+    // with a page that is still alive after that.
+    await sleep(ready ? 5_000 : 0);
+    const stable = ready && (await Promise.race([p.evaluate(() => !!document.querySelector('#srv, #app h1, .login')).catch(() => false), sleep(5_000).then(() => false)]));
+    console.log(`[android-e2e] attempt ${attempt}: pid ${pid} webview ${p.url()} ready=${ready} stable=${stable}`);
+    if (stable) {
       page = p;
     } else {
       mkdirSync(diag, { recursive: true });
