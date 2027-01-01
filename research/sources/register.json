@@ -1,0 +1,18 @@
+[
+ {
+  "id": "EU.CRA",
+  "title": "Regulation (EU) 2024/2847 (Cyber Resilience Act)",
+  "kind": "legislation",
+  "jurisdiction": "EU",
+  "authority": "European Parliament and Council",
+  "identifier": "32024R2847",
+  "officialUrl": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng",
+  "retrievalUrl": "https://publications.europa.eu/resource/celex/32024R2847",
+  "language": "eng",
+  "publicationDate": "2024-11-20",
+  "provisions": ["Recital 15", "Recital 16", "Recital 18", "Recital 37", "Art. 2", "Art. 3", "Art. 4", "Art. 6", "Art. 7", "Art. 8", "Art. 13", "Art. 14", "Art. 16", "Art. 28", "Art. 30", "Art. 31", "Art. 32", "Art. 33", "Art. 64", "Art. 69", "Art. 71", "Annex I", "Annex II", "Annex III", "Annex IV", "Annex VII"],
+  "eea": { "status": "unknown", "note": "EEA incorporation has not been confirmed from an official source." },
+  "maxAgeDays": 90,
+  "reuse": "EUR-Lex legal texts may be reused with acknowledgement of the source (Decision 2011/833/EU). Only the Official Journal version is authentic."
+ }
+]

@@ -13,6 +13,7 @@ import { buildReport } from '../core/report/build.ts';
 import { renderReportHtml } from '../core/report/html.ts';
 import { newId, APP_VERSION } from '../core/util.ts';
 import { familyTitle } from '../core/evaluate.ts';
+import { cmdResearch, RESEARCH_HELP } from './research.ts';
 
 export const DEFAULT_PACKS = resolve(import.meta.dirname, '../../rulepacks');
 
@@ -29,6 +30,7 @@ Usage:
   legislator runner --server <https-url> [--allow-root <dir>]... [--allow-private]
                     [--label <name>] [--once] [--interval <seconds>]
                                    Standalone runner. Token from LEGISLATOR_RUNNER_TOKEN (never argv).
+${RESEARCH_HELP}
   legislator help
 
 Exit codes: 0 ok, 1 usage/validation error, 2 assessment completed with failed checks.
@@ -170,6 +172,8 @@ async function main() {
       return cmdAssess(rest);
     case 'rules':
       return cmdRules(rest);
+    case 'research':
+      return cmdResearch(rest, fail);
     case 'runner':
       return cmdRunner(rest);
     case 'serve':

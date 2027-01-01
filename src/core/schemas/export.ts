@@ -2,6 +2,8 @@ import { z } from 'zod';
 import { ProductProfile, Component, ComponentLink } from './profile.ts';
 import { RulePack, Rule } from './rule.ts';
 import { AssessmentScope, Report, Finding, Observation, Evidence } from './assessment.ts';
+import { Dossier, Instrument, ResearchSubject, SourceSnapshot } from '../research/schema.ts';
+import { ActionPackage, ActionProposal } from '../research/actions.ts';
 import { RunnerJob, RunnerResult } from './runner.ts';
 
 /** Versioned JSON Schemas published for integrators (API, exports, webhooks, future clients). */
@@ -20,5 +22,11 @@ export function jsonSchemas(): Record<string, unknown> {
     'legislator.report.v1': s('legislator.report.v1', Report),
     'legislator.runner-job.v1': s('legislator.runner-job.v1', RunnerJob),
     'legislator.runner-result.v1': s('legislator.runner-result.v1', RunnerResult),
+    'legislator.source-snapshot.v1': s('legislator.source-snapshot.v1', SourceSnapshot),
+    'legislator.instrument.v1': s('legislator.instrument.v1', Instrument),
+    'legislator.research-subject.v1': s('legislator.research-subject.v1', ResearchSubject),
+    'legislator.dossier.v1': s('legislator.dossier.v1', Dossier),
+    'legislator.action-proposal.v1': s('legislator.action-proposal.v1', ActionProposal),
+    'legislator.action-package.v1': s('legislator.action-package.v1', ActionPackage),
   };
 }
