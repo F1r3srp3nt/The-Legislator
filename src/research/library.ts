@@ -22,7 +22,8 @@ export function loadLibrary(dir: string = DEFAULT_LIBRARY): Library {
       const p = snapshotPath(dir, source.id);
       return { source, snapshot: existsSync(p) ? SourceSnapshot.parse(readJson(p)) : null };
     });
-  const instruments = readdirSync(join(dir, 'instruments')).filter((f) => f.endsWith('.json')).sort().map((f) => Instrument.parse(readJson(join(dir, 'instruments', f))));
+  const folder = join(dir, 'instruments');
+  const instruments = (existsSync(folder) ? readdirSync(folder) : []).filter((f) => f.endsWith('.json')).sort().map((f) => Instrument.parse(readJson(join(folder, f))));
   return { sources, instruments };
 }
 

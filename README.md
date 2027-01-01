@@ -85,6 +85,7 @@ To qualify a real Mac, iPhone or Windows PC, see [docs/QUALIFICATION.md](docs/QU
   redirect protection, scan budgets and cancellation, handling of untrusted content and prompt
   injection. See [docs/SECURITY.md](docs/SECURITY.md).
 
+Legal research, product dossiers and proposed actions (prototype) are in [docs/RESEARCH.md](docs/RESEARCH.md).
 Architecture and the stack decision are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The
 research behind each family is in [research/check-families.md](research/check-families.md). HCG
 integration status is in [docs/integrations/HCG.md](docs/integrations/HCG.md).
