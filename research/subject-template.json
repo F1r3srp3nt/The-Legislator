@@ -38,10 +38,24 @@
    "confidence": "low"
   },
   {
+   "key": "business.plansRevenue",
+   "value": "unknown",
+   "basis": "assumption",
+   "evidence": "To answer: Does the organisation plan to earn money from the product, now or later, directly or through other services?",
+   "confidence": "low"
+  },
+  {
+   "key": "business.currentReleaseMonetised",
+   "value": "unknown",
+   "basis": "assumption",
+   "evidence": "To answer: Does the current release earn money?",
+   "confidence": "low"
+  },
+  {
    "key": "cra.commercial",
    "value": "unknown",
    "basis": "assumption",
-   "evidence": "To answer: Does HCG intend to earn money from the product, directly or through other services, now or later?",
+   "evidence": "Legal classification. Leave it unknown until a legal reviewer has decided it: For a legal reviewer: is the product, as it is supplied today, supplied in the course of a commercial activity? Plans for revenue are a fact that the reviewer weighs, not the answer.",
    "confidence": "low"
   },
   {

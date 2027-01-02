@@ -1,7 +1,7 @@
 {
  "schemaVersion": "legislator.instrument/v1",
  "id": "eu-cra",
- "version": 1,
+ "version": 2,
  "sourceId": "EU.CRA",
  "title": "Cyber Resilience Act (Regulation (EU) 2024/2847)",
  "standing": "draft_interpretation",
@@ -12,7 +12,7 @@
   "markets.served": "Will the product be offered in the EU, and in which countries?",
   "cra.isProduct": "Is the product software or hardware that users install or receive, and that connects to a network?",
   "cra.supplied": "Is the product being supplied to anyone outside HCG today, for example as a public download, through a store or TestFlight? Since when?",
-  "cra.commercial": "Does HCG intend to earn money from the product, directly or through other services, now or later?",
+  "cra.commercial": "For a legal reviewer: is the product, as it is supplied today, supplied in the course of a commercial activity? Plans for revenue are a fact that the reviewer weighs, not the answer.",
   "cra.excludedSector": "Is the product a medical device, vehicle, aviation or marine product, or made only for defence?",
   "cra.fossNotMonetised": "Is the product published under a free and open-source licence, and never monetised?",
   "cra.unfinished": "Is the current version an alpha, a beta or a release candidate for testing?"
@@ -143,11 +143,12 @@
     }
    ],
    "openQuestions": [
+    "Is the product supplied in the course of a commercial activity? Recital 15 mentions an intention to monetise as one of the circumstances. How much weight a future plan has for a release that is not monetised must be decided by a person.",
     "A public beta can be seen in two ways. Article 4(3) speaks of making unfinished software available on the market. The Commission's guidance, which is not binding, says unfinished code shared for testing is not placed on the market. Whether a public beta offered to anyone is covered must be decided by a person."
    ],
    "action": {
     "task": "Decide whether and when the product is placed on the EU market",
-    "description": "Record where the product is offered, since when, to whom, and whether HCG intends to earn money from it. Then decide the scope question, including for the public beta.",
+    "description": "Record as facts where the product is offered, since when, to whom, and whether revenue is planned. Then decide the legal questions separately: whether the supply is a commercial activity, and whether a public beta is placed on the market.",
     "kind": "legal_decision",
     "risk": "high",
     "riskRationale": "Every other duty depends on this, and the reporting duties already apply.",

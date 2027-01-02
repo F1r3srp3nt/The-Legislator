@@ -248,3 +248,17 @@ test('the subject template is valid and every question stays open', () => {
   const s = ResearchSubject.parse(JSON.parse(readFileSync(new URL('../research/subject-template.json', import.meta.url), 'utf8')));
   assert.ok(s.facts.length > 10 && s.facts.every((f) => f.value === 'unknown'));
 });
+
+test('a plan to earn money is shown as a fact and does not decide whether the CRA applies', () => {
+  const library = loadLibrary();
+  const fact = (key: string, value: string) => ({ key, value, basis: 'owner_statement', evidence: 'Stated by the owner.', confidence: 'high' });
+  const run = (extra: unknown[]) => {
+    const s = ResearchSubject.parse({ ...subject(), facts: [fact('cra.isProduct', 'yes'), fact('cra.supplied', 'yes'), { ...fact('markets.served', ''), value: ['EU'] }, ...extra] });
+    return evaluateResearch({ subject: s, instrument: library.instruments.find((i) => i.id === 'eu-cra')!, sources: library.sources, probes: [], asOf: '2027-01-02', generatedAt: '2027-01-02T00:00:00Z' });
+  };
+  const reporting = (d: ReturnType<typeof run>) => d.items.find((i) => i.requirementId === 'CRA.REPORTING')!.applicability.status;
+  const planned = run([fact('business.plansRevenue', 'yes')]);
+  assert.equal(reporting(planned), 'unknown');
+  assert.ok(planned.facts.some((f) => f.key === 'business.plansRevenue' && f.value === 'yes'));
+  assert.match(planned.questions.find((q) => q.fact === 'cra.commercial')!.question, /legal reviewer/);
+});

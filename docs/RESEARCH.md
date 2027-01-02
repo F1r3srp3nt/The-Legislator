@@ -35,6 +35,13 @@ Every dossier item records the nine points HCG asked for: product version and ma
 provision, applicability reasoning, evidence, potential gap, confidence and open questions, recommended
 action, and the human review that is still required. **No value means "compliant" or "non-compliant".**
 
+### Facts and legal classifications
+
+A business plan is a fact. Whether a supply is a "commercial activity" is a legal classification. They are
+recorded separately: `business.plansRevenue` is shown in the dossier but decides nothing, and
+`cra.commercial` stays unknown until a legal reviewer has decided it. While it is unknown, so is whether
+the Cyber Resilience Act applies.
+
 ## When something is wrong
 
 | Situation | What happens |
