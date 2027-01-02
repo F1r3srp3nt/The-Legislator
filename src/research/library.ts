@@ -20,7 +20,11 @@ export function loadLibrary(dir: string = DEFAULT_LIBRARY): Library {
     .parse(readJson(join(dir, 'sources', 'register.json')))
     .map((source) => {
       const p = snapshotPath(dir, source.id);
-      return { source, snapshot: existsSync(p) ? SourceSnapshot.parse(readJson(p)) : null };
+      if (!existsSync(p)) return { source, snapshot: null };
+      const snapshot = SourceSnapshot.parse(readJson(p));
+      // The register is regenerated on every retrieval; the assessments are kept with the source.
+      snapshot.currency.related = snapshot.currency.related.map((r) => ({ ...r, assessed: source.assessedActs[r.identifier] }));
+      return { source, snapshot };
     });
   const folder = join(dir, 'instruments');
   const instruments = (existsSync(folder) ? readdirSync(folder) : []).filter((f) => f.endsWith('.json')).sort().map((f) => Instrument.parse(readJson(join(folder, f))));
@@ -34,7 +38,7 @@ export function checkLibrary({ sources, instruments }: Library): string[] {
   for (const i of instruments) {
     const ids = new Set(i.requirements.map((r) => r.id));
     if (ids.size !== i.requirements.length) problems.push(`${i.id}: duplicate requirement id`);
-    const quotes = [...i.milestones.flatMap((m) => m.claims.map((c) => ({ at: `milestone ${m.id}`, c: c.citation }))), ...i.requirements.flatMap((r) => [...r.citations, ...r.applicability.exceptions.flatMap((e) => e.citation ?? [])].map((c) => ({ at: r.id, c })))];
+    const quotes = [...i.milestones.flatMap((m) => m.claims.map((c) => ({ at: `milestone ${m.id}`, c: c.citation }))), ...i.consequences.flatMap((c) => c.citations.map((x) => ({ at: 'consequences', c: x }))), ...i.requirements.flatMap((r) => [...r.citations, ...r.applicability.exceptions.flatMap((e) => e.citation ?? [])].map((c) => ({ at: r.id, c })))];
     for (const { at, c } of quotes) if (!quoteIsVerbatim(c, byId.get(c.sourceId)?.snapshot ?? null)) problems.push(`${i.id} ${at}: quote not found in ${c.sourceId} ${c.ref}: "${c.quote.slice(0, 70)}"`);
     for (const r of i.requirements) {
       if (!i.milestones.some((m) => m.id === r.appliesFrom)) problems.push(`${i.id} ${r.id}: unknown milestone ${r.appliesFrom}`);

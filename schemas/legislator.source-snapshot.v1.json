@@ -108,6 +108,13 @@
                 "default": "",
                 "type": "string"
               },
+              "languages": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
               "assessed": {
                 "type": "string"
               }

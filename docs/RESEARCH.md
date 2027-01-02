@@ -1,8 +1,17 @@
 # Legal research, product dossiers and proposed actions
 
-Status (2027-01-01): **prototype, on the command line only.** The contracts, the evaluator and the export
-work and are tested. The library does not contain any legal text yet, so no dossier about real law can
-be produced. The web, desktop and mobile apps do not show dossiers.
+Status (2027-01-01): **prototype, on the command line only.** It works with real law: eight official
+sources are retrieved and 31 requirements are written, each with quotes that are checked word for word.
+**No qualified person has checked the interpretations.** The web, desktop and mobile apps do not show dossiers.
+
+| Area | Sources | Depth |
+|---|---|---|
+| Cyber Resilience Act | Regulation (EU) 2024/2847, its consolidated version, Commission guidance C/2026/6013 | Detailed: 14 requirements |
+| AI Act | Regulation (EU) 2024/1689, consolidated 27 July 2026 with Regulation (EU) 2026/1744 | First screening: 6 |
+| Privacy | GDPR, Regulation (EU) 2026/2835 (from 18 January 2027), Norwegian Personal Data Act and Electronic Communications Act | First screening: 11 |
+
+Not covered: consumer, accessibility, e-commerce, product liability, machinery and radio equipment rules.
+Whether the AI Act and Regulation (EU) 2026/2835 apply in Norway has not been confirmed.
 
 ## What it is, and is not
 
@@ -19,7 +28,8 @@ assessments. Research is kept outside the rule packs, so a draft cannot change a
 |---|---|---|
 | 1. Retrieve the law | `legislator research sources fetch` | Cited provisions, retrieval time, SHA-256, and the acts that amend it |
 | 2. Check the quotes | `legislator research validate` | Fails if a quote is not in the official text word for word |
-| 3. Evaluate a product | `legislator research evaluate --subject … --instrument … --repo …` | Dossier (JSON and HTML) and action package (JSON) |
+| 3. Describe the product | copy `research/subject-template.json` | Facts with a source for each; keep the file private |
+| 4. Evaluate | `legislator research evaluate --subject … --instrument … --repo …` | Dossier (JSON and HTML) and action package (JSON) |
 
 Every dossier item records the nine points HCG asked for: product version and market, legal instrument,
 provision, applicability reasoning, evidence, potential gap, confidence and open questions, recommended
@@ -31,13 +41,14 @@ action, and the human review that is still required. **No value means "compliant
 |---|---|
 | Official source unavailable | The item cannot be determined. No text is filled in and no task is proposed. |
 | Copy older than 90 days, or amendments not checked | Marked stale. Same result. |
-| A later act exists that nobody has assessed | Marked superseded. Same result. |
+| A later act exists that nobody has assessed | Marked superseded. Same result. What each assessed act means is recorded in `research/sources/register.json`. |
 | A quote is not in the text, or the text does not match its hash | The requirement is not relied on. |
 | Guidance disagrees with legislation | The legislation is used and the disagreement is reported. |
 | Two legislative texts disagree | The date stays unresolved for a person. |
 | A product fact is unknown, assumed or contradicted | It stays unknown and becomes a question. Any task waits for the answer. |
 
-`test/research.test.ts` covers each row with an invented act.
+`test/research.test.ts` covers each row with an invented act. It also checks every quote in the library.
+The rows for unavailable, superseded, conflicting and misquoted sources were also tried with real legal texts.
 
 ## Boundary with HCG Legal Centre
 
@@ -113,4 +124,5 @@ This is a design with a tested reference check. **Enforcement has to live in HCG
 - **Dossiers are confidential.** They describe possible legal gaps. This repository is public, so real
   dossiers, product facts and action packages are not committed here.
 
-Legal texts from EUR-Lex may be reused with acknowledgement. Only the Official Journal is authentic.
+Legal texts: © European Union, EUR-Lex, reused with acknowledgement. Only the Official Journal is authentic.
+Norwegian acts come from Lovdata's public pages, one act at a time. Statutes have no copyright protection.

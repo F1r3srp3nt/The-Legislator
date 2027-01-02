@@ -1,0 +1,535 @@
+{
+ "schemaVersion": "legislator.instrument/v1",
+ "id": "eu-ai-act",
+ "version": 1,
+ "sourceId": "EU.AIA",
+ "title": "AI Act (Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744)",
+ "standing": "draft_interpretation",
+ "depth": "preliminary",
+ "preparedOn": "2027-01-01",
+ "method": "Prepared with AI assistance from the official text, as a first screening. Quotes are checked by machine. The interpretation has not been checked by a qualified person.",
+ "factQuestions": {
+  "markets.served": "Will the product be offered in the EU, and in which countries?",
+  "ai.usesAI": "Does the product use AI, including AI from another supplier?",
+  "aia.ownName": "Is the AI function offered under HCG's own name, for example as HCG AI?",
+  "aia.interacts": "Do people talk or write directly with the AI?",
+  "aia.generates": "Does the AI produce text, images, audio or video for users?",
+  "aia.annexIII": "Is the AI meant for recruitment, credit, education, biometrics or another use in Annex III?"
+ },
+ "milestones": [
+  {
+   "id": "chapters-1-2",
+   "label": "General provisions and prohibited practices",
+   "claims": [
+    {
+     "value": "2025-02-02",
+     "citation": {
+      "sourceId": "EU.AIA",
+      "ref": "Art. 113",
+      "point": "(a)",
+      "quote": "Chapters I and II shall apply from 2 February 2025"
+     }
+    }
+   ]
+  },
+  {
+   "id": "general",
+   "label": "General application",
+   "claims": [
+    {
+     "value": "2026-08-02",
+     "citation": {
+      "sourceId": "EU.AIA",
+      "ref": "Art. 113",
+      "point": "",
+      "quote": "It shall apply from 2 August 2026"
+     }
+    }
+   ]
+  },
+  {
+   "id": "marking-existing",
+   "label": "Marking of AI content, systems supplied before 2 August 2026",
+   "claims": [
+    {
+     "value": "2026-12-02",
+     "citation": {
+      "sourceId": "EU.AIA",
+      "ref": "Art. 111",
+      "point": "(4)",
+      "quote": "shall take the necessary steps in order to comply with Article 50(2) by 2 December 2026"
+     }
+    }
+   ]
+  },
+  {
+   "id": "high-risk",
+   "label": "High-risk systems in Annex III",
+   "claims": [
+    {
+     "value": "2027-12-02",
+     "citation": {
+      "sourceId": "EU.AIA",
+      "ref": "Art. 113",
+      "point": "(c)(i)",
+      "quote": "2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III"
+     }
+    }
+   ]
+  }
+ ],
+ "requirements": [
+  {
+   "id": "AIA.ROLE",
+   "title": "Is it an AI system, and what is HCG's role?",
+   "nature": "interpretation",
+   "summary": "The duties depend on whether the product contains an AI system, and whether HCG is its provider or only uses it. A company that offers another supplier's AI under its own name can be a provider.",
+   "citations": [
+    {
+     "sourceId": "EU.AIA",
+     "ref": "Art. 3",
+     "point": "(1)",
+     "quote": "infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions"
+    },
+    {
+     "sourceId": "EU.AIA",
+     "ref": "Art. 3",
+     "point": "(3)",
+     "quote": "places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge"
+    },
+    {
+     "sourceId": "EU.AIA",
+     "ref": "Art. 2",
+     "point": "(1)(a)",
+     "quote": "irrespective of whether those providers are established or located within the Union or in a third country"
+    }
+   ],
+   "appliesFrom": "chapters-1-2",
+   "applicability": {
+    "when": {
+     "fact": "ai.usesAI",
+     "is": "yes"
+    },
+    "reasoning": "The question arises for every product that uses AI.",
+    "exceptions": []
+   },
+   "expectedEvidence": [
+    "A list of AI functions with supplier, model and purpose, and HCG's role for each"
+   ],
+   "probes": [
+    {
+     "id": "providers",
+     "looksFor": "AI suppliers or models named",
+     "path": "\\.(swift|ts|tsx|cs|md)$",
+     "line": "OpenAI|Anthropic|Claude|GPT-?\\d|Gemini|CoreML|Foundation ?Models",
+     "strength": "lead"
+    }
+   ],
+   "openQuestions": [
+    "Does letting users connect their own AI account make HCG a provider of an AI system?"
+   ],
+   "action": {
+    "task": "Make a list of AI functions and decide HCG's role",
+    "description": "For each AI function, record the supplier, the model, the purpose, and who offers it under whose name.",
+    "kind": "legal_decision",
+    "risk": "medium",
+    "riskRationale": "The role decides which duties apply.",
+    "responsible": "Founder with a legal reviewer",
+    "dependsOn": [],
+    "acceptanceCriteria": [
+     "Every AI function has a role with reasons"
+    ],
+    "requiredEvidence": [
+     "AI function list"
+    ],
+    "verification": [
+     "A legal reviewer compares the result with the cited provisions"
+    ],
+    "rollback": [
+     "Withdraw the document or revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [],
+    "separateAuthorization": []
+   }
+  },
+  {
+   "id": "AIA.LITERACY",
+   "title": "AI literacy",
+   "nature": "legal_text",
+   "summary": "Providers and deployers must take measures that support AI literacy for staff. No specific level has to be guaranteed.",
+   "citations": [
+    {
+     "sourceId": "EU.AIA",
+     "ref": "Art. 4",
+     "point": "(1)",
+     "quote": "shall take measures to support the development of AI literacy of their staff"
+    },
+    {
+     "sourceId": "EU.AIA",
+     "ref": "Art. 4",
+     "point": "(1)",
+     "quote": "does not require providers or deployers to guarantee any specific level of AI literacy"
+    }
+   ],
+   "appliesFrom": "chapters-1-2",
+   "applicability": {
+    "when": {
+     "fact": "ai.usesAI",
+     "is": "yes"
+    },
+    "reasoning": "It applies to providers and deployers of AI systems.",
+    "exceptions": [
+     {
+      "id": "personal",
+      "description": "Use in a purely personal, non-professional activity does not make the user a deployer.",
+      "citation": {
+       "sourceId": "EU.AIA",
+       "ref": "Art. 3",
+       "point": "(4)",
+       "quote": "except where the AI system is used in the course of a personal non-professional activity"
+      }
+     }
+    ]
+   },
+   "expectedEvidence": [
+    "A short record of training or guidance"
+   ],
+   "probes": [],
+   "openQuestions": [],
+   "action": {
+    "task": "Record AI literacy measures",
+    "description": "Write down what guidance people working with AI for HCG receive.",
+    "kind": "administrative",
+    "risk": "low",
+    "riskRationale": "A short record is enough to start.",
+    "responsible": "Founder",
+    "dependsOn": [
+     "AIA.ROLE"
+    ],
+    "acceptanceCriteria": [
+     "The record names people, topics and dates"
+    ],
+    "requiredEvidence": [
+     "Record of measures"
+    ],
+    "verification": [
+     "A legal reviewer compares the result with the cited provisions"
+    ],
+    "rollback": [
+     "Withdraw the document or revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [],
+    "separateAuthorization": []
+   }
+  },
+  {
+   "id": "AIA.PROHIBITED",
+   "title": "Prohibited practices",
+   "nature": "legal_text",
+   "summary": "Some uses of AI are prohibited, such as harmful manipulation and exploiting vulnerable people.",
+   "citations": [
+    {
+     "sourceId": "EU.AIA",
+     "ref": "Art. 5",
+     "point": "(1)",
+     "quote": "The following AI practices shall be prohibited"
+    }
+   ],
+   "appliesFrom": "chapters-1-2",
+   "applicability": {
+    "when": {
+     "fact": "ai.usesAI",
+     "is": "yes"
+    },
+    "reasoning": "The prohibitions apply to every AI system.",
+    "exceptions": []
+   },
+   "expectedEvidence": [
+    "A signed check of each function against Article 5"
+   ],
+   "probes": [],
+   "openQuestions": [
+    "New prohibitions in points (ba) and (bb) have applied since 2 December 2026. Image and video functions need their own check against them."
+   ],
+   "action": {
+    "task": "Check each AI function against Article 5",
+    "description": "Go through every prohibited practice, including the new points, and record why it does or does not concern the function.",
+    "kind": "legal_decision",
+    "risk": "high",
+    "riskRationale": "These rules already apply and carry the highest level of fines.",
+    "responsible": "Legal reviewer",
+    "dependsOn": [
+     "AIA.ROLE"
+    ],
+    "acceptanceCriteria": [
+     "Every point in Article 5 is answered"
+    ],
+    "requiredEvidence": [
+     "Signed checklist"
+    ],
+    "verification": [
+     "A legal reviewer compares the result with the cited provisions"
+    ],
+    "rollback": [
+     "Withdraw the document or revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [],
+    "separateAuthorization": []
+   }
+  },
+  {
+   "id": "AIA.INFORM",
+   "title": "Tell people that they are interacting with AI",
+   "nature": "legal_text",
+   "summary": "People who interact directly with an AI system must be told so, unless it is obvious.",
+   "citations": [
+    {
+     "sourceId": "EU.AIA",
+     "ref": "Art. 50",
+     "point": "(1)",
+     "quote": "the natural persons concerned are informed that they are interacting with an AI system, unless this is obvious"
+    },
+    {
+     "sourceId": "EU.AIA",
+     "ref": "Art. 50",
+     "point": "(5)",
+     "quote": "in a clear and distinguishable manner at the latest at the time of the first interaction or exposure"
+    }
+   ],
+   "appliesFrom": "general",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "all": [
+        {
+         "fact": "ai.usesAI",
+         "is": "yes"
+        },
+        {
+         "fact": "aia.ownName",
+         "is": "yes"
+        }
+       ]
+      },
+      {
+       "fact": "aia.interacts",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "It applies to providers of AI that interacts directly with people.",
+    "exceptions": []
+   },
+   "expectedEvidence": [
+    "A notice visible at the first interaction"
+   ],
+   "probes": [
+    {
+     "id": "notice",
+     "looksFor": "Text telling users that they are interacting with AI",
+     "path": "\\.(swift|ts|tsx|cs|md)$",
+     "line": "(you are|you're) (talking|chatting|interacting) (to|with) (an )?AI|AI (assistant )?can make mistakes|responses are (AI[- ])?generated|interact\\w* with an AI",
+     "strength": "direct"
+    }
+   ],
+   "openQuestions": [
+    "Is it already obvious to an ordinary user from the product's name and design?"
+   ],
+   "action": {
+    "task": "Show a clear AI notice at the first interaction",
+    "description": "Add a short notice before or at the start of the first conversation, also for screen readers.",
+    "kind": "engineering",
+    "risk": "medium",
+    "riskRationale": "The duty has applied since 2 August 2026.",
+    "responsible": "Engineering",
+    "dependsOn": [
+     "AIA.ROLE"
+    ],
+    "acceptanceCriteria": [
+     "The notice is shown before the first answer",
+     "It works with a screen reader"
+    ],
+    "requiredEvidence": [
+     "Screenshots",
+     "Accessibility test"
+    ],
+    "verification": [
+     "A legal reviewer compares the result with the cited provisions"
+    ],
+    "rollback": [
+     "Withdraw the document or revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [
+     "Write to a feature branch of the product repository"
+    ],
+    "separateAuthorization": [
+     "Any release or distribution"
+    ]
+   }
+  },
+  {
+   "id": "AIA.MARKING",
+   "title": "Mark AI-generated content",
+   "nature": "legal_text",
+   "summary": "Providers of AI that generates text, images, audio or video must make sure the output carries a machine-readable mark.",
+   "citations": [
+    {
+     "sourceId": "EU.AIA",
+     "ref": "Art. 50",
+     "point": "(2)",
+     "quote": "are marked in a machine-readable format and detectable as artificially generated or manipulated"
+    },
+    {
+     "sourceId": "EU.AIA",
+     "ref": "Art. 50",
+     "point": "(2)",
+     "quote": "perform an assistive function for standard editing"
+    }
+   ],
+   "appliesFrom": "general",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "all": [
+        {
+         "fact": "ai.usesAI",
+         "is": "yes"
+        },
+        {
+         "fact": "aia.ownName",
+         "is": "yes"
+        }
+       ]
+      },
+      {
+       "fact": "aia.generates",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "It applies to providers of generative AI. Systems supplied before 2 August 2026 had until 2 December 2026.",
+    "exceptions": []
+   },
+   "expectedEvidence": [
+    "A description of how output is marked, or why an exception applies"
+   ],
+   "probes": [
+    {
+     "id": "mark",
+     "looksFor": "Content marking",
+     "path": "\\.(swift|ts|tsx|cs|md)$",
+     "line": "C2PA|content credentials|watermark|synthid",
+     "strength": "direct"
+    }
+   ],
+   "openQuestions": [
+    "Who marks the output when the model comes from another supplier?",
+    "Does the exception for assistive editing cover the function?"
+   ],
+   "action": {
+    "task": "Decide how AI content is marked",
+    "description": "Find out what the model supplier already marks, and decide what HCG must add.",
+    "kind": "legal_decision",
+    "risk": "medium",
+    "riskRationale": "The duty applies now, but technical solutions are still developing.",
+    "responsible": "Engineering with a legal reviewer",
+    "dependsOn": [
+     "AIA.ROLE"
+    ],
+    "acceptanceCriteria": [
+     "Each type of output has a marking method or a documented exception"
+    ],
+    "requiredEvidence": [
+     "Decision record",
+     "Test of one marked file"
+    ],
+    "verification": [
+     "A legal reviewer compares the result with the cited provisions"
+    ],
+    "rollback": [
+     "Withdraw the document or revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [
+     "Write to a feature branch of the product repository"
+    ],
+    "separateAuthorization": []
+   }
+  },
+  {
+   "id": "AIA.HIGHRISK",
+   "title": "High-risk uses",
+   "nature": "legal_text",
+   "summary": "AI meant for the uses in Annex III, such as recruitment or credit scoring, is high-risk and has extensive duties from December 2027.",
+   "citations": [
+    {
+     "sourceId": "EU.AIA",
+     "ref": "Art. 6",
+     "point": "(2)",
+     "quote": "AI systems referred to in Annex III shall be considered to be high-risk"
+    },
+    {
+     "sourceId": "EU.AIA",
+     "ref": "Annex III",
+     "point": "",
+     "quote": "High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas"
+    }
+   ],
+   "appliesFrom": "high-risk",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "fact": "ai.usesAI",
+       "is": "yes"
+      },
+      {
+       "fact": "aia.annexIII",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "It depends on the intended purpose that HCG states.",
+    "exceptions": []
+   },
+   "expectedEvidence": [
+    "A statement of intended purpose that is compared with each area in Annex III"
+   ],
+   "probes": [],
+   "openQuestions": [
+    "Can business customers use general agents for recruitment or credit decisions? If so, should the terms exclude it?"
+   ],
+   "action": {
+    "task": "Write down the intended purpose and compare it with Annex III",
+    "description": "State what the AI is meant for and not meant for. Compare it with every area in Annex III.",
+    "kind": "legal_decision",
+    "risk": "medium",
+    "riskRationale": "The classification controls whether extensive duties apply.",
+    "responsible": "Legal reviewer",
+    "dependsOn": [
+     "AIA.ROLE"
+    ],
+    "acceptanceCriteria": [
+     "Every area in Annex III is answered"
+    ],
+    "requiredEvidence": [
+     "Statement of intended purpose"
+    ],
+    "verification": [
+     "A legal reviewer compares the result with the cited provisions"
+    ],
+    "rollback": [
+     "Withdraw the document or revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [],
+    "separateAuthorization": []
+   }
+  }
+ ],
+ "consequences": [],
+ "limitations": [
+  "First screening only. General-purpose AI model duties, deployer duties for high-risk systems and penalties are not covered.",
+  "It has not been confirmed whether the AI Act is part of the EEA Agreement. Supply in Norway alone is therefore not assessed."
+ ]
+}

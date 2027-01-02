@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ActionPackage, ActionProposal, buildActionPackage, checkTransition, type ActionRecord } from '../src/core/research/actions.ts';
@@ -8,9 +8,9 @@ import { evaluateResearch, type ResearchInput, type SourceBundle } from '../src/
 import { renderDossierHtml } from '../src/core/research/html.ts';
 import { DossierPosition, Instrument, ResearchSource, ResearchSubject, SourceSnapshot } from '../src/core/research/schema.ts';
 import { sha256 } from '../src/core/util.ts';
-import { checkLibrary } from '../src/research/library.ts';
+import { checkLibrary, loadLibrary } from '../src/research/library.ts';
 import { runProbes } from '../src/research/probe.ts';
-import { fetchOfficial, parseProvisions, retrieveSource, SourceUnavailable } from '../src/research/retrieve.ts';
+import { baseAct, fetchOfficial, parseProvisions, relatedActs, retrieveSource, SourceUnavailable } from '../src/research/retrieve.ts';
 
 // An invented act, so that no test depends on what real law says.
 const ACT = 'Makers shall publish a contact address for vulnerability reports. This Act shall apply from 1 March 2027.';
@@ -193,4 +193,58 @@ test('provisions are taken by their official identifiers, and a changed text is 
   const second = await retrieveSource(src, first.snapshot, async () => new Response(html('new')));
   assert.match(second.warnings.join(), /T\.ACT Art\. 1 changed/);
   await assert.rejects(retrieveSource(src, null, async () => new Response('<p>error page</p>')), /none of the expected provisions/);
+});
+
+test('corrigenda count only for the languages they cover, and a newer consolidated version replaces an older one', () => {
+  const state = (related: unknown[], identifier = 'T.ACT') => {
+    const b = bundle('T.ACT', ACT, { currency: { checkedAt: '2027-01-01T00:00:00Z', method: 'test', related } });
+    b.source.identifier = identifier;
+    return evaluate({ sources: [b] }).items[0].sourceState;
+  };
+  const corrects = (languages: string[]) => [{ identifier: 'T.R', relation: 'corrects', date: '2026-12-01', languages }];
+  assert.equal(state(corrects(['fr', 'de'])), 'current');
+  assert.equal(state(corrects(['fr', 'en'])), 'superseded');
+  assert.equal(state(corrects([])), 'superseded', 'unknown languages are not ignored');
+  const newer = [{ identifier: '02024R1689-20261201', relation: 'consolidates', date: '2026-12-01' }];
+  assert.equal(state(newer, '02024R1689-20260727'), 'superseded');
+  assert.equal(state(newer, '02024R1689-20261201'), 'current');
+  assert.equal(state(newer, '32024R1689'), 'current', 'the amendment behind it is listed separately');
+  assert.equal(baseAct('02024R1689-20260727'), '32024R1689');
+});
+
+test('the register answer keeps languages and titles and leaves out other acts', async () => {
+  const row = (celex: string, rel: string, langs: string) => ({ celex: { value: celex }, rel: { value: rel }, langs: { value: langs }, date: { value: '2026-01-02' }, title: { value: 'T' } });
+  const body = JSON.stringify({ results: { bindings: [row('32024R2847R(05)', 'corrects', 'SLK'), row('02020L1828-20280920', 'consolidates', 'ENG'), row('02024R2847-20241120', 'consolidates', 'ENG')] } });
+  const acts = await relatedActs('02024R2847-20241120', async () => new Response(body));
+  assert.deepEqual(acts.map((a) => [a.identifier, a.languages]), [['32024R2847R(05)', ['slk']], ['02024R2847-20241120', ['eng']]]);
+});
+
+test('reads Norwegian sections, numbered guidance and consolidated texts', () => {
+  const law = '<div id="PARAGRAF_3-15"><h3>§ 3-15. Bruk</h3><p>Det er ikke tillatt.</p><a class="share-paragraf">Del</a></div>';
+  assert.equal(parseProvisions(law, ['§ 3-15']).provisions[0].text, '§ 3-15. Bruk\nDet er ikke tillatt.');
+  const guide = '<p>1.</p><p>Contents</p><p>1.</p><p>First point.</p><p>2.</p><p>Second point.</p><p>3.</p><p>Third point.</p>';
+  const g = parseProvisions(guide, ['Point 1', 'Point 2', 'Point 9']);
+  assert.deepEqual(g.provisions.map((p) => p.text), ['1.\nFirst point.', '2.\nSecond point.']);
+  assert.deepEqual(g.missing, ['Point 9']);
+  assert.equal(parseProvisions('<div id="art_1"><p>▼M1</p><p>Changed ►C2 words ◄ here.</p></div>', ['Art. 1']).provisions[0].text, 'Changed words here.');
+});
+
+test('a consequence is shown only when its wording is confirmed, and observations reach the dossier', () => {
+  const cite = (quote: string) => ({ consequences: [{ summary: 'A fine.', citations: [{ sourceId: 'T.ACT', ref: 'Art. 1', quote }] }] });
+  assert.equal(evaluate({ instrument: instrument(cite('shall publish a contact address')) }).consequences.length, 1);
+  assert.equal(evaluate({ instrument: instrument(cite('a fine of EUR 15 000 000')) }).consequences.length, 0);
+  const s = { ...subject(), notes: ['Two documents disagree.'] };
+  assert.deepEqual(evaluate({ subject: s }).observations, ['Two documents disagree.']);
+});
+
+test('every quote in the shipped library is in the official text', () => {
+  const library = loadLibrary();
+  assert.ok(library.instruments.length > 0);
+  assert.deepEqual(checkLibrary(library), []);
+  assert.ok(library.instruments.every((i) => i.standing === 'draft_interpretation'));
+});
+
+test('the subject template is valid and every question stays open', () => {
+  const s = ResearchSubject.parse(JSON.parse(readFileSync(new URL('../research/subject-template.json', import.meta.url), 'utf8')));
+  assert.ok(s.facts.length > 10 && s.facts.every((f) => f.value === 'unknown'));
 });

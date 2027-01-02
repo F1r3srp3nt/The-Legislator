@@ -32,6 +32,8 @@ export const ResearchSource = z.object({
   eea: z.object({ status: z.enum(['incorporated', 'pending', 'not_eea_relevant', 'national_law', 'unknown']), note: z.string() }),
   /** A snapshot older than this is reported as stale until it is retrieved again. */
   maxAgeDays: z.number().int().positive().default(90),
+  /** What each later act means for the provisions used here, by identifier. Written by whoever read it. */
+  assessedActs: z.record(z.string(), z.string().min(10)).default({}),
   reuse: z.string(),
 });
 export type ResearchSource = z.infer<typeof ResearchSource>;
@@ -41,6 +43,8 @@ export const RelatedAct = z.object({
   relation: z.enum(['amends', 'corrects', 'consolidates', 'proposes_to_amend']),
   date: IsoDate.optional(),
   title: z.string().default(''),
+  /** Languages the act was published in. A corrigendum can concern some language versions only. */
+  languages: z.array(z.string()).default([]),
   /** What the act means for this research. An act nobody has assessed makes the source "superseded". */
   assessed: z.string().optional(),
 });
@@ -144,6 +148,8 @@ export const Instrument = z.object({
   factQuestions: z.record(z.string(), z.string()).default({}),
   milestones: z.array(Milestone).min(1),
   requirements: z.array(ResearchRequirement).min(1),
+  /** Penalties and other consequences, quoted. Never an estimate of what this product would face. */
+  consequences: z.array(z.object({ summary: z.string(), citations: z.array(Citation).min(1) })).default([]),
   limitations: z.array(z.string()).default([]),
 });
 export type Instrument = z.infer<typeof Instrument>;
@@ -224,8 +230,11 @@ export const Dossier = z.object({
   instrument: z.object({ id: z.string(), version: z.number(), title: z.string(), standing: z.literal('draft_interpretation'), depth: z.string(), sha256: Sha256 }),
   sources: z.array(z.object({ id: z.string(), title: z.string(), identifier: z.string(), jurisdiction: z.string(), officialUrl: z.string(), versionLabel: z.string(), retrievedAt: z.string().nullable(), contentSha256: z.string().nullable(), state: SourceState, stateReason: z.string(), eea: ResearchSource.shape.eea, related: z.array(RelatedAct) })),
   facts: z.array(SubjectFact.extend({ used: z.boolean(), note: z.string() })),
+  /** What was noticed about the product's own documents, such as statements that contradict each other. */
+  observations: z.array(z.string()),
   items: z.array(DossierItem),
   questions: z.array(z.object({ fact: z.string(), question: z.string(), raisedBy: z.array(z.string()) })),
+  consequences: z.array(z.object({ summary: z.string(), citations: z.array(Citation.extend({ url: z.string(), verbatim: z.literal(true) })) })),
   limitations: z.array(z.string()),
 });
 export type Dossier = z.infer<typeof Dossier>;

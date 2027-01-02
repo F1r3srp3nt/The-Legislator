@@ -1,0 +1,30 @@
+{
+ "schemaVersion": "legislator.source-snapshot/v1",
+ "sourceId": "EU.GDPR.2026",
+ "identifier": "32026R2835",
+ "url": "https://publications.europa.eu/resource/cellar/1e3b13e8-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1",
+ "retrievedAt": "2027-01-01T23:52:50.086Z",
+ "contentSha256": "8e0c0522ab92c571e62e52dcdf31ca5cbb034d8a306c93efb63ce42b8bf1f7bc",
+ "bytes": 116093,
+ "language": "eng",
+ "versionLabel": "Official Journal text, retrieved 2027-01-01",
+ "provisions": [
+  {
+   "ref": "Art. 1",
+   "heading": "Article 1 — Amendments to Regulation (EU) 2016/679",
+   "text": "Article 1\nAmendments to Regulation (EU) 2016/679\nRegulation (EU) 2016/679 is amended as follows:\n(1)\nin Article 4, the following points are added:\n‘(27)\n“micro, small, and medium-sized enterprises” means enterprises as defined in Article 2 of the Annex to Commission Recommendation 2003/361/EC (*1);\n(28)\n“small mid-cap enterprises” means enterprises that are not micro, small and medium-sized enterprises, that employ fewer than 1 000 persons, and that either have an annual turnover not exceeding EUR 200 million or an annual balance sheet total not exceeding EUR 172 million, with those numbers and amounts being calculated in accordance with point (1) and points (3) to (6) of the Annex to Commission Recommendation (EU) 2025/1099 (*2).\n(*1) Commission Recommendation 2003/361/EC of 6 May 2003 concerning the definition of micro, small and medium-sized enterprises (OJ L 124, 20.5.2003, p. 36, ELI: http://data.europa.eu/eli/reco/2003/361/oj).\"\n(*2) Commission Recommendation (EU) 2025/1099 of 21 May 2025 on the definition of small mid-cap enterprises (OJ L, 2025/1099, 28.5.2025, ELI: http://data.europa.eu/eli/reco/2025/1099/oj).’;\"\n(2)\nin Article 30, paragraph 5 is replaced by the following:\n‘5. The obligations referred to in paragraphs 1 and 2 shall not apply to an enterprise or an organisation employing fewer than 1 000 persons unless and to the extent that a specific processing activity carried out by that enterprise or organisation is likely to result in a high risk to the rights and freedoms of data subjects, as referred to in Article 35, in particular with regard to the cases referred to in paragraph 3 of that Article and, in any event, where the processing activity constitutes a core activity requiring the appointment of a data protection officer pursuant to Article 37(1), point (b) or (c).\nThe obligations referred to in paragraphs 1 and 2 of this Article shall only apply to the specific processing activity that meets the conditions established in this paragraph.’\n;\n(3)\nin Article 40, paragraph 1 is replaced by the following:\n‘1. The Member States, the supervisory authorities, the Board and the Commission shall encourage the drawing up of codes of conduct intended to contribute to the proper application of this Regulation, taking account of the specific features of the various processing sectors and the specific needs of micro, small and medium-sized enterprises and of small mid-cap enterprises.’\n;\n(4)\nin Article 42, paragraph 1 is replaced by the following:\n‘1. The Member States, the supervisory authorities, the Board and the Commission shall encourage, in particular at Union level, the establishment of data protection certification mechanisms and of data protection seals and marks, for the purpose of demonstrating compliance with this Regulation of processing operations by controllers and processors. The specific needs of micro, small and medium-sized enterprises and of small mid-cap enterprises shall be taken into account.’.",
+   "sha256": "0f6e64406e66588a525326cb1339ab18ee03590a94c5342ed13093d95a08b642"
+  },
+  {
+   "ref": "Art. 8",
+   "heading": "Article 8 — Entry into force",
+   "text": "Article 8\nEntry into force\nThis Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union.",
+   "sha256": "8e3c2d23d67c9864b2272220e4f7e5ab034466d393697d93240783311ecc8cfd"
+  }
+ ],
+ "currency": {
+  "checkedAt": "2027-01-01T23:52:50.086Z",
+  "method": "EU Publications Office register (SPARQL)",
+  "related": []
+ }
+}

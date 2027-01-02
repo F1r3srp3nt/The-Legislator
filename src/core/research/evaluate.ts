@@ -31,7 +31,14 @@ const DAY = 86_400_000;
 
 export function sourceState({ snapshot, source }: SourceBundle, asOf: string): { state: SourceState; reason: string } {
   if (!snapshot) return { state: 'unavailable', reason: 'The official text could not be retrieved, and there is no earlier copy.' };
-  const open = snapshot.currency.related.filter((r) => r.relation !== 'proposes_to_amend' && !r.assessed && (!r.date || r.date <= asOf));
+  // A newer consolidated version only matters to a source that is itself a consolidated version: the
+  // amendment behind it is listed separately. A corrigendum only matters to the languages it covers.
+  const version = source.identifier.match(/^0\S+-(\d{8})$/)?.[1];
+  const open = snapshot.currency.related.filter((r) => {
+    if (r.relation === 'proposes_to_amend' || r.assessed || (r.date && r.date > asOf)) return false;
+    if (r.relation === 'consolidates') return !!version && r.identifier.slice(-8) > version;
+    return !(r.relation === 'corrects' && r.languages.length && !r.languages.includes(source.language));
+  });
   if (open.length) return { state: 'superseded', reason: `Later acts have not been assessed: ${open.map((r) => `${r.identifier} (${r.relation})`).join(', ')}.` };
   const age = Math.floor((Date.parse(asOf) - Date.parse(snapshot.retrievedAt.slice(0, 10))) / DAY);
   if (age > source.maxAgeDays) return { state: 'stale', reason: `Retrieved ${age} days ago; the limit is ${source.maxAgeDays} days.` };
@@ -185,6 +192,8 @@ export function evaluateResearch({ subject, instrument, sources, probes, asOf, g
       unresolved: uniq(unresolved),
       recommendedAction: !reliable
         ? 'Retrieve and check the official text before anything else is decided.'
+        : timing.state === 'unresolved'
+          ? 'Have a legal reviewer settle the date before anything else is decided.'
         : position === 'does_not_appear_to_apply'
           ? 'Have a person confirm that it does not apply, and record why.'
           : (req.action?.task ?? 'Answer the open questions and record the decision.'),
@@ -192,10 +201,16 @@ export function evaluateResearch({ subject, instrument, sources, probes, asOf, g
     };
   });
 
+  // A consequence whose wording cannot be confirmed is left out rather than shown with a warning.
+  const consequences = instrument.consequences.flatMap((c) => {
+    const ok = c.citations.every((x) => states.get(x.sourceId)?.state === 'current' && quoteIsVerbatim(x, bundles.get(x.sourceId)!.snapshot));
+    return ok ? [{ summary: c.summary, citations: c.citations.map((x) => ({ ...x, url: bundles.get(x.sourceId)!.source.officialUrl, verbatim: true as const })) }] : [];
+  });
+
   const instrumentHash = sha256(canonicalJson(instrument));
   return Dossier.parse({
     schemaVersion: 'legislator.dossier/v1',
-    id: stableId('dos', subject.key, subject.version, subject.commit, instrumentHash, asOf, sha256(canonicalJson({ facts: subject.facts, profile: subject.profile, probes, sources: sources.map((s) => s.snapshot?.contentSha256 ?? null) }))),
+    id: stableId('dos', subject.key, subject.version, subject.commit, instrumentHash, asOf, sha256(canonicalJson({ facts: subject.facts, notes: subject.notes, profile: subject.profile, probes, sources: sources.map((s) => s.snapshot?.contentSha256 ?? null) }))),
     generatedAt,
     asOf,
     notice: DOSSIER_NOTICE,
@@ -216,8 +231,10 @@ export function evaluateResearch({ subject, instrument, sources, probes, asOf, g
       related: snapshot?.currency.related ?? [],
     })),
     facts: listed,
+    observations: subject.notes,
     items,
     questions: [...raised].map(([fact, raisedBy]) => ({ fact, question: instrument.factQuestions[fact] ?? FACT_QUESTIONS[fact]?.question ?? `Please provide: ${fact}`, raisedBy })),
+    consequences,
     limitations: [...instrument.limitations, 'Only the supplied source tree was searched. Documents held elsewhere are not visible to this assessment.'],
   });
 }

@@ -1,0 +1,789 @@
+{
+ "schemaVersion": "legislator.instrument/v1",
+ "id": "privacy-eu-no",
+ "version": 1,
+ "sourceId": "EU.GDPR",
+ "title": "GDPR and Norwegian privacy law",
+ "standing": "draft_interpretation",
+ "depth": "preliminary",
+ "preparedOn": "2027-01-01",
+ "method": "Prepared with AI assistance from the official text, as a first screening. Quotes are checked by machine. The interpretation has not been checked by a qualified person.",
+ "factQuestions": {
+  "gdpr.hcgProcesses": "Does HCG itself receive or store personal data through the product, such as accounts, logs, sync, support or diagnostics?",
+  "gdpr.processors": "Do suppliers process the data for HCG, such as hosting, email, sign-in or AI services?",
+  "gdpr.storesOnDevice": "Does the product store or read information on the user's device for a website or online service, such as cookies or local storage?",
+  "gdpr.notOccasional": "Does the processing happen regularly, and not only occasionally?",
+  "gdpr.children": "Is the service offered directly to children under 13, or likely to be used by them?"
+ },
+ "milestones": [
+  {
+   "id": "gdpr",
+   "label": "GDPR",
+   "claims": [
+    {
+     "value": "2018-05-25",
+     "citation": {
+      "sourceId": "EU.GDPR",
+      "ref": "Art. 99",
+      "point": "(2)",
+      "quote": "It shall apply from 25 May 2018"
+     }
+    }
+   ]
+  },
+  {
+   "id": "norway",
+   "label": "GDPR in Norway",
+   "claims": [
+    {
+     "value": "2018-07-20",
+     "citation": {
+      "sourceId": "NO.POPPLYL",
+      "ref": "§ 32",
+      "point": "",
+      "quote": "Fra 20 juli 2018"
+     }
+    }
+   ]
+  },
+  {
+   "id": "records-2027",
+   "label": "New rule on records",
+   "claims": [
+    {
+     "value": "2027-01-18",
+     "citation": {
+      "sourceId": "EU.GDPR.2026",
+      "ref": "Art. 8",
+      "point": "",
+      "quote": "shall enter into force on the twentieth day following that of its publication in the Official Journal"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ekom",
+   "label": "Electronic Communications Act",
+   "claims": [
+    {
+     "value": "2025-01-01",
+     "citation": {
+      "sourceId": "NO.EKOML",
+      "ref": "§ 18-1",
+      "point": "",
+      "quote": "Fra 1. januar 2025"
+     }
+    }
+   ]
+  }
+ ],
+ "requirements": [
+  {
+   "id": "PRIV.ROLE",
+   "title": "Does HCG process personal data, and as what?",
+   "nature": "interpretation",
+   "summary": "HCG must know for each product whether it is a controller, a processor, or receives no personal data at all. Norwegian law makes the GDPR apply to organisations established in Norway.",
+   "citations": [
+    {
+     "sourceId": "NO.POPPLYL",
+     "ref": "§ 1",
+     "point": "",
+     "quote": "gjelder som lov med de tilpasningene som følger av vedlegg XI"
+    },
+    {
+     "sourceId": "NO.POPPLYL",
+     "ref": "§ 4",
+     "point": "",
+     "quote": "i forbindelse med aktivitetene ved virksomheten til en behandlingsansvarlig eller en databehandler i Norge"
+    },
+    {
+     "sourceId": "EU.GDPR",
+     "ref": "Art. 2",
+     "point": "(1)",
+     "quote": "processing of personal data wholly or partly by automated means"
+    }
+   ],
+   "appliesFrom": "norway",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "establishedIn": "NO"
+      }
+     ]
+    },
+    "reasoning": "The question arises for every product from an organisation established in Norway.",
+    "exceptions": []
+   },
+   "expectedEvidence": [
+    "A data-flow description that shows what leaves the device, where it goes and why"
+   ],
+   "probes": [
+    {
+     "id": "flow",
+     "looksFor": "Privacy description",
+     "path": "\\.(md|txt|rst|html)$",
+     "line": "no telemetry|personal data|personopplysning|stay(s)? on (the|your) (device|mac|computer)|local by default",
+     "strength": "lead"
+    }
+   ],
+   "openQuestions": [],
+   "action": {
+    "task": "Describe the data flows and decide HCG's role",
+    "description": "List every place where personal data leaves the user's device, who receives it and why. Decide HCG's role for each.",
+    "kind": "documentation",
+    "risk": "medium",
+    "riskRationale": "Every other privacy duty depends on it.",
+    "responsible": "Product owner with a legal reviewer",
+    "dependsOn": [],
+    "acceptanceCriteria": [
+     "Every network connection is listed",
+     "Each has a role, a purpose and a legal basis"
+    ],
+    "requiredEvidence": [
+     "Data-flow description"
+    ],
+    "verification": [
+     "A legal reviewer compares the result with the cited provisions"
+    ],
+    "rollback": [
+     "Withdraw the document or revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [],
+    "separateAuthorization": []
+   }
+  },
+  {
+   "id": "PRIV.NOTICE",
+   "title": "Privacy information",
+   "nature": "legal_text",
+   "summary": "People must be told who is responsible, why data is processed, the legal basis, how long it is kept, and their rights.",
+   "citations": [
+    {
+     "sourceId": "EU.GDPR",
+     "ref": "Art. 13",
+     "point": "(1)(a)",
+     "quote": "the identity and the contact details of the controller"
+    },
+    {
+     "sourceId": "EU.GDPR",
+     "ref": "Art. 13",
+     "point": "(1)(c)",
+     "quote": "the purposes of the processing for which the personal data are intended as well as the legal basis for the processing"
+    }
+   ],
+   "appliesFrom": "norway",
+   "applicability": {
+    "when": {
+     "fact": "gdpr.hcgProcesses",
+     "is": "yes"
+    },
+    "reasoning": "The GDPR applies when HCG itself decides why and how personal data is processed, for example in accounts, logs and support. Data that stays on the user's own device and never reaches HCG is a different situation, which a person must confirm.",
+    "exceptions": []
+   },
+   "expectedEvidence": [
+    "A privacy notice for this product, shown when data is collected"
+   ],
+   "probes": [
+    {
+     "id": "notice",
+     "looksFor": "Privacy notice",
+     "path": "privacy.*\\.(md|html|txt)$",
+     "strength": "direct"
+    }
+   ],
+   "openQuestions": [
+    "Is the notice up to date with this version?"
+   ],
+   "action": {
+    "task": "Prepare or review the privacy notice",
+    "description": "Make sure every data flow is covered, with purpose, legal basis, storage time and recipients.",
+    "kind": "documentation",
+    "risk": "medium",
+    "riskRationale": "People must get this when their data is collected.",
+    "responsible": "Product owner",
+    "dependsOn": [
+     "PRIV.ROLE"
+    ],
+    "acceptanceCriteria": [
+     "Every data flow appears in the notice"
+    ],
+    "requiredEvidence": [
+     "Reviewed notice"
+    ],
+    "verification": [
+     "A legal reviewer compares the result with the cited provisions"
+    ],
+    "rollback": [
+     "Withdraw the document or revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [
+     "Write to a feature branch of the product repository"
+    ],
+    "separateAuthorization": [
+     "Publication"
+    ]
+   }
+  },
+  {
+   "id": "PRIV.BASIS",
+   "title": "Legal basis and minimisation",
+   "nature": "legal_text",
+   "summary": "Every purpose needs a legal basis, and only necessary data may be processed.",
+   "citations": [
+    {
+     "sourceId": "EU.GDPR",
+     "ref": "Art. 6",
+     "point": "(1)",
+     "quote": "Processing shall be lawful only if and to the extent that at least one of the following applies"
+    },
+    {
+     "sourceId": "EU.GDPR",
+     "ref": "Art. 5",
+     "point": "(1)(c)",
+     "quote": "adequate, relevant and limited to what is necessary in relation to the purposes for which they are processed"
+    }
+   ],
+   "appliesFrom": "norway",
+   "applicability": {
+    "when": {
+     "fact": "gdpr.hcgProcesses",
+     "is": "yes"
+    },
+    "reasoning": "The GDPR applies when HCG itself decides why and how personal data is processed, for example in accounts, logs and support. Data that stays on the user's own device and never reaches HCG is a different situation, which a person must confirm.",
+    "exceptions": []
+   },
+   "expectedEvidence": [
+    "A legal basis for each purpose, and an assessment when it is legitimate interests"
+   ],
+   "probes": [
+    {
+     "id": "basis",
+     "looksFor": "Legal basis per purpose",
+     "path": "\\.(md|txt|rst|html)$",
+     "line": "Article 6\\(1\\)|legal basis|legitimate interests",
+     "strength": "direct"
+    }
+   ],
+   "openQuestions": [],
+   "action": {
+    "task": "Record the legal basis for each purpose",
+    "description": "Write one line per purpose. Add a balancing test where legitimate interests are used.",
+    "kind": "documentation",
+    "risk": "medium",
+    "riskRationale": "It is part of being able to show compliance.",
+    "responsible": "Product owner",
+    "dependsOn": [
+     "PRIV.ROLE"
+    ],
+    "acceptanceCriteria": [
+     "Each purpose has one legal basis with reasons"
+    ],
+    "requiredEvidence": [
+     "Record of legal bases"
+    ],
+    "verification": [
+     "A legal reviewer compares the result with the cited provisions"
+    ],
+    "rollback": [
+     "Withdraw the document or revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [],
+    "separateAuthorization": []
+   }
+  },
+  {
+   "id": "PRIV.SECURITY",
+   "title": "Security of processing",
+   "nature": "legal_text",
+   "summary": "Security must match the risk, for example through encryption and regular testing.",
+   "citations": [
+    {
+     "sourceId": "EU.GDPR",
+     "ref": "Art. 32",
+     "point": "(1)",
+     "quote": "ensure a level of security appropriate to the risk"
+    }
+   ],
+   "appliesFrom": "norway",
+   "applicability": {
+    "when": {
+     "fact": "gdpr.hcgProcesses",
+     "is": "yes"
+    },
+    "reasoning": "The GDPR applies when HCG itself decides why and how personal data is processed, for example in accounts, logs and support. Data that stays on the user's own device and never reaches HCG is a different situation, which a person must confirm.",
+    "exceptions": []
+   },
+   "expectedEvidence": [
+    "A description of security measures and tests"
+   ],
+   "probes": [
+    {
+     "id": "measures",
+     "looksFor": "Encryption of stored data",
+     "path": "\\.(swift|ts|tsx|cs|md)$",
+     "line": "AES-?(256)?-?GCM|Keychain|encrypted at rest",
+     "strength": "direct"
+    }
+   ],
+   "openQuestions": [],
+   "action": {
+    "task": "Assess whether security matches the risk",
+    "description": "Write down risks, measures and test results for the data HCG holds.",
+    "kind": "documentation",
+    "risk": "medium",
+    "riskRationale": "A breach affects people directly.",
+    "responsible": "Engineering",
+    "dependsOn": [
+     "PRIV.ROLE"
+    ],
+    "acceptanceCriteria": [
+     "Each risk has a measure and a test"
+    ],
+    "requiredEvidence": [
+     "Risk assessment"
+    ],
+    "verification": [
+     "A legal reviewer compares the result with the cited provisions"
+    ],
+    "rollback": [
+     "Withdraw the document or revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [],
+    "separateAuthorization": []
+   }
+  },
+  {
+   "id": "PRIV.BREACH",
+   "title": "Report personal data breaches",
+   "nature": "legal_text",
+   "summary": "Breaches must be reported to the supervisory authority within 72 hours where feasible, unless a risk is unlikely.",
+   "citations": [
+    {
+     "sourceId": "EU.GDPR",
+     "ref": "Art. 33",
+     "point": "(1)",
+     "quote": "not later than 72 hours after having become aware of it, notify the personal data breach to the supervisory authority"
+    }
+   ],
+   "appliesFrom": "norway",
+   "applicability": {
+    "when": {
+     "fact": "gdpr.hcgProcesses",
+     "is": "yes"
+    },
+    "reasoning": "The GDPR applies when HCG itself decides why and how personal data is processed, for example in accounts, logs and support. Data that stays on the user's own device and never reaches HCG is a different situation, which a person must confirm.",
+    "exceptions": []
+   },
+   "expectedEvidence": [
+    "A breach procedure with names and deadlines"
+   ],
+   "probes": [
+    {
+     "id": "procedure",
+     "looksFor": "Breach procedure",
+     "path": "\\.(md|txt|rst|html)$",
+     "line": "72[- ]hours|breach (procedure|response|notification|plan)|avvikshåndtering",
+     "strength": "direct"
+    }
+   ],
+   "openQuestions": [],
+   "action": {
+    "task": "Write a breach procedure",
+    "description": "Describe who assesses a breach, who reports it, and how it is recorded. It can share steps with the CRA reporting procedure.",
+    "kind": "administrative",
+    "risk": "high",
+    "riskRationale": "72 hours is too short to invent a procedure.",
+    "responsible": "Founder",
+    "dependsOn": [
+     "PRIV.ROLE"
+    ],
+    "acceptanceCriteria": [
+     "The procedure names people and deadlines",
+     "It was rehearsed once"
+    ],
+    "requiredEvidence": [
+     "Approved procedure"
+    ],
+    "verification": [
+     "A legal reviewer compares the result with the cited provisions"
+    ],
+    "rollback": [
+     "Withdraw the document or revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [],
+    "separateAuthorization": [
+     "Any real report to an authority"
+    ]
+   }
+  },
+  {
+   "id": "PRIV.PROCESSORS",
+   "title": "Agreements with suppliers",
+   "nature": "legal_text",
+   "summary": "Suppliers that process personal data for HCG need a data processing agreement.",
+   "citations": [
+    {
+     "sourceId": "EU.GDPR",
+     "ref": "Art. 28",
+     "point": "(3)",
+     "quote": "Processing by a processor shall be governed by a contract or other legal act"
+    }
+   ],
+   "appliesFrom": "norway",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "fact": "gdpr.hcgProcesses",
+       "is": "yes"
+      },
+      {
+       "fact": "gdpr.processors",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "The GDPR applies when HCG itself decides why and how personal data is processed, for example in accounts, logs and support. Data that stays on the user's own device and never reaches HCG is a different situation, which a person must confirm.",
+    "exceptions": []
+   },
+   "expectedEvidence": [
+    "A signed agreement for each supplier"
+   ],
+   "probes": [],
+   "openQuestions": [
+    "Do any suppliers transfer data outside the EEA?"
+   ],
+   "action": {
+    "task": "Collect the data processing agreements",
+    "description": "List each supplier and its role, and file the agreement in HCG Legal Centre.",
+    "kind": "administrative",
+    "risk": "medium",
+    "riskRationale": "The agreements are often standard terms that only need to be found and filed.",
+    "responsible": "Founder",
+    "dependsOn": [
+     "PRIV.ROLE"
+    ],
+    "acceptanceCriteria": [
+     "Each supplier has a filed agreement"
+    ],
+    "requiredEvidence": [
+     "Supplier list",
+     "Agreements"
+    ],
+    "verification": [
+     "A legal reviewer compares the result with the cited provisions"
+    ],
+    "rollback": [
+     "Withdraw the document or revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [],
+    "separateAuthorization": []
+   }
+  },
+  {
+   "id": "PRIV.RECORDS",
+   "title": "Records of processing",
+   "nature": "legal_text",
+   "summary": "Controllers must keep records of processing. Smaller organisations are exempt only when the processing is occasional and low-risk.",
+   "citations": [
+    {
+     "sourceId": "EU.GDPR",
+     "ref": "Art. 30",
+     "point": "(1)",
+     "quote": "shall maintain a record of processing activities under its responsibility"
+    },
+    {
+     "sourceId": "EU.GDPR",
+     "ref": "Art. 30",
+     "point": "(5)",
+     "quote": "unless the processing it carries out is likely to result in a risk to the rights and freedoms of data subjects, the processing is not occasional"
+    }
+   ],
+   "appliesFrom": "norway",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "fact": "gdpr.hcgProcesses",
+       "is": "yes"
+      },
+      {
+       "fact": "gdpr.notOccasional",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "The GDPR applies when HCG itself decides why and how personal data is processed, for example in accounts, logs and support. Data that stays on the user's own device and never reaches HCG is a different situation, which a person must confirm.",
+    "exceptions": []
+   },
+   "expectedEvidence": [
+    "A record with the content of Article 30"
+   ],
+   "probes": [],
+   "openQuestions": [
+    "The exemption becomes wider in the EU on 18 January 2027. It has not been confirmed whether and when that applies in Norway."
+   ],
+   "action": {
+    "task": "Start a record of processing",
+    "description": "Use the data-flow description to fill in the points in Article 30.",
+    "kind": "documentation",
+    "risk": "low",
+    "riskRationale": "The duty may become narrower soon, but the record is useful anyway.",
+    "responsible": "Product owner",
+    "dependsOn": [
+     "PRIV.ROLE"
+    ],
+    "acceptanceCriteria": [
+     "Every point in Article 30(1) is filled in"
+    ],
+    "requiredEvidence": [
+     "Record of processing"
+    ],
+    "verification": [
+     "A legal reviewer compares the result with the cited provisions"
+    ],
+    "rollback": [
+     "Withdraw the document or revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [],
+    "separateAuthorization": []
+   }
+  },
+  {
+   "id": "PRIV.RECORDS2027",
+   "title": "Wider exemption from keeping records",
+   "nature": "legal_text",
+   "summary": "From 18 January 2027 in the EU, organisations with fewer than 1,000 people only need records for high-risk processing.",
+   "citations": [
+    {
+     "sourceId": "EU.GDPR.2026",
+     "ref": "Art. 1",
+     "point": "(2)",
+     "quote": "employing fewer than 1 000 persons unless and to the extent that a specific processing activity carried out by that enterprise or organisation is likely to result in a high risk"
+    }
+   ],
+   "appliesFrom": "records-2027",
+   "applicability": {
+    "when": {
+     "fact": "gdpr.hcgProcesses",
+     "is": "yes"
+    },
+    "reasoning": "The GDPR applies when HCG itself decides why and how personal data is processed, for example in accounts, logs and support. Data that stays on the user's own device and never reaches HCG is a different situation, which a person must confirm.",
+    "exceptions": []
+   },
+   "expectedEvidence": [
+    "A decision on whether records are still kept"
+   ],
+   "probes": [],
+   "openQuestions": [
+    "Norway: this needs to be taken into the EEA Agreement first. The status has not been confirmed."
+   ]
+  },
+  {
+   "id": "PRIV.DPIA",
+   "title": "Impact assessment for high-risk processing",
+   "nature": "legal_text",
+   "summary": "A data protection impact assessment is needed before processing that is likely to be high-risk, for instance with new technology.",
+   "citations": [
+    {
+     "sourceId": "EU.GDPR",
+     "ref": "Art. 35",
+     "point": "(1)",
+     "quote": "is likely to result in a high risk to the rights and freedoms of natural persons, the controller shall, prior to the processing, carry out an assessment of the impact"
+    }
+   ],
+   "appliesFrom": "norway",
+   "applicability": {
+    "when": {
+     "fact": "gdpr.hcgProcesses",
+     "is": "yes"
+    },
+    "reasoning": "The GDPR applies when HCG itself decides why and how personal data is processed, for example in accounts, logs and support. Data that stays on the user's own device and never reaches HCG is a different situation, which a person must confirm.",
+    "exceptions": []
+   },
+   "expectedEvidence": [
+    "A decision on whether an assessment is needed, with reasons"
+   ],
+   "probes": [
+    {
+     "id": "dpia",
+     "looksFor": "Impact assessment",
+     "path": "\\.(md|txt|rst|html)$",
+     "line": "\\bDPIA\\b|impact assessment|personvernkonsekvens",
+     "strength": "direct"
+    }
+   ],
+   "openQuestions": [
+    "Does the processing appear on the Norwegian authority's list of processing that always needs an assessment? The list has not been checked."
+   ],
+   "action": {
+    "task": "Decide whether an impact assessment is needed",
+    "description": "Compare the processing with Article 35(3) and the authority's list, and record the decision.",
+    "kind": "legal_decision",
+    "risk": "medium",
+    "riskRationale": "It must be done before the processing starts.",
+    "responsible": "Legal reviewer",
+    "dependsOn": [
+     "PRIV.ROLE"
+    ],
+    "acceptanceCriteria": [
+     "The decision gives reasons for each criterion"
+    ],
+    "requiredEvidence": [
+     "Decision record"
+    ],
+    "verification": [
+     "A legal reviewer compares the result with the cited provisions"
+    ],
+    "rollback": [
+     "Withdraw the document or revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [],
+    "separateAuthorization": []
+   }
+  },
+  {
+   "id": "PRIV.COOKIES",
+   "title": "Cookies and information stored on the device",
+   "nature": "legal_text",
+   "summary": "Norwegian law requires information and consent before information is stored on or read from a user's device, unless it is strictly necessary for a service the user asked for.",
+   "citations": [
+    {
+     "sourceId": "NO.EKOML",
+     "ref": "§ 3-15",
+     "point": "",
+     "quote": "har gitt samtykke"
+    },
+    {
+     "sourceId": "NO.EKOML",
+     "ref": "§ 3-15",
+     "point": "(2)(b)",
+     "quote": "som er strengt nødvendig for å levere en informasjonssamfunnstjeneste etter den aktuelle sluttbrukerens eller brukerens uttrykkelige forespørsel"
+    }
+   ],
+   "appliesFrom": "ekom",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "establishedIn": "NO"
+      },
+      {
+       "fact": "gdpr.storesOnDevice",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "It applies to websites and online services that store or read information on the user's device.",
+    "exceptions": []
+   },
+   "expectedEvidence": [
+    "A list of stored items with the reason for each, or a consent solution"
+   ],
+   "probes": [
+    {
+     "id": "cookies",
+     "looksFor": "Cookie information",
+     "path": "cookie.*\\.(md|html|tsx?)$",
+     "strength": "direct"
+    }
+   ],
+   "openQuestions": [
+    "Is every stored item strictly necessary? A person must check each one."
+   ],
+   "action": {
+    "task": "Check each stored item",
+    "description": "List cookies and local storage, and decide for each whether it is strictly necessary.",
+    "kind": "documentation",
+    "risk": "low",
+    "riskRationale": "A short list is usually enough.",
+    "responsible": "Engineering",
+    "dependsOn": [],
+    "acceptanceCriteria": [
+     "Each item has a purpose and a decision"
+    ],
+    "requiredEvidence": [
+     "List of stored items"
+    ],
+    "verification": [
+     "A legal reviewer compares the result with the cited provisions"
+    ],
+    "rollback": [
+     "Withdraw the document or revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [
+     "Write to a feature branch of the product repository"
+    ],
+    "separateAuthorization": []
+   }
+  },
+  {
+   "id": "PRIV.CHILDREN",
+   "title": "Consent from children",
+   "nature": "legal_text",
+   "summary": "In Norway a child can consent from the age of 13 to online services. Below that, a parent must consent.",
+   "citations": [
+    {
+     "sourceId": "NO.POPPLYL",
+     "ref": "§ 5",
+     "point": "",
+     "quote": "Aldersgrensen er 13 år for samtykke"
+    }
+   ],
+   "appliesFrom": "norway",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "fact": "gdpr.hcgProcesses",
+       "is": "yes"
+      },
+      {
+       "fact": "gdpr.children",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "The GDPR applies when HCG itself decides why and how personal data is processed, for example in accounts, logs and support. Data that stays on the user's own device and never reaches HCG is a different situation, which a person must confirm.",
+    "exceptions": []
+   },
+   "expectedEvidence": [
+    "An age limit and a way to handle parental consent"
+   ],
+   "probes": [],
+   "openQuestions": [],
+   "action": {
+    "task": "Decide the age limit",
+    "description": "Decide whether children may use the service, and how consent is handled.",
+    "kind": "legal_decision",
+    "risk": "medium",
+    "riskRationale": "Children have special protection.",
+    "responsible": "Founder with a legal reviewer",
+    "dependsOn": [
+     "PRIV.ROLE"
+    ],
+    "acceptanceCriteria": [
+     "The age limit and the method are decided"
+    ],
+    "requiredEvidence": [
+     "Decision record"
+    ],
+    "verification": [
+     "A legal reviewer compares the result with the cited provisions"
+    ],
+    "rollback": [
+     "Withdraw the document or revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [],
+    "separateAuthorization": []
+   }
+  }
+ ],
+ "consequences": [],
+ "limitations": [
+  "First screening only. Rights of data subjects, transfers outside the EEA, data protection officers and fines are not covered.",
+  "The Norwegian quotes are in Norwegian because only that wording is authoritative.",
+  "Cookie rules in other countries differ and are not covered."
+ ]
+}

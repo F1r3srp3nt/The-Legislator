@@ -1,0 +1,72 @@
+{
+ "schemaVersion": "legislator.source-snapshot/v1",
+ "sourceId": "EU.CRA.GUIDE",
+ "identifier": "52026XC06013",
+ "url": "https://publications.europa.eu/resource/cellar/dcbc848b-e227-11f1-aefc-01aa75ed71a1.0006.03/DOC_1",
+ "retrievedAt": "2027-01-01T23:52:48.480Z",
+ "contentSha256": "06a9de5d027f614610ab6716772df90696228b5e23c7ee76676d26cf348eb502",
+ "bytes": 1494723,
+ "language": "eng",
+ "versionLabel": "Official Journal text, retrieved 2027-01-01",
+ "provisions": [
+  {
+   "ref": "Point 10",
+   "heading": "Point 10",
+   "text": "10.\nThe CRA applies to products with digital elements that are made available on the EU market. The concept of making available on the market is defined in Article 3(22) of the CRA as ‘the supply of a product with digital elements for distribution or use on the Union market in the course of a commercial activity, whether in return for payment or free of charge’. In accordance with Article 3(21), a product with digital elements is placed on the EU market the first time it is made available.",
+   "sha256": "af6ebd0f11eb4c03cca48f998679b31d1499f2e0b4b59d2fdb2e9345dd2e5bf3"
+  },
+  {
+   "ref": "Point 14",
+   "heading": "Point 14",
+   "text": "14.\nTherefore, a standalone software product with digital elements should be considered to have been placed on the market when its manufacturing phase is complete and that software is first supplied for distribution or use on the EU market in the course of a commercial activity. The manufacturer should be considered to have placed on the market multiple copies of the same software product with digital elements at the same time. Therefore, while multiple copies of the same software remain individual products with digital elements, they are considered to be placed on the market at the same time, regardless of when possession or use of each individual copy is transferred to another natural or legal person. At the same time, where the manufacturer makes software available in different variants that differ in their included components, configurations or enabled functionalities (for example, builds for different operating systems or bundles with differing feature sets), those variants cannot be regarded as multiple copies of the same software product with digital elements. Therefore, they should be treated as distinct products with digital elements for the purposes of placing on the market.\nExample 1: On 1 January 2028, company A first supplies for distribution via its website version 1.0.0 of its software X. On the same day, customer 1 purchases a copy of version 1.0.0 of software X. On 15 January 2028, customer 2 purchases a copy of version 1.0.0 of software X. Both copies of version 1.0.0 of software X are placed on the market on 1 January 2028.",
+   "sha256": "f9d5572b5211086acc1c75144be0c5fc7f947abdb818cbec73e3792232591faf"
+  },
+  {
+   "ref": "Point 15",
+   "heading": "Point 15",
+   "text": "15.\nGiven the iterative nature of software development, it should be further clarified that subsequent iterations of a software product with digital elements are considered as newly placed on the market when those iterations qualify as a ‘substantial modification’ of a software product with digital elements already placed on the market, as indicated in recital 41 of the CRA. Iterations that do not qualify as substantial modifications do not require the manufacturer to perform a new conformity assessment procedure and therefore do not modify that software’s date of placement on the market. For more guidance on the concept of substantial modifications see Section 4 Substantial modifications.\nExample 2: On 1 January 2028, company A first supplies for distribution via its website version 1.0.0 of software X. On the same day, customer 1 purchases a copy of version 1.0.0 of software X. On 15 January 2028, company A issues an updated version 1.0.1 of software X that does not constitute a substantial modification. On 30 January 2028, customer 2 purchases a copy of version 1.0.1 of software X. Both copies of version 1.0.0 and 1.0.1 of software X are considered to be placed on the market on 1 January 2028.",
+   "sha256": "d410d8986b4ddcdda9b94903e8ce31731129f12d1ccff8a7a30b46706d56e4a4"
+  },
+  {
+   "ref": "Point 20",
+   "heading": "Point 20",
+   "text": "20.\nFor software to fall within the scope of the CRA, a software product with digital elements must be provided to a user, obtained by that user and operated on, or as part of, an electronic information system on the user’s side. Software that is downloaded, installed or otherwise supplied to the user and that executes on the user’s electronic information system meets these criteria, including for example where it takes the form of a browser extension or an application developed using web technologies but supplied for local execution.",
+   "sha256": "e165089effd4327711690702a9368ddadf61bdc871c118c953b9162a4721628a"
+  },
+  {
+   "ref": "Point 23",
+   "heading": "Point 23",
+   "text": "23.\nA separate question is whether a given supply of computer code amounts to placing a product with digital elements on the EU market, which requires a supply in the course of a commercial activity. This may often not be the case for source code. For example, a natural or legal person that shares free and open-source computer code on publicly accessible repositories is generally not considered to be placing that code on the EU market for the purposes of the CRA (as discussed in more detail in Section 3 Free and open-source software). Unfinished code shared during the design and development phase of a product with digital elements (e.g. for testing or review) is also not considered to be placed on the market for the purposes of the CRA, as its manufacturing phase is not completed. Similarly, sample or demo code provided as part of tutorials or training materials is also not considered placed on the market for the purposes of the CRA (8).",
+   "sha256": "d47991fcc3d25ba86aa587a9957b07a24d02301edc657820ff8fe3127021bbc4"
+  },
+  {
+   "ref": "Point 40",
+   "heading": "Point 40",
+   "text": "40.\nAs recalled in Section 2.1 Placing on the market, the CRA applies to products with digital elements that are made available on the EU market in the course of a commercial activity for the first time (i.e. ‘placed on the market’), as well as to any subsequent instance that constitutes making that same product with digital elements available on the market. The Blue Guide (Section 2.2) clarifies that ‘commercial activity’ is to be understood as providing goods, in return for payment or free of charge, in a business-related context and can only be appreciated on a case-by-case basis, taking into account the regularity of the supplies, the characteristics of the product, the intentions of the supplier, etc.",
+   "sha256": "2097754cc99c0587595be6e6e5323e9db8bd9bc3e56568576f49fa16549f5e60"
+  },
+  {
+   "ref": "Point 41",
+   "heading": "Point 41",
+   "text": "41.\nSupply in the course of a commercial activity is characterised by a range of circumstances, amply documented in the Blue Guide and recalled in recital 15 of the CRA. These can include directly charging a price, as well as ‘charging a price for technical support services where this does not serve only the recuperation of actual costs, by an intention to monetise, for instance by providing a software platform through which the manufacturer monetises other services, by requiring as a condition for use the processing of personal data for reasons other than exclusively for improving the security, compatibility or interoperability of the software, or by accepting donations exceeding the costs associated with the design, development and provision of a product with digital elements’ (recital 15) (11).",
+   "sha256": "5af0bd305638f78c95f7d6bbefa08196d2f2992d5d30784548b8fc85cd5bec6e"
+  },
+  {
+   "ref": "Point 209",
+   "heading": "Point 209",
+   "text": "209.\nUnder Article 14(1) and (3) of the CRA, a manufacturer is required to notify simultaneously to the CSIRT designated as coordinator and to ENISA of (i) any actively exploited vulnerability contained in its product with digital elements that it becomes aware of; and (ii) any severe incident having an impact on the security of the product with digital elements that it becomes aware of.",
+   "sha256": "dcbc1d9e4cd0c68220b16108650bdf4febaa2c9713e2c9440500b892709cde9f"
+  },
+  {
+   "ref": "Point 215",
+   "heading": "Point 215",
+   "text": "215.\nFurthermore, the structure of the reporting obligations requires manufacturers to update their notifications progressively, as their internal investigations advance and their knowledge of the actively exploited vulnerability or incident becomes more detailed. In particular, manufacturers are required to submit an early warning notification containing limited information without undue delay and in any event within 24 hours of becoming aware. Additional information is subsequently required as part of the notification to be submitted without undue delay and in any event within 72 hours of becoming aware (‘72-hour notification’). The complete report needs to be submitted within 14 days after a corrective or mitigating measure is available for actively exploited vulnerabilities, or within one month after the 72-hour notification for severe incidents.",
+   "sha256": "0af113259253c6a33d482642c45ecd9b34e01206fc9c2b098be90082403f1ba2"
+  }
+ ],
+ "currency": {
+  "checkedAt": "2027-01-01T23:52:48.480Z",
+  "method": "EU Publications Office register (SPARQL)",
+  "related": []
+ }
+}

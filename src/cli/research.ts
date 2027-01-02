@@ -32,6 +32,7 @@ export async function cmdResearch(argv: string[], fail: (m: string) => never): P
     case 'sources fetch': {
       const chosen = library.sources.filter((s) => !v.id || s.source.id === v.id);
       if (!chosen.length) fail(`unknown source ${v.id}`);
+      // One act at a time: these are public services.
       for (const { source, snapshot } of chosen) {
         try {
           const r = await retrieveSource(source, snapshot);
@@ -66,7 +67,7 @@ export async function cmdResearch(argv: string[], fail: (m: string) => never): P
         if (subject.commit && commit && subject.commit !== commit) fail(`the source tree is at ${commit}, but the subject describes ${subject.commit}`);
         subject.commit ||= commit;
       }
-      const used = new Set([instrument.sourceId, ...instrument.milestones.flatMap((m) => m.claims.map((c) => c.citation.sourceId)), ...instrument.requirements.flatMap((r) => r.citations.map((c) => c.sourceId))]);
+      const used = new Set([instrument.sourceId, ...instrument.milestones.flatMap((m) => m.claims.map((c) => c.citation.sourceId)), ...instrument.consequences.flatMap((c) => c.citations.map((x) => x.sourceId)), ...instrument.requirements.flatMap((r) => [...r.citations, ...r.applicability.exceptions.flatMap((e) => e.citation ?? [])].map((c) => c.sourceId))]);
       const dossier = evaluateResearch({ subject, instrument, sources: library.sources.filter((s) => used.has(s.source.id)), probes: runProbes(instrument, v.repo ?? null), asOf, generatedAt: new Date().toISOString() });
       const pkg = buildActionPackage(dossier, instrument, subject.developmentApplication);
       mkdirSync(v.out, { recursive: true });

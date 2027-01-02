@@ -193,6 +193,13 @@
                   "default": "",
                   "type": "string"
                 },
+                "languages": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
                 "assessed": {
                   "type": "string"
                 }
@@ -283,6 +290,12 @@
           "used",
           "note"
         ]
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "string"
       }
     },
     "items": {
@@ -614,6 +627,57 @@
         ]
       }
     },
+    "consequences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string"
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "string"
+                },
+                "ref": {
+                  "type": "string"
+                },
+                "point": {
+                  "default": "",
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 12
+                },
+                "url": {
+                  "type": "string"
+                },
+                "verbatim": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "sourceId",
+                "ref",
+                "quote",
+                "url",
+                "verbatim"
+              ]
+            }
+          }
+        },
+        "required": [
+          "summary",
+          "citations"
+        ]
+      }
+    },
     "limitations": {
       "type": "array",
       "items": {
@@ -631,8 +695,10 @@
     "instrument",
     "sources",
     "facts",
+    "observations",
     "items",
     "questions",
+    "consequences",
     "limitations"
   ]
 }

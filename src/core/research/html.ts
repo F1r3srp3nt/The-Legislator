@@ -1,4 +1,5 @@
 import { esc, STAR_SVG } from '../report/html.ts';
+import { uniq } from '../util.ts';
 import type { ActionPackage } from './actions.ts';
 import type { Dossier, DossierItem } from './schema.ts';
 
@@ -51,8 +52,11 @@ export function renderDossierHtml(d: Dossier, pkg: ActionPackage): string {
 <p class="muted">${count('evidence_gap')} with evidence not located, ${count('no_gap_assessed')} needing evidence from a person, ${count('cannot_determine')} that cannot be determined, ${count('does_not_appear_to_apply')} that do not appear to apply.</p>
 <h2>Questions to answer first</h2>${d.questions.length ? `<ul>${d.questions.map((q) => `<li>${esc(q.question)} <span class="muted">(affects ${q.raisedBy.length} requirement${q.raisedBy.length === 1 ? '' : 's'})</span></li>`).join('')}</ul>` : '<p class="muted">None.</p>'}
 <h2>Facts used</h2><p class="muted">Intended market: ${esc(d.product.intendedMarket)}</p><div class="scroll"><table><tr><th>Fact</th><th>Value</th><th>Basis</th><th>Evidence</th></tr>${d.facts.map((f) => `<tr><td>${esc(f.key)}</td><td>${esc(Array.isArray(f.value) ? f.value.join(', ') : f.value)}</td><td>${esc(f.basis.replace('_', ' '))}${f.note ? `<br><span class="gap">${esc(f.note)}</span>` : ''}</td><td>${esc(f.evidence)}</td></tr>`).join('')}</table></div>
+${d.observations.length ? `<h2>Observations</h2>${list(d.observations)}` : ''}
 <h2>Requirements</h2>${d.items.map(item).join('')}
 <h2>Proposed actions (${pkg.proposals.length})</h2><p class="muted">${esc(pkg.notice)}</p>${pkg.proposals.map((a) => `<section class="card"><h3>${esc(a.task.title)}</h3><div class="tags"><span class="tag">${esc(a.risk.level)} risk</span><span class="tag ${a.urgency.level === 'now' ? 'now' : ''}">${esc(a.urgency.rationale)}</span><span class="tag">Not executable</span></div><p>${esc(a.task.description)}</p><dl><dt>Accepted when</dt><dd>${list(a.acceptanceCriteria)}</dd><dt>Evidence required</dt><dd>${list(a.requiredEvidence)}</dd><dt>Responsible</dt><dd>${esc(a.responsible.role)}, ${esc(a.responsible.application)}</dd><dt>Depends on</dt><dd>${list(a.dependencies)}</dd><dt>Verification</dt><dd>${list(a.verification.steps)}</dd><dt>Rollback</dt><dd>${list(a.rollback)}</dd><dt>Separate authorization</dt><dd>${list(a.permissions.separateAuthorization)}</dd><dt>Approvals</dt><dd>Legal review, founder approval and legal verification: all pending</dd><dt>Action ID</dt><dd><code>${esc(a.id)}</code></dd></dl></section>`).join('')}
+${d.consequences.length ? `<h2>Consequences in the law</h2>${d.consequences.map((c) => `<p>${esc(c.summary)}</p>${c.citations.map(cite).join('')}`).join('')}` : ''}
 <h2>Sources</h2><div class="scroll"><table><tr><th>Source</th><th>State</th><th>Retrieved</th><th>EEA</th></tr>${d.sources.map((s) => `<tr><td><a href="${esc(s.officialUrl)}" rel="noopener noreferrer">${esc(s.title)}</a><br><span class="muted">${esc(s.identifier)} · SHA-256 <code>${esc(s.contentSha256?.slice(0, 16) ?? 'none')}</code></span></td><td>${esc(s.state)}<br><span class="muted">${esc(s.stateReason)}</span></td><td>${esc(s.retrievedAt?.slice(0, 10) ?? 'never')}</td><td>${esc(s.eea.status)}<br><span class="muted">${esc(s.eea.note)}</span></td></tr>`).join('')}</table></div>
+<h3 style="margin-top:24px">Later acts that were considered</h3>${list(uniq(d.sources.flatMap((s) => s.related.filter((r) => r.assessed).map((r) => `${r.identifier}: ${r.assessed}`))))}
 <h2>Limitations</h2>${list(d.limitations)}</main></body></html>`;
 }

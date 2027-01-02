@@ -384,6 +384,50 @@
         ]
       }
     },
+    "consequences": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string"
+          },
+          "citations": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "string"
+                },
+                "ref": {
+                  "type": "string"
+                },
+                "point": {
+                  "default": "",
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 12
+                }
+              },
+              "required": [
+                "sourceId",
+                "ref",
+                "quote"
+              ]
+            }
+          }
+        },
+        "required": [
+          "summary",
+          "citations"
+        ]
+      }
+    },
     "limitations": {
       "default": [],
       "type": "array",

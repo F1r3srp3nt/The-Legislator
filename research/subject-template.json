@@ -1,0 +1,135 @@
+{
+ "schemaVersion": "legislator.research-subject/v1",
+ "key": "example-product",
+ "name": "Example product",
+ "version": "0.0.0",
+ "commit": "",
+ "repository": "",
+ "developmentApplication": "not assigned",
+ "intendedMarket": "Not stated.",
+ "profile": {
+  "operator": {
+   "name": "",
+   "establishedIn": [],
+   "establishmentKnown": false
+  },
+  "markets": {
+   "served": [],
+   "completeness": "unknown"
+  },
+  "productTypes": [],
+  "ai": {
+   "usesAI": "unknown"
+  }
+ },
+ "facts": [
+  {
+   "key": "cra.isProduct",
+   "value": "unknown",
+   "basis": "assumption",
+   "evidence": "To answer: Is the product software or hardware that users install or receive, and that connects to a network?",
+   "confidence": "low"
+  },
+  {
+   "key": "cra.supplied",
+   "value": "unknown",
+   "basis": "assumption",
+   "evidence": "To answer: Is the product being supplied to anyone outside HCG today, for example as a public download, through a store or TestFlight? Since when?",
+   "confidence": "low"
+  },
+  {
+   "key": "cra.commercial",
+   "value": "unknown",
+   "basis": "assumption",
+   "evidence": "To answer: Does HCG intend to earn money from the product, directly or through other services, now or later?",
+   "confidence": "low"
+  },
+  {
+   "key": "cra.excludedSector",
+   "value": "unknown",
+   "basis": "assumption",
+   "evidence": "To answer: Is the product a medical device, vehicle, aviation or marine product, or made only for defence?",
+   "confidence": "low"
+  },
+  {
+   "key": "cra.fossNotMonetised",
+   "value": "unknown",
+   "basis": "assumption",
+   "evidence": "To answer: Is the product published under a free and open-source licence, and never monetised?",
+   "confidence": "low"
+  },
+  {
+   "key": "cra.unfinished",
+   "value": "unknown",
+   "basis": "assumption",
+   "evidence": "To answer: Is the current version an alpha, a beta or a release candidate for testing?",
+   "confidence": "low"
+  },
+  {
+   "key": "aia.ownName",
+   "value": "unknown",
+   "basis": "assumption",
+   "evidence": "To answer: Is the AI function offered under HCG's own name, for example as HCG AI?",
+   "confidence": "low"
+  },
+  {
+   "key": "aia.interacts",
+   "value": "unknown",
+   "basis": "assumption",
+   "evidence": "To answer: Do people talk or write directly with the AI?",
+   "confidence": "low"
+  },
+  {
+   "key": "aia.generates",
+   "value": "unknown",
+   "basis": "assumption",
+   "evidence": "To answer: Does the AI produce text, images, audio or video for users?",
+   "confidence": "low"
+  },
+  {
+   "key": "aia.annexIII",
+   "value": "unknown",
+   "basis": "assumption",
+   "evidence": "To answer: Is the AI meant for recruitment, credit, education, biometrics or another use in Annex III?",
+   "confidence": "low"
+  },
+  {
+   "key": "gdpr.hcgProcesses",
+   "value": "unknown",
+   "basis": "assumption",
+   "evidence": "To answer: Does HCG itself receive or store personal data through the product, such as accounts, logs, sync, support or diagnostics?",
+   "confidence": "low"
+  },
+  {
+   "key": "gdpr.processors",
+   "value": "unknown",
+   "basis": "assumption",
+   "evidence": "To answer: Do suppliers process the data for HCG, such as hosting, email, sign-in or AI services?",
+   "confidence": "low"
+  },
+  {
+   "key": "gdpr.storesOnDevice",
+   "value": "unknown",
+   "basis": "assumption",
+   "evidence": "To answer: Does the product store or read information on the user's device for a website or online service, such as cookies or local storage?",
+   "confidence": "low"
+  },
+  {
+   "key": "gdpr.notOccasional",
+   "value": "unknown",
+   "basis": "assumption",
+   "evidence": "To answer: Does the processing happen regularly, and not only occasionally?",
+   "confidence": "low"
+  },
+  {
+   "key": "gdpr.children",
+   "value": "unknown",
+   "basis": "assumption",
+   "evidence": "To answer: Is the service offered directly to children under 13, or likely to be used by them?",
+   "confidence": "low"
+  }
+ ],
+ "notes": [
+  "Keep the completed file private. Use basis repository, owner_statement or public_register, and say where the fact was found."
+ ]
+}

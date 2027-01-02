@@ -77,7 +77,8 @@ export const PROHIBITED = [
 export function buildActionPackage(dossier: Dossier, instrument: Instrument, developmentApplication: string): ActionPackage {
   const identifier = dossier.sources.find((s) => s.id === instrument.sourceId)?.identifier ?? 'unknown';
   const idOf = (requirementId: string) => stableId('act', dossier.product.key, requirementId);
-  const eligible = dossier.items.filter((i) => i.position === 'evidence_gap' || (i.position === 'evidence_located' && i.missingEvidence.length > 0));
+  // Located evidence still leads to a proposal when a question about it is open.
+  const eligible = dossier.items.filter((i) => i.position === 'evidence_gap' || (i.position === 'evidence_located' && !!instrument.requirements.find((r) => r.id === i.requirementId)?.openQuestions.length));
   const included = new Set(eligible.filter((i) => instrument.requirements.find((r) => r.id === i.requirementId)?.action).map((i) => i.requirementId));
   const proposals = eligible.flatMap((item): ActionProposal[] => {
     const req = instrument.requirements.find((r) => r.id === item.requirementId)!;

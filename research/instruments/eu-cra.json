@@ -1,0 +1,1799 @@
+{
+ "schemaVersion": "legislator.instrument/v1",
+ "id": "eu-cra",
+ "version": 1,
+ "sourceId": "EU.CRA",
+ "title": "Cyber Resilience Act (Regulation (EU) 2024/2847)",
+ "standing": "draft_interpretation",
+ "depth": "detailed",
+ "preparedOn": "2027-01-01",
+ "method": "Prepared with AI assistance from the official text. Quotes are checked by machine. The interpretation has not been checked by a qualified person.",
+ "factQuestions": {
+  "markets.served": "Will the product be offered in the EU, and in which countries?",
+  "cra.isProduct": "Is the product software or hardware that users install or receive, and that connects to a network?",
+  "cra.supplied": "Is the product being supplied to anyone outside HCG today, for example as a public download, through a store or TestFlight? Since when?",
+  "cra.commercial": "Does HCG intend to earn money from the product, directly or through other services, now or later?",
+  "cra.excludedSector": "Is the product a medical device, vehicle, aviation or marine product, or made only for defence?",
+  "cra.fossNotMonetised": "Is the product published under a free and open-source licence, and never monetised?",
+  "cra.unfinished": "Is the current version an alpha, a beta or a release candidate for testing?"
+ },
+ "milestones": [
+  {
+   "id": "reporting",
+   "label": "Reporting duties (Article 14)",
+   "claims": [
+    {
+     "value": "2026-09-11",
+     "citation": {
+      "sourceId": "EU.CRA",
+      "ref": "Art. 71",
+      "point": "(2)",
+      "quote": "Article 14 shall apply from 11 September 2026"
+     }
+    }
+   ]
+  },
+  {
+   "id": "general",
+   "label": "General application",
+   "claims": [
+    {
+     "value": "2027-12-11",
+     "citation": {
+      "sourceId": "EU.CRA",
+      "ref": "Art. 71",
+      "point": "(2)",
+      "quote": "This Regulation shall apply from 11 December 2027"
+     }
+    }
+   ]
+  }
+ ],
+ "requirements": [
+  {
+   "id": "CRA.SCOPE",
+   "title": "Decide whether the product is placed on the EU market",
+   "nature": "interpretation",
+   "summary": "The CRA covers software supplied for distribution or use on the EU market in the course of a commercial activity. A free product can be covered, for instance when there is an intention to monetise. This decision controls everything else here.",
+   "citations": [
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Art. 2",
+     "point": "(1)",
+     "quote": "This Regulation applies to products with digital elements made available on the market, the intended purpose or reasonably foreseeable use of which includes a direct or indirect logical or physical data connection to a device or network"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Art. 3",
+     "point": "(22)",
+     "quote": "in the course of a commercial activity, whether in return for payment or free of charge"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Recital 15",
+     "point": "",
+     "quote": "by an intention to monetise, for instance by providing a software platform through which the manufacturer monetises other services"
+    },
+    {
+     "sourceId": "EU.CRA.GUIDE",
+     "ref": "Point 23",
+     "point": "",
+     "quote": "Unfinished code shared during the design and development phase of a product with digital elements (e.g. for testing or review) is also not considered to be placed on the market"
+    }
+   ],
+   "appliesFrom": "reporting",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "fact": "cra.isProduct",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "The question arises for any software that connects to a network.",
+    "exceptions": [
+     {
+      "id": "other-rules",
+      "description": "Medical devices, type-approved vehicles, aviation and marine equipment, and products made only for national security or defence are excluded.",
+      "when": {
+       "fact": "cra.excludedSector",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Art. 2",
+       "point": "(2)–(7)",
+       "quote": "This Regulation does not apply to products with digital elements to which the following Union legal acts apply"
+      }
+     },
+     {
+      "id": "foss",
+      "description": "Free and open-source software that its manufacturer does not monetise is not supplied in the course of a commercial activity.",
+      "when": {
+       "fact": "cra.fossNotMonetised",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Recital 18",
+       "point": "",
+       "quote": "that are not monetised by their manufacturers should not be considered to be a commercial activity"
+      }
+     }
+    ]
+   },
+   "expectedEvidence": [
+    "A recorded decision on whether, where and since when the product is supplied, and whether that is a commercial activity"
+   ],
+   "probes": [
+    {
+     "id": "channel",
+     "looksFor": "Statements about distribution",
+     "path": "\\.(md|txt|rst)$",
+     "line": "public beta|public testing|available for download|GitHub Releases",
+     "strength": "lead"
+    },
+    {
+     "id": "price",
+     "looksFor": "Statements about price or monetisation",
+     "path": "\\.(md|txt|rst)$",
+     "line": "free during|not a permanent free|subscription|paid plan|one-time purchase",
+     "strength": "lead"
+    }
+   ],
+   "openQuestions": [
+    "A public beta can be seen in two ways. Article 4(3) speaks of making unfinished software available on the market. The Commission's guidance, which is not binding, says unfinished code shared for testing is not placed on the market. Whether a public beta offered to anyone is covered must be decided by a person."
+   ],
+   "action": {
+    "task": "Decide whether and when the product is placed on the EU market",
+    "description": "Record where the product is offered, since when, to whom, and whether HCG intends to earn money from it. Then decide the scope question, including for the public beta.",
+    "kind": "legal_decision",
+    "risk": "high",
+    "riskRationale": "Every other duty depends on this, and the reporting duties already apply.",
+    "responsible": "Founder with a legal reviewer",
+    "dependsOn": [],
+    "acceptanceCriteria": [
+     "The decision names the facts, the date and the reasoning",
+     "It covers the beta and the final version separately"
+    ],
+    "requiredEvidence": [
+     "Signed decision in HCG Legal Centre"
+    ],
+    "verification": [
+     "A legal reviewer checks the decision against Articles 2, 3(21), 3(22) and 4(3)"
+    ],
+    "rollback": [
+     "Withdraw the decision and mark the dependent actions as waiting"
+    ],
+    "permissions": [],
+    "separateAuthorization": []
+   }
+  },
+  {
+   "id": "CRA.REPORTING",
+   "title": "Report exploited vulnerabilities and severe incidents",
+   "nature": "legal_text",
+   "summary": "The manufacturer must warn the responsible CSIRT and ENISA within 24 hours, send details within 72 hours and a final report later. Affected users must also be told. This covers products placed on the market before December 2027 too.",
+   "citations": [
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Art. 14",
+     "point": "(1)",
+     "quote": "A manufacturer shall notify any actively exploited vulnerability contained in the product with digital elements that it becomes aware of simultaneously to the CSIRT designated as coordinator"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Art. 14",
+     "point": "(2)(a), (4)(a)",
+     "quote": "without undue delay and in any event within 24 hours of the manufacturer becoming aware of it"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Art. 14",
+     "point": "(8)",
+     "quote": "the manufacturer shall inform the impacted users of the product with digital elements"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Art. 69",
+     "point": "(3)",
+     "quote": "the obligations laid down in Article 14 shall apply to all products with digital elements that fall within the scope of this Regulation that have been placed on the market before 11 December 2027"
+    }
+   ],
+   "appliesFrom": "reporting",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "market": "EU"
+      },
+      {
+       "fact": "cra.isProduct",
+       "is": "yes"
+      },
+      {
+       "fact": "cra.commercial",
+       "is": "yes"
+      },
+      {
+       "fact": "cra.supplied",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "It applies to products that are already supplied on the EU market in the course of a commercial activity, also those supplied before December 2027. For an unreleased product it starts with the first supply.",
+    "exceptions": [
+     {
+      "id": "other-rules",
+      "description": "Medical devices, type-approved vehicles, aviation and marine equipment, and products made only for national security or defence are excluded.",
+      "when": {
+       "fact": "cra.excludedSector",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Art. 2",
+       "point": "(2)–(7)",
+       "quote": "This Regulation does not apply to products with digital elements to which the following Union legal acts apply"
+      }
+     },
+     {
+      "id": "foss",
+      "description": "Free and open-source software that its manufacturer does not monetise is not supplied in the course of a commercial activity.",
+      "when": {
+       "fact": "cra.fossNotMonetised",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Recital 18",
+       "point": "",
+       "quote": "that are not monetised by their manufacturers should not be considered to be a commercial activity"
+      }
+     }
+    ]
+   },
+   "expectedEvidence": [
+    "A written procedure with the 24-hour, 72-hour and final report steps",
+    "A named person and a stand-in",
+    "The CSIRT to report to",
+    "A way to reach affected users"
+   ],
+   "probes": [
+    {
+     "id": "procedure",
+     "looksFor": "Incident or vulnerability reporting procedure",
+     "path": "\\.(md|txt|rst)$",
+     "line": "24[- ]hours?.{0,120}(report|notif|warn)|ENISA|CSIRT|single reporting platform",
+     "strength": "direct"
+    },
+    {
+     "id": "contact",
+     "looksFor": "Any reporting route for security issues",
+     "path": "SECURITY\\.md$",
+     "line": "report\\w* (privately|to (the|us|security))|report.{0,40}(vulnerabilit|security (issue|problem))|(vulnerabilit|security (issue|problem))\\w*.{0,40}report",
+     "strength": "lead"
+    }
+   ],
+   "openQuestions": [
+    "Which country's CSIRT receives the report when the manufacturer is established in Norway? Article 14(7) sets an order based on representative, importer, distributor and users."
+   ],
+   "action": {
+    "task": "Write and rehearse a reporting procedure",
+    "description": "Describe who decides that a vulnerability is actively exploited or an incident is severe, who reports within 24 and 72 hours, where, and how users are informed. Rehearse it once without submitting anything.",
+    "kind": "administrative",
+    "risk": "high",
+    "riskRationale": "These duties have applied since 11 September 2026 if the product is in scope.",
+    "responsible": "Founder",
+    "dependsOn": [
+     "CRA.SCOPE"
+    ],
+    "acceptanceCriteria": [
+     "The procedure names people, deadlines and the CSIRT",
+     "A rehearsal was completed inside 24 hours"
+    ],
+    "requiredEvidence": [
+     "Approved procedure",
+     "Rehearsal record"
+    ],
+    "verification": [
+     "A legal reviewer compares each step with Article 14"
+    ],
+    "rollback": [
+     "Withdraw the procedure and return to the earlier contact route"
+    ],
+    "permissions": [],
+    "separateAuthorization": [
+     "Registration on the reporting platform",
+     "Any real report to an authority"
+    ]
+   }
+  },
+  {
+   "id": "CRA.BETA",
+   "title": "Conditions for a beta after December 2027",
+   "nature": "legal_text",
+   "summary": "Unfinished software that does not comply may only be available for a limited test period, with a visible sign saying so.",
+   "citations": [
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Art. 4",
+     "point": "(3)",
+     "quote": "provided that the software is made available only for a limited period required for testing purposes with a visible sign clearly indicating that it does not comply with this Regulation"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Recital 37",
+     "point": "",
+     "quote": "Manufacturers should ensure that software made available under those conditions is released only following a risk assessment"
+    }
+   ],
+   "appliesFrom": "general",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "market": "EU"
+      },
+      {
+       "fact": "cra.isProduct",
+       "is": "yes"
+      },
+      {
+       "fact": "cra.commercial",
+       "is": "yes"
+      },
+      {
+       "fact": "cra.unfinished",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "It concerns software supplied for testing before it is finished.",
+    "exceptions": [
+     {
+      "id": "other-rules",
+      "description": "Medical devices, type-approved vehicles, aviation and marine equipment, and products made only for national security or defence are excluded.",
+      "when": {
+       "fact": "cra.excludedSector",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Art. 2",
+       "point": "(2)–(7)",
+       "quote": "This Regulation does not apply to products with digital elements to which the following Union legal acts apply"
+      }
+     },
+     {
+      "id": "foss",
+      "description": "Free and open-source software that its manufacturer does not monetise is not supplied in the course of a commercial activity.",
+      "when": {
+       "fact": "cra.fossNotMonetised",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Recital 18",
+       "point": "",
+       "quote": "that are not monetised by their manufacturers should not be considered to be a commercial activity"
+      }
+     }
+    ]
+   },
+   "expectedEvidence": [
+    "A visible notice in the product and on the download page",
+    "An end date for the test period",
+    "A risk assessment before each beta"
+   ],
+   "probes": [
+    {
+     "id": "notice",
+     "looksFor": "Notice that the beta does not comply with the CRA",
+     "path": "\\.(md|txt|rst)$",
+     "line": "does not (yet )?comply.{0,80}(2024/2847|Cyber Resilience)",
+     "strength": "direct"
+    },
+    {
+     "id": "beta",
+     "looksFor": "Beta label",
+     "path": "\\.(md|txt|rst)$",
+     "line": "public beta|prerelease|pre-release",
+     "strength": "lead"
+    }
+   ],
+   "openQuestions": [
+    "Will any beta still be offered on 11 December 2027?"
+   ],
+   "action": {
+    "task": "Add a beta notice and an end date to the release checklist",
+    "description": "Prepare the notice text and a field for the end of the test period. Use it for every beta that is offered after the CRA applies.",
+    "kind": "documentation",
+    "risk": "medium",
+    "riskRationale": "It only matters for betas offered from 11 December 2027.",
+    "responsible": "Product owner",
+    "dependsOn": [
+     "CRA.SCOPE"
+    ],
+    "acceptanceCriteria": [
+     "The checklist requires a notice, an end date and a risk assessment"
+    ],
+    "requiredEvidence": [
+     "Updated checklist",
+     "Approved notice text"
+    ],
+    "verification": [
+     "A legal reviewer compares the notice with Article 4(3)"
+    ],
+    "rollback": [
+     "Revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [
+     "Write to a feature branch of the product repository"
+    ],
+    "separateAuthorization": [
+     "Publication",
+     "Any release or distribution"
+    ]
+   }
+  },
+  {
+   "id": "CRA.RISK",
+   "title": "Documented cybersecurity risk assessment",
+   "nature": "legal_text",
+   "summary": "The manufacturer must assess cybersecurity risks, document the result, use it in design and maintenance, and keep it up to date.",
+   "citations": [
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Art. 13",
+     "point": "(2)",
+     "quote": "manufacturers shall undertake an assessment of the cybersecurity risks associated with a product with digital elements"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Art. 13",
+     "point": "(3)",
+     "quote": "The cybersecurity risk assessment shall be documented and updated as appropriate during a support period"
+    }
+   ],
+   "appliesFrom": "general",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "market": "EU"
+      },
+      {
+       "fact": "cra.isProduct",
+       "is": "yes"
+      },
+      {
+       "fact": "cra.commercial",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "For a product that is not released yet, the duty starts when it is supplied. It applies to software that connects to a network and is supplied on the EU market in the course of a commercial activity, also when it is free of charge. Where the manufacturer is established does not matter.",
+    "exceptions": [
+     {
+      "id": "other-rules",
+      "description": "Medical devices, type-approved vehicles, aviation and marine equipment, and products made only for national security or defence are excluded.",
+      "when": {
+       "fact": "cra.excludedSector",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Art. 2",
+       "point": "(2)–(7)",
+       "quote": "This Regulation does not apply to products with digital elements to which the following Union legal acts apply"
+      }
+     },
+     {
+      "id": "foss",
+      "description": "Free and open-source software that its manufacturer does not monetise is not supplied in the course of a commercial activity.",
+      "when": {
+       "fact": "cra.fossNotMonetised",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Recital 18",
+       "point": "",
+       "quote": "that are not monetised by their manufacturers should not be considered to be a commercial activity"
+      }
+     }
+    ]
+   },
+   "expectedEvidence": [
+    "A risk assessment for this version that covers intended use, foreseeable misuse and each point of Annex I, Part I"
+   ],
+   "probes": [
+    {
+     "id": "assessment",
+     "looksFor": "Cybersecurity risk assessment",
+     "path": "risk[-_ ]?assessment.*\\.(md|pdf|docx)$",
+     "strength": "direct"
+    },
+    {
+     "id": "threats",
+     "looksFor": "Threat model",
+     "path": "\\.(md|txt|rst)$",
+     "line": "threat model",
+     "strength": "lead"
+    }
+   ],
+   "openQuestions": [],
+   "action": {
+    "task": "Write a full risk assessment",
+    "description": "Start from the threat model if there is one. Cover intended use, foreseeable misuse, expected lifetime, and a statement for each point of Annex I, Part I.",
+    "kind": "documentation",
+    "risk": "medium",
+    "riskRationale": "It is the basis of the technical documentation.",
+    "responsible": "Engineering",
+    "dependsOn": [
+     "CRA.SCOPE"
+    ],
+    "acceptanceCriteria": [
+     "Every point of Annex I, Part I is answered with applicable or not applicable, and why",
+     "It names the version and a review date"
+    ],
+    "requiredEvidence": [
+     "Risk assessment document"
+    ],
+    "verification": [
+     "A security reviewer and a legal reviewer check it against Article 13(2) to (4)"
+    ],
+    "rollback": [
+     "Revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [
+     "Write to a feature branch of the product repository"
+    ],
+    "separateAuthorization": []
+   }
+  },
+  {
+   "id": "CRA.PROTECTION",
+   "title": "Protection of data, access and attack surface",
+   "nature": "legal_text",
+   "summary": "Based on the risk assessment, the product must protect data at rest and in transit, control access and limit its attack surface.",
+   "citations": [
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Annex I",
+     "point": " Part I (2)(e)",
+     "quote": "protect the confidentiality of stored, transmitted or otherwise processed data, personal or other, such as by encrypting relevant data at rest or in transit by state of the art mechanisms"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Annex I",
+     "point": " Part I (2)(j)",
+     "quote": "be designed, developed and produced to limit attack surfaces, including external interfaces"
+    }
+   ],
+   "appliesFrom": "general",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "market": "EU"
+      },
+      {
+       "fact": "cra.isProduct",
+       "is": "yes"
+      },
+      {
+       "fact": "cra.commercial",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "For a product that is not released yet, the duty starts when it is supplied. It applies to software that connects to a network and is supplied on the EU market in the course of a commercial activity, also when it is free of charge. Where the manufacturer is established does not matter.",
+    "exceptions": [
+     {
+      "id": "other-rules",
+      "description": "Medical devices, type-approved vehicles, aviation and marine equipment, and products made only for national security or defence are excluded.",
+      "when": {
+       "fact": "cra.excludedSector",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Art. 2",
+       "point": "(2)–(7)",
+       "quote": "This Regulation does not apply to products with digital elements to which the following Union legal acts apply"
+      }
+     },
+     {
+      "id": "foss",
+      "description": "Free and open-source software that its manufacturer does not monetise is not supplied in the course of a commercial activity.",
+      "when": {
+       "fact": "cra.fossNotMonetised",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Recital 18",
+       "point": "",
+       "quote": "that are not monetised by their manufacturers should not be considered to be a commercial activity"
+      }
+     }
+    ]
+   },
+   "expectedEvidence": [
+    "Description of the controls",
+    "Tests that show they work"
+   ],
+   "probes": [
+    {
+     "id": "rest",
+     "looksFor": "Encryption at rest",
+     "path": "\\.(md|txt|rst)$",
+     "line": "AES-256-GCM|encrypted at rest|SQLCipher",
+     "strength": "direct"
+    },
+    {
+     "id": "transit",
+     "looksFor": "Encryption in transit",
+     "path": "\\.(md|txt|rst)$",
+     "line": "TLS[- ]only|TLS 1\\.[23]",
+     "strength": "direct"
+    },
+    {
+     "id": "tests",
+     "looksFor": "Security tests",
+     "path": "(Security|Tls|Encrypt|Sanitiz)\\w*Tests?\\.(cs|swift|ts)$",
+     "strength": "direct"
+    }
+   ],
+   "openQuestions": [
+    "Do the security documents describe the current version? Documents that contradict each other cannot be used as evidence."
+   ],
+   "action": {
+    "task": "Confirm that the security description matches the current version",
+    "description": "Compare the security documents with the code and with each other, and correct what is out of date.",
+    "kind": "documentation",
+    "risk": "medium",
+    "riskRationale": "Incorrect documentation weakens otherwise good evidence.",
+    "responsible": "Engineering",
+    "dependsOn": [
+     "CRA.RISK"
+    ],
+    "acceptanceCriteria": [
+     "No document contradicts another or the code"
+    ],
+    "requiredEvidence": [
+     "Reviewed documents with date and version"
+    ],
+    "verification": [
+     "A second person repeats the comparison"
+    ],
+    "rollback": [
+     "Revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [
+     "Write to a feature branch of the product repository"
+    ],
+    "separateAuthorization": []
+   }
+  },
+  {
+   "id": "CRA.COMPONENTS",
+   "title": "Third-party components and known vulnerabilities",
+   "nature": "legal_text",
+   "summary": "The product may not be supplied with known exploitable vulnerabilities, and third-party components must be chosen and followed up with due diligence.",
+   "citations": [
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Annex I",
+     "point": " Part I (2)(a)",
+     "quote": "be made available on the market without known exploitable vulnerabilities"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Art. 13",
+     "point": "(5)",
+     "quote": "manufacturers shall exercise due diligence when integrating components sourced from third parties so that those components do not compromise the cybersecurity of the product"
+    }
+   ],
+   "appliesFrom": "general",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "market": "EU"
+      },
+      {
+       "fact": "cra.isProduct",
+       "is": "yes"
+      },
+      {
+       "fact": "cra.commercial",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "For a product that is not released yet, the duty starts when it is supplied. It applies to software that connects to a network and is supplied on the EU market in the course of a commercial activity, also when it is free of charge. Where the manufacturer is established does not matter.",
+    "exceptions": [
+     {
+      "id": "other-rules",
+      "description": "Medical devices, type-approved vehicles, aviation and marine equipment, and products made only for national security or defence are excluded.",
+      "when": {
+       "fact": "cra.excludedSector",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Art. 2",
+       "point": "(2)–(7)",
+       "quote": "This Regulation does not apply to products with digital elements to which the following Union legal acts apply"
+      }
+     },
+     {
+      "id": "foss",
+      "description": "Free and open-source software that its manufacturer does not monetise is not supplied in the course of a commercial activity.",
+      "when": {
+       "fact": "cra.fossNotMonetised",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Recital 18",
+       "point": "",
+       "quote": "that are not monetised by their manufacturers should not be considered to be a commercial activity"
+      }
+     }
+    ]
+   },
+   "expectedEvidence": [
+    "A vulnerability check of all components for each release",
+    "A rule for handling findings"
+   ],
+   "probes": [
+    {
+     "id": "scan",
+     "looksFor": "Automated vulnerability check",
+     "path": "(\\.github/(workflows/.*\\.ya?ml|dependabot\\.ya?ml)|\\.(props|targets|csproj)|renovate\\.json)$",
+     "line": "NuGetAudit|--vulnerable|npm audit|osv-scanner|trivy|grype|codeql|package-ecosystem",
+     "strength": "direct"
+    },
+    {
+     "id": "versions",
+     "looksFor": "Pinned component versions",
+     "path": "(Directory\\.Packages\\.props|package-lock\\.json|Package\\.resolved|packages\\.lock\\.json)$",
+     "strength": "lead"
+    }
+   ],
+   "openQuestions": [],
+   "action": {
+    "task": "Check components for known vulnerabilities in every build",
+    "description": "Add a vulnerability check that fails the build for serious findings, and a short rule for exceptions.",
+    "kind": "engineering",
+    "risk": "high",
+    "riskRationale": "A vulnerable component can often be reached by an attacker through ordinary use.",
+    "responsible": "Engineering",
+    "dependsOn": [
+     "CRA.SCOPE"
+    ],
+    "acceptanceCriteria": [
+     "The check runs on every change and every release",
+     "A test with a known vulnerable version makes it fail"
+    ],
+    "requiredEvidence": [
+     "Build log with the check",
+     "Exception rule"
+    ],
+    "verification": [
+     "Review the build log of a release candidate"
+    ],
+    "rollback": [
+     "Revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [
+     "Write to a feature branch of the product repository"
+    ],
+    "separateAuthorization": [
+     "Any release or distribution"
+    ]
+   }
+  },
+  {
+   "id": "CRA.UPDATES",
+   "title": "Security updates",
+   "nature": "legal_text",
+   "summary": "It must be possible to fix vulnerabilities through security updates. Where applicable they install automatically by default, with an opt-out, and users are notified.",
+   "citations": [
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Annex I",
+     "point": " Part I (2)(c)",
+     "quote": "ensure that vulnerabilities can be addressed through security updates, including, where applicable, through automatic security updates"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Annex I",
+     "point": " Part II (7)",
+     "quote": "provide for mechanisms to securely distribute updates for products with digital elements"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Annex I",
+     "point": " Part II (2)",
+     "quote": "new security updates shall be provided separately from functionality updates"
+    }
+   ],
+   "appliesFrom": "general",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "market": "EU"
+      },
+      {
+       "fact": "cra.isProduct",
+       "is": "yes"
+      },
+      {
+       "fact": "cra.commercial",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "For a product that is not released yet, the duty starts when it is supplied. It applies to software that connects to a network and is supplied on the EU market in the course of a commercial activity, also when it is free of charge. Where the manufacturer is established does not matter.",
+    "exceptions": [
+     {
+      "id": "other-rules",
+      "description": "Medical devices, type-approved vehicles, aviation and marine equipment, and products made only for national security or defence are excluded.",
+      "when": {
+       "fact": "cra.excludedSector",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Art. 2",
+       "point": "(2)–(7)",
+       "quote": "This Regulation does not apply to products with digital elements to which the following Union legal acts apply"
+      }
+     },
+     {
+      "id": "foss",
+      "description": "Free and open-source software that its manufacturer does not monetise is not supplied in the course of a commercial activity.",
+      "when": {
+       "fact": "cra.fossNotMonetised",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Recital 18",
+       "point": "",
+       "quote": "that are not monetised by their manufacturers should not be considered to be a commercial activity"
+      }
+     }
+    ]
+   },
+   "expectedEvidence": [
+    "An update mechanism that verifies what it installs",
+    "A notice to users when an update is available",
+    "A documented choice about automatic installation"
+   ],
+   "probes": [
+    {
+     "id": "mechanism",
+     "looksFor": "Update mechanism in the code",
+     "path": "\\.(cs|swift|csproj|props|json)$",
+     "line": "Velopack|Squirrel|Sparkle|NetSparkle|AutoUpdat|CheckForUpdate",
+     "strength": "direct"
+    },
+    {
+     "id": "statement",
+     "looksFor": "Statements about updates",
+     "path": "\\.(md|txt|rst)$",
+     "line": "automatic updates?",
+     "strength": "lead"
+    }
+   ],
+   "openQuestions": [
+    "Do app stores' own update functions meet the requirement for the store versions?"
+   ],
+   "action": {
+    "task": "Design a secure update mechanism",
+    "description": "Propose how each platform finds, verifies and installs security updates, how users can postpone or opt out, and how the update itself is signed.",
+    "kind": "engineering",
+    "risk": "high",
+    "riskRationale": "Without a good mechanism, a vulnerability in an installed copy cannot be fixed quickly.",
+    "responsible": "Engineering",
+    "dependsOn": [
+     "CRA.SCOPE",
+     "CRA.RISK"
+    ],
+    "acceptanceCriteria": [
+     "The design covers every supported platform",
+     "A tampered update is refused in a test"
+    ],
+    "requiredEvidence": [
+     "Approved design",
+     "Test results"
+    ],
+    "verification": [
+     "A security reviewer checks signing and failure cases"
+    ],
+    "rollback": [
+     "Turn the update check off by configuration and return to manual downloads"
+    ],
+    "permissions": [
+     "Write to a feature branch of the product repository"
+    ],
+    "separateAuthorization": [
+     "Code signing certificates and spending",
+     "Any release or distribution"
+    ]
+   }
+  },
+  {
+   "id": "CRA.DATA",
+   "title": "Data minimisation and removal",
+   "nature": "legal_text",
+   "summary": "The product may only process necessary data, and users must be able to remove their data and settings permanently.",
+   "citations": [
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Annex I",
+     "point": " Part I (2)(g)",
+     "quote": "process only data, personal or other, that are adequate, relevant and limited to what is necessary"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Annex I",
+     "point": " Part I (2)(m)",
+     "quote": "provide the possibility for users to securely and easily remove on a permanent basis all data and settings"
+    }
+   ],
+   "appliesFrom": "general",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "market": "EU"
+      },
+      {
+       "fact": "cra.isProduct",
+       "is": "yes"
+      },
+      {
+       "fact": "cra.commercial",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "For a product that is not released yet, the duty starts when it is supplied. It applies to software that connects to a network and is supplied on the EU market in the course of a commercial activity, also when it is free of charge. Where the manufacturer is established does not matter.",
+    "exceptions": [
+     {
+      "id": "other-rules",
+      "description": "Medical devices, type-approved vehicles, aviation and marine equipment, and products made only for national security or defence are excluded.",
+      "when": {
+       "fact": "cra.excludedSector",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Art. 2",
+       "point": "(2)–(7)",
+       "quote": "This Regulation does not apply to products with digital elements to which the following Union legal acts apply"
+      }
+     },
+     {
+      "id": "foss",
+      "description": "Free and open-source software that its manufacturer does not monetise is not supplied in the course of a commercial activity.",
+      "when": {
+       "fact": "cra.fossNotMonetised",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Recital 18",
+       "point": "",
+       "quote": "that are not monetised by their manufacturers should not be considered to be a commercial activity"
+      }
+     }
+    ]
+   },
+   "expectedEvidence": [
+    "Description of stored data",
+    "A function that removes all data and settings"
+   ],
+   "probes": [
+    {
+     "id": "removal",
+     "looksFor": "Removal of accounts, copies and keys",
+     "path": "\\.(md|txt|rst)$",
+     "line": "(removing|delete|deletes).{0,80}(account|copies|data)",
+     "strength": "direct"
+    },
+    {
+     "id": "minimal",
+     "looksFor": "Statement about telemetry",
+     "path": "\\.(md|txt|rst)$",
+     "line": "no telemetry",
+     "strength": "direct"
+    }
+   ],
+   "openQuestions": [
+    "Can a user remove all settings too, and does anything remain after the product is uninstalled?"
+   ],
+   "action": {
+    "task": "Offer one function that removes all data and settings",
+    "description": "Check what remains after accounts are removed and after uninstalling, and close the difference.",
+    "kind": "engineering",
+    "risk": "low",
+    "riskRationale": "Users expect it, and data left behind can be misused.",
+    "responsible": "Engineering",
+    "dependsOn": [
+     "CRA.SCOPE"
+    ],
+    "acceptanceCriteria": [
+     "Nothing created by the product remains after the function is used"
+    ],
+    "requiredEvidence": [
+     "Test that lists remaining files and credentials"
+    ],
+    "verification": [
+     "Repeat the test on each platform"
+    ],
+    "rollback": [
+     "Revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [
+     "Write to a feature branch of the product repository"
+    ],
+    "separateAuthorization": []
+   }
+  },
+  {
+   "id": "CRA.SBOM",
+   "title": "Software bill of materials",
+   "nature": "legal_text",
+   "summary": "The manufacturer must identify the components and keep a machine-readable list that covers at least the top-level dependencies.",
+   "citations": [
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Annex I",
+     "point": " Part II (1)",
+     "quote": "drawing up a software bill of materials in a commonly used and machine-readable format covering at the very least the top-level dependencies of the products"
+    }
+   ],
+   "appliesFrom": "general",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "market": "EU"
+      },
+      {
+       "fact": "cra.isProduct",
+       "is": "yes"
+      },
+      {
+       "fact": "cra.commercial",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "For a product that is not released yet, the duty starts when it is supplied. It applies to software that connects to a network and is supplied on the EU market in the course of a commercial activity, also when it is free of charge. Where the manufacturer is established does not matter.",
+    "exceptions": [
+     {
+      "id": "other-rules",
+      "description": "Medical devices, type-approved vehicles, aviation and marine equipment, and products made only for national security or defence are excluded.",
+      "when": {
+       "fact": "cra.excludedSector",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Art. 2",
+       "point": "(2)–(7)",
+       "quote": "This Regulation does not apply to products with digital elements to which the following Union legal acts apply"
+      }
+     },
+     {
+      "id": "foss",
+      "description": "Free and open-source software that its manufacturer does not monetise is not supplied in the course of a commercial activity.",
+      "when": {
+       "fact": "cra.fossNotMonetised",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Recital 18",
+       "point": "",
+       "quote": "that are not monetised by their manufacturers should not be considered to be a commercial activity"
+      }
+     }
+    ]
+   },
+   "expectedEvidence": [
+    "A CycloneDX or SPDX file for each release"
+   ],
+   "probes": [
+    {
+     "id": "sbom",
+     "looksFor": "SBOM file or generator",
+     "path": "(sbom|bom|\\.spdx|cyclonedx).*\\.(json|xml|ya?ml|spdx)$",
+     "strength": "direct"
+    },
+    {
+     "id": "generator",
+     "looksFor": "SBOM step in the build",
+     "path": "\\.github/workflows/.*\\.ya?ml$",
+     "line": "cyclonedx|sbom|syft|spdx",
+     "strength": "direct"
+    },
+    {
+     "id": "versions",
+     "looksFor": "Component list that could feed an SBOM",
+     "path": "(Directory\\.Packages\\.props|package-lock\\.json|Package\\.resolved)$",
+     "strength": "lead"
+    }
+   ],
+   "openQuestions": [],
+   "action": {
+    "task": "Create an SBOM for every release build",
+    "description": "Add a build step that writes a CycloneDX or SPDX file and stores it with the release files. Keep it internal unless publication is approved.",
+    "kind": "engineering",
+    "risk": "medium",
+    "riskRationale": "It is needed to find affected products when a component has a vulnerability.",
+    "responsible": "Engineering",
+    "dependsOn": [
+     "CRA.SCOPE"
+    ],
+    "acceptanceCriteria": [
+     "The file is valid and lists every top-level dependency with its version",
+     "It is stored with the build it describes"
+    ],
+    "requiredEvidence": [
+     "SBOM file",
+     "Validation output"
+    ],
+    "verification": [
+     "Compare the SBOM with the pinned package versions"
+    ],
+    "rollback": [
+     "Revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [
+     "Write to a feature branch of the product repository"
+    ],
+    "separateAuthorization": [
+     "Publication"
+    ]
+   }
+  },
+  {
+   "id": "CRA.DISCLOSURE",
+   "title": "Vulnerability disclosure policy and contact",
+   "nature": "legal_text",
+   "summary": "The manufacturer must have a policy for coordinated disclosure, a contact address for vulnerabilities, and one point of contact that is not only automated.",
+   "citations": [
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Annex I",
+     "point": " Part II (5)",
+     "quote": "put in place and enforce a policy on coordinated vulnerability disclosure"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Annex I",
+     "point": " Part II (6)",
+     "quote": "providing a contact address for the reporting of the vulnerabilities discovered in the product with digital elements"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Art. 13",
+     "point": "(17)",
+     "quote": "manufacturers shall designate a single point of contact to enable users to communicate directly and rapidly with them"
+    }
+   ],
+   "appliesFrom": "general",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "market": "EU"
+      },
+      {
+       "fact": "cra.isProduct",
+       "is": "yes"
+      },
+      {
+       "fact": "cra.commercial",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "For a product that is not released yet, the duty starts when it is supplied. It applies to software that connects to a network and is supplied on the EU market in the course of a commercial activity, also when it is free of charge. Where the manufacturer is established does not matter.",
+    "exceptions": [
+     {
+      "id": "other-rules",
+      "description": "Medical devices, type-approved vehicles, aviation and marine equipment, and products made only for national security or defence are excluded.",
+      "when": {
+       "fact": "cra.excludedSector",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Art. 2",
+       "point": "(2)–(7)",
+       "quote": "This Regulation does not apply to products with digital elements to which the following Union legal acts apply"
+      }
+     },
+     {
+      "id": "foss",
+      "description": "Free and open-source software that its manufacturer does not monetise is not supplied in the course of a commercial activity.",
+      "when": {
+       "fact": "cra.fossNotMonetised",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Recital 18",
+       "point": "",
+       "quote": "that are not monetised by their manufacturers should not be considered to be a commercial activity"
+      }
+     }
+    ]
+   },
+   "expectedEvidence": [
+    "A published policy",
+    "A monitored contact address"
+   ],
+   "probes": [
+    {
+     "id": "address",
+     "looksFor": "Contact address for vulnerabilities",
+     "path": "(SECURITY\\.md|security\\.txt)$",
+     "line": "mailto:|[\\w.+-]+@[\\w-]+\\.\\w+|https?://\\S+/security",
+     "strength": "direct"
+    },
+    {
+     "id": "route",
+     "looksFor": "Any instruction to report security issues",
+     "path": "SECURITY\\.md$",
+     "line": "report\\w* (privately|to (the|us|security))|report.{0,40}(vulnerabilit|security (issue|problem))|(vulnerabilit|security (issue|problem))\\w*.{0,40}report",
+     "strength": "lead"
+    }
+   ],
+   "openQuestions": [],
+   "action": {
+    "task": "Prepare a disclosure policy and a contact address",
+    "description": "Write a short policy with a monitored address, expected response times and safe-harbour wording for researchers. Publish only after approval.",
+    "kind": "documentation",
+    "risk": "medium",
+    "riskRationale": "Without an address, reports may be lost. It also supports the reporting duty.",
+    "responsible": "Founder",
+    "dependsOn": [
+     "CRA.SCOPE"
+    ],
+    "acceptanceCriteria": [
+     "The address is monitored by a named person",
+     "A test report is answered within the stated time"
+    ],
+    "requiredEvidence": [
+     "Approved policy",
+     "Record of the test report"
+    ],
+    "verification": [
+     "A legal reviewer compares the policy with Annex I, Part II (5) and (6)"
+    ],
+    "rollback": [
+     "Withdraw the page and restore the earlier text"
+    ],
+    "permissions": [
+     "Write to a feature branch of the product repository"
+    ],
+    "separateAuthorization": [
+     "Publication"
+    ]
+   }
+  },
+  {
+   "id": "CRA.TESTING",
+   "title": "Regular security testing",
+   "nature": "legal_text",
+   "summary": "The manufacturer must test and review the product's security effectively and regularly.",
+   "citations": [
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Annex I",
+     "point": " Part II (3)",
+     "quote": "apply effective and regular tests and reviews of the security of the product with digital elements"
+    }
+   ],
+   "appliesFrom": "general",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "market": "EU"
+      },
+      {
+       "fact": "cra.isProduct",
+       "is": "yes"
+      },
+      {
+       "fact": "cra.commercial",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "For a product that is not released yet, the duty starts when it is supplied. It applies to software that connects to a network and is supplied on the EU market in the course of a commercial activity, also when it is free of charge. Where the manufacturer is established does not matter.",
+    "exceptions": [
+     {
+      "id": "other-rules",
+      "description": "Medical devices, type-approved vehicles, aviation and marine equipment, and products made only for national security or defence are excluded.",
+      "when": {
+       "fact": "cra.excludedSector",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Art. 2",
+       "point": "(2)–(7)",
+       "quote": "This Regulation does not apply to products with digital elements to which the following Union legal acts apply"
+      }
+     },
+     {
+      "id": "foss",
+      "description": "Free and open-source software that its manufacturer does not monetise is not supplied in the course of a commercial activity.",
+      "when": {
+       "fact": "cra.fossNotMonetised",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Recital 18",
+       "point": "",
+       "quote": "that are not monetised by their manufacturers should not be considered to be a commercial activity"
+      }
+     }
+    ]
+   },
+   "expectedEvidence": [
+    "A test plan with frequency",
+    "Results for each release"
+   ],
+   "probes": [
+    {
+     "id": "tests",
+     "looksFor": "Automated security tests",
+     "path": "(Security|Tls|Encrypt|Sanitiz)\\w*Tests?\\.(cs|swift|ts)$",
+     "strength": "direct"
+    },
+    {
+     "id": "ci",
+     "looksFor": "Tests in the build",
+     "path": "\\.github/workflows/.*\\.ya?ml$",
+     "line": "dotnet test|swift test|npm (run )?test|vitest",
+     "strength": "direct"
+    }
+   ],
+   "openQuestions": [
+    "Is there a regular security review besides the automated tests?"
+   ],
+   "action": {
+    "task": "Plan a yearly security review",
+    "description": "Set a schedule and scope for a review beyond the automated tests.",
+    "kind": "administrative",
+    "risk": "low",
+    "riskRationale": "Automated tests do not find every weakness.",
+    "responsible": "Engineering",
+    "dependsOn": [
+     "CRA.RISK"
+    ],
+    "acceptanceCriteria": [
+     "The plan states scope, frequency and owner"
+    ],
+    "requiredEvidence": [
+     "Approved plan"
+    ],
+    "verification": [
+     "A legal reviewer checks it against Annex I, Part II (3)"
+    ],
+    "rollback": [
+     "Withdraw the plan"
+    ],
+    "permissions": [],
+    "separateAuthorization": []
+   }
+  },
+  {
+   "id": "CRA.SUPPORT",
+   "title": "Support period",
+   "nature": "legal_text",
+   "summary": "The manufacturer must set a support period of at least five years, unless the product is expected to be used for a shorter time, and state its end date when the product is bought.",
+   "citations": [
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Art. 13",
+     "point": "(8)",
+     "quote": "the support period shall be at least five years. Where the product with digital elements is expected to be in use for less than five years, the support period shall correspond to the expected use time"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Art. 13",
+     "point": "(19)",
+     "quote": "the end date of the support period referred to in paragraph 8, including at least the month and the year, is clearly and understandably specified at the time of purchase"
+    }
+   ],
+   "appliesFrom": "general",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "market": "EU"
+      },
+      {
+       "fact": "cra.isProduct",
+       "is": "yes"
+      },
+      {
+       "fact": "cra.commercial",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "For a product that is not released yet, the duty starts when it is supplied. It applies to software that connects to a network and is supplied on the EU market in the course of a commercial activity, also when it is free of charge. Where the manufacturer is established does not matter.",
+    "exceptions": [
+     {
+      "id": "other-rules",
+      "description": "Medical devices, type-approved vehicles, aviation and marine equipment, and products made only for national security or defence are excluded.",
+      "when": {
+       "fact": "cra.excludedSector",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Art. 2",
+       "point": "(2)–(7)",
+       "quote": "This Regulation does not apply to products with digital elements to which the following Union legal acts apply"
+      }
+     },
+     {
+      "id": "foss",
+      "description": "Free and open-source software that its manufacturer does not monetise is not supplied in the course of a commercial activity.",
+      "when": {
+       "fact": "cra.fossNotMonetised",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Recital 18",
+       "point": "",
+       "quote": "that are not monetised by their manufacturers should not be considered to be a commercial activity"
+      }
+     }
+    ]
+   },
+   "expectedEvidence": [
+    "The support period and the reasons for it",
+    "The end date shown to users"
+   ],
+   "probes": [
+    {
+     "id": "period",
+     "looksFor": "Support period",
+     "path": "\\.(md|txt|rst)$",
+     "line": "support period|supported until|end of support",
+     "strength": "direct"
+    }
+   ],
+   "openQuestions": [
+    "Can the manufacturer commit to security updates for five years?"
+   ],
+   "action": {
+    "task": "Decide the support period",
+    "description": "Decide how long security updates will be provided and record why. Prepare the text that shows the end date.",
+    "kind": "legal_decision",
+    "risk": "high",
+    "riskRationale": "It is a commitment of several years with a cost.",
+    "responsible": "Founder",
+    "dependsOn": [
+     "CRA.SCOPE"
+    ],
+    "acceptanceCriteria": [
+     "The decision states month and year, and the factors in Article 13(8)"
+    ],
+    "requiredEvidence": [
+     "Recorded decision"
+    ],
+    "verification": [
+     "A legal reviewer checks it against Article 13(8) and (19)"
+    ],
+    "rollback": [
+     "Withdraw the decision before it is published"
+    ],
+    "permissions": [],
+    "separateAuthorization": [
+     "Any public commitment"
+    ]
+   }
+  },
+  {
+   "id": "CRA.USERINFO",
+   "title": "Manufacturer identity and user information",
+   "nature": "legal_text",
+   "summary": "The product must come with the manufacturer's name and contact details and the information listed in Annex II.",
+   "citations": [
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Art. 13",
+     "point": "(16)",
+     "quote": "Manufacturers shall indicate the name, registered trade name or registered trademark of the manufacturer, and the postal address, email address or other digital contact details"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Annex II",
+     "point": " (7)",
+     "quote": "the type of technical security support offered by the manufacturer and the end-date of the support period"
+    }
+   ],
+   "appliesFrom": "general",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "market": "EU"
+      },
+      {
+       "fact": "cra.isProduct",
+       "is": "yes"
+      },
+      {
+       "fact": "cra.commercial",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "For a product that is not released yet, the duty starts when it is supplied. It applies to software that connects to a network and is supplied on the EU market in the course of a commercial activity, also when it is free of charge. Where the manufacturer is established does not matter.",
+    "exceptions": [
+     {
+      "id": "other-rules",
+      "description": "Medical devices, type-approved vehicles, aviation and marine equipment, and products made only for national security or defence are excluded.",
+      "when": {
+       "fact": "cra.excludedSector",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Art. 2",
+       "point": "(2)–(7)",
+       "quote": "This Regulation does not apply to products with digital elements to which the following Union legal acts apply"
+      }
+     },
+     {
+      "id": "foss",
+      "description": "Free and open-source software that its manufacturer does not monetise is not supplied in the course of a commercial activity.",
+      "when": {
+       "fact": "cra.fossNotMonetised",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Recital 18",
+       "point": "",
+       "quote": "that are not monetised by their manufacturers should not be considered to be a commercial activity"
+      }
+     }
+    ]
+   },
+   "expectedEvidence": [
+    "A page or document with every point of Annex II"
+   ],
+   "probes": [
+    {
+     "id": "identity",
+     "looksFor": "Manufacturer name with contact details",
+     "path": "\\.(md|txt|rst)$",
+     "line": "(postal address|contact us|support@|org(anisation)?\\.? ?(nr|number))",
+     "strength": "direct"
+    },
+    {
+     "id": "help",
+     "looksFor": "User documentation",
+     "path": "(README|SETUP|MANUAL|HELP)\\w*\\.md$",
+     "strength": "lead"
+    }
+   ],
+   "openQuestions": [],
+   "action": {
+    "task": "Prepare the Annex II information",
+    "description": "Collect the points in Annex II in one document for users: identity, contact, intended use, risks, updates, removal and support end date.",
+    "kind": "documentation",
+    "risk": "medium",
+    "riskRationale": "The content is usually spread over several documents.",
+    "responsible": "Product owner",
+    "dependsOn": [
+     "CRA.SUPPORT",
+     "CRA.DISCLOSURE"
+    ],
+    "acceptanceCriteria": [
+     "Each point in Annex II is answered"
+    ],
+    "requiredEvidence": [
+     "Draft document"
+    ],
+    "verification": [
+     "A legal reviewer checks it point by point"
+    ],
+    "rollback": [
+     "Revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [
+     "Write to a feature branch of the product repository"
+    ],
+    "separateAuthorization": [
+     "Publication"
+    ]
+   }
+  },
+  {
+   "id": "CRA.CONFORMITY",
+   "title": "Technical documentation, assessment, declaration and CE marking",
+   "nature": "legal_text",
+   "summary": "Before the product is placed on the market, the manufacturer must draw up technical documentation, carry out a conformity assessment, sign an EU declaration and affix the CE marking. The documents are kept for at least ten years.",
+   "citations": [
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Art. 13",
+     "point": "(12)",
+     "quote": "Before placing a product with digital elements on the market, manufacturers shall draw up the technical documentation referred to in Article 31"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Art. 32",
+     "point": "(1)(a)",
+     "quote": "the internal control procedure (based on module A) set out in Annex VIII"
+    },
+    {
+     "sourceId": "EU.CRA",
+     "ref": "Art. 13",
+     "point": "(13)",
+     "quote": "for at least 10 years after the product with digital elements has been placed on the market or for the support period, whichever is longer"
+    }
+   ],
+   "appliesFrom": "general",
+   "applicability": {
+    "when": {
+     "all": [
+      {
+       "market": "EU"
+      },
+      {
+       "fact": "cra.isProduct",
+       "is": "yes"
+      },
+      {
+       "fact": "cra.commercial",
+       "is": "yes"
+      }
+     ]
+    },
+    "reasoning": "For a product that is not released yet, the duty starts when it is supplied. It applies to software that connects to a network and is supplied on the EU market in the course of a commercial activity, also when it is free of charge. Where the manufacturer is established does not matter.",
+    "exceptions": [
+     {
+      "id": "other-rules",
+      "description": "Medical devices, type-approved vehicles, aviation and marine equipment, and products made only for national security or defence are excluded.",
+      "when": {
+       "fact": "cra.excludedSector",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Art. 2",
+       "point": "(2)–(7)",
+       "quote": "This Regulation does not apply to products with digital elements to which the following Union legal acts apply"
+      }
+     },
+     {
+      "id": "foss",
+      "description": "Free and open-source software that its manufacturer does not monetise is not supplied in the course of a commercial activity.",
+      "when": {
+       "fact": "cra.fossNotMonetised",
+       "is": "yes"
+      },
+      "citation": {
+       "sourceId": "EU.CRA",
+       "ref": "Recital 18",
+       "point": "",
+       "quote": "that are not monetised by their manufacturers should not be considered to be a commercial activity"
+      }
+     }
+    ]
+   },
+   "expectedEvidence": [
+    "Technical documentation with the content of Annex VII",
+    "Conformity assessment",
+    "EU declaration of conformity"
+   ],
+   "probes": [
+    {
+     "id": "declaration",
+     "looksFor": "EU declaration of conformity",
+     "path": "declaration.*conformity.*\\.(md|pdf|docx)$",
+     "strength": "direct"
+    },
+    {
+     "id": "architecture",
+     "looksFor": "Architecture description",
+     "path": "ARCHITECTURE\\.md$",
+     "strength": "lead"
+    }
+   ],
+   "openQuestions": [
+    "Is anything that shows web content an 'embedded browser' under Annex III, class I? Article 7(1) says that integrating such a component does not in itself change the category of the whole product. A person must confirm that the product's core function is not in Annex III or IV, because that decides which procedure is allowed."
+   ],
+   "action": {
+    "task": "Prepare the technical file",
+    "description": "Create the structure of Annex VII, fill in what exists and list what is missing. Do not sign a declaration or use the CE marking.",
+    "kind": "documentation",
+    "risk": "medium",
+    "riskRationale": "It takes months and depends on most other actions.",
+    "responsible": "Engineering with a legal reviewer",
+    "dependsOn": [
+     "CRA.RISK",
+     "CRA.SBOM",
+     "CRA.SUPPORT",
+     "CRA.USERINFO"
+    ],
+    "acceptanceCriteria": [
+     "Every point of Annex VII has content or an owner and a date"
+    ],
+    "requiredEvidence": [
+     "Technical file, draft"
+    ],
+    "verification": [
+     "A legal reviewer confirms the product category and the assessment procedure"
+    ],
+    "rollback": [
+     "Revert the change on its branch. Nothing is released."
+    ],
+    "permissions": [
+     "Write to a feature branch of the product repository"
+    ],
+    "separateAuthorization": [
+     "Signing the EU declaration of conformity",
+     "Affixing the CE marking"
+    ]
+   }
+  }
+ ],
+ "consequences": [
+  {
+   "summary": "Highest level of fine for breaching the essential requirements, or the duties in Articles 13 and 14. This is a maximum in the law, not an estimate for this product.",
+   "citations": [
+    {
+     "sourceId": "EU.CRA.CONS",
+     "ref": "Art. 64",
+     "point": "(2)",
+     "quote": "shall be subject to administrative fines of up to EUR 15 000 000 or, if the offender is an undertaking, up to 2,5 %"
+    }
+   ]
+  },
+  {
+   "summary": "Micro and small enterprises are not fined for missing the 24-hour deadline itself. The duty to report remains.",
+   "citations": [
+    {
+     "sourceId": "EU.CRA.CONS",
+     "ref": "Art. 64",
+     "point": "(10)(a)",
+     "quote": "manufacturers that qualify as microenterprises or small enterprises with regard to any failure to meet the deadline referred to in Article 14(2), point (a), or Article 14(4), point (a)"
+    }
+   ]
+  }
+ ],
+ "limitations": [
+  "Norway: the CRA was not part of the EEA Agreement on 11 September 2026. Supply in Norway alone is not assessed here. The status must be checked again before a decision.",
+  "Importers, distributors, open-source stewards, harmonised standards and the implementing acts on product categories and reporting are not covered.",
+  "Annex I is grouped. Points (b), (d), (f), (h), (i), (k) and (l) of Part I, and (4) and (8) of Part II, need their own review in the risk assessment."
+ ]
+}
