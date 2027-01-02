@@ -1,0 +1,64 @@
+{
+  "$id": "https://schemas.legislator.hcg.invalid/legislator.evidence.v1.json",
+  "title": "legislator.evidence.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "http_response",
+        "html_excerpt",
+        "page_inventory",
+        "network_destination",
+        "cookie_observation",
+        "form_inventory",
+        "source_location",
+        "dependency_manifest",
+        "config_observation",
+        "storage_probe",
+        "test_result",
+        "human_attestation",
+        "screenshot"
+      ]
+    },
+    "collectedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "source": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "data": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "sha256": {
+      "type": "string"
+    },
+    "redactions": {
+      "default": 0,
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "collectedAt",
+    "source",
+    "summary"
+  ]
+}

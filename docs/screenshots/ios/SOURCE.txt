@@ -1,0 +1,6 @@
+Native iOS app (Capacitor), Debug build ad-hoc signed ("Sign to Run Locally"), on the iPhone 17 Simulator, iOS 26.5, in GitHub Actions (Xcode 26).
+Tested commit: 254fe06e0e2d033bbc1bb4d2cc9abc4789520224 (ios workflow run 51977569765).
+Driven by e2e/ios.e2e.ts through Appium 3 (xcuitest 12.22.8), attached to the app's WKWebView through Web Inspector (Debug test build only). Captured with `xcrun simctl io screenshot`.
+00-launched.png is the first launch before Appium.
+Signed in with local development authentication (auditor@hcg.local). HCG Identity was not used.
+This is a Simulator build. It is not an IPA and cannot be installed on an iPhone.

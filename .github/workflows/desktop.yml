@@ -1,0 +1,121 @@
+# Desktop app on macOS, Windows and Linux. Two packages are built from the same sources:
+#  - the default package (hardened: no debugger, no developer tools), checked by desktop-hardened.ts;
+#  - a QA package that test tools can attach to, driven through the ten-step workflow.
+# Only the default package is uploaded. Packages are uploaded as short-lived CI artifacts; nothing is
+# published as a release.
+name: desktop
+on:
+  # Heavy native jobs run once per change: on pull requests, and on main after merge.
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: false # queue new runs; never discard a native test run midway
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: --mac --arm64
+            qa: --mac dir --arm64
+            exe: out/desktop/mac-arm64/The Legislator.app/Contents/MacOS/The Legislator
+            qaexe: out/desktop-qa/mac-arm64/The Legislator QA.app/Contents/MacOS/The Legislator QA
+          - os: windows-latest
+            target: --win --x64
+            qa: --win dir --x64
+            exe: out/desktop/win-unpacked/The Legislator.exe
+            qaexe: out/desktop-qa/win-unpacked/The Legislator QA.exe
+          - os: ubuntu-24.04
+            target: --linux --x64
+            qa: --linux dir --x64
+            exe: out/desktop/linux-unpacked/the-legislator
+            qaexe: out/desktop-qa/linux-unpacked/the-legislator-qa
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      # electron-builder skips signing on pull requests to protect certificates. CI has none; this only
+      # allows the ad-hoc signature from scripts/sign-adhoc.cjs.
+      CSC_FOR_PULL_REQUEST: 'true'
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Unit and integration tests on this operating system
+        run: npm test
+      - run: node scripts/build-clients.mjs desktop desktop-qa
+      - name: Package (no developer signature)
+        run: npx electron-builder --config electron-builder.yml ${{ matrix.target }} --publish never
+      - name: Package the QA build (never uploaded)
+        run: npx electron-builder --config electron-builder.qa.yml ${{ matrix.qa }} --publish never
+      - name: Allow Chromium's sandbox (Linux)
+        # Ubuntu 24.04 restricts unprivileged user namespaces, which Chromium's sandbox needs.
+        if: runner.os == 'Linux'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: macOS signature state (ad-hoc, valid, not notarized)
+        if: runner.os == 'macOS'
+        run: |
+          app="out/desktop/mac-arm64/The Legislator.app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          codesign -dv "$app" 2>&1 | grep -E "Identifier|Signature|TeamIdentifier"
+          spctl --assess --type execute --verbose=2 "$app" 2>&1 || echo "Gatekeeper does not accept this build as a download, as expected without a Developer ID signature"
+      - name: End-to-end workflow against the packaged app (macOS/Windows)
+        if: ${{ !cancelled() && runner.os != 'Linux' }}
+        env:
+          LEGISLATOR_DESKTOP_EXECUTABLE: ${{ github.workspace }}/${{ matrix.qaexe }}
+        run: node --disable-warning=ExperimentalWarning e2e/desktop.e2e.ts
+      - name: End-to-end workflow against the packaged app (Linux, virtual display)
+        if: runner.os == 'Linux'
+        env:
+          LEGISLATOR_DESKTOP_EXECUTABLE: ${{ github.workspace }}/${{ matrix.qaexe }}
+        run: |
+          xvfb-run -a -s "-screen 0 1600x1000x24" node --disable-warning=ExperimentalWarning e2e/desktop.e2e.ts
+      - name: Hardened package starts, and refuses debuggers (macOS/Windows)
+        if: ${{ !cancelled() && runner.os != 'Linux' }}
+        env:
+          LEGISLATOR_DESKTOP_EXECUTABLE: ${{ github.workspace }}/${{ matrix.exe }}
+        run: node --disable-warning=ExperimentalWarning e2e/desktop-hardened.ts
+      - name: Hardened package starts, and refuses debuggers (Linux)
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
+        env:
+          # A folder name whose characters Node and Chromium write differently in URLs.
+          LEGISLATOR_DESKTOP_EXECUTABLE: ${{ runner.temp }}/RUN~1 [ø]/app/the-legislator
+        run: |
+          mkdir -p "$RUNNER_TEMP/RUN~1 [ø]" && cp -r out/desktop/linux-unpacked "$RUNNER_TEMP/RUN~1 [ø]/app"
+          xvfb-run -a -s "-screen 0 1600x1000x24" node --disable-warning=ExperimentalWarning e2e/desktop-hardened.ts
+      - name: Windows installer installs per user, runs and uninstalls
+        if: ${{ !cancelled() && runner.os == 'Windows' }}
+        run: |
+          $setup = (Get-ChildItem out/desktop/*Setup*.exe | Select-Object -First 1).FullName
+          node --disable-warning=ExperimentalWarning e2e/windows-installer.ts "$setup"
+      - name: Record tested commit
+        if: always()
+        shell: bash
+        run: mkdir -p out/e2e && echo "head ${{ github.event.pull_request.head.sha || github.sha }} (workflow ref ${GITHUB_SHA})" > out/e2e/TESTED_COMMIT.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desktop-screenshots-${{ runner.os }}
+          path: |
+            out/e2e/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-package-${{ runner.os }}
+          path: |
+            out/desktop/*.dmg
+            out/desktop/*.zip
+            out/desktop/*.exe
+            out/desktop/*.AppImage
+          if-no-files-found: warn
+          retention-days: 7

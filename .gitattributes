@@ -1,0 +1,3 @@
+# Same bytes on every operating system: file hashes and native project files depend on it.
+* text=auto eol=lf
+*.bat text eol=crlf

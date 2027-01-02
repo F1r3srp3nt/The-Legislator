@@ -1,0 +1,3 @@
+macOS arm64 (GitHub macos-latest, Darwin 25.6), packaged QA app; 00-hardened-build.png is the hardened app. Ad-hoc signature.
+Tested commit: 254fe06e0e2d033bbc1bb4d2cc9abc4789520224 (desktop workflow run 51977569736, attempt 2; no Mac runner was available for attempt 1).
+Captured by e2e/desktop.e2e.ts (Playwright attached to the packaged app) and e2e/desktop-hardened.ts. The system folder and save dialogs are answered by the test; everything else is the real app. Local development authentication (admin@hcg.local), synthetic data.

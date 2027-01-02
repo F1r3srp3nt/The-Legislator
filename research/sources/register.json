@@ -1,0 +1,253 @@
+[
+ {
+  "id": "EU.CRA",
+  "title": "Regulation (EU) 2024/2847 (Cyber Resilience Act)",
+  "kind": "legislation",
+  "jurisdiction": "EU",
+  "authority": "European Parliament and Council",
+  "identifier": "32024R2847",
+  "officialUrl": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng",
+  "retrievalUrl": "https://publications.europa.eu/resource/celex/32024R2847",
+  "language": "eng",
+  "publicationDate": "2024-11-20",
+  "provisions": [
+   "Recital 15",
+   "Recital 16",
+   "Recital 18",
+   "Recital 37",
+   "Art. 2",
+   "Art. 3",
+   "Art. 4",
+   "Art. 6",
+   "Art. 7",
+   "Art. 8",
+   "Art. 13",
+   "Art. 14",
+   "Art. 16",
+   "Art. 28",
+   "Art. 30",
+   "Art. 31",
+   "Art. 32",
+   "Art. 33",
+   "Art. 64",
+   "Art. 69",
+   "Art. 71",
+   "Annex I",
+   "Annex II",
+   "Annex III",
+   "Annex IV",
+   "Annex VII"
+  ],
+  "eea": {
+   "status": "pending",
+   "note": "Not part of the EEA Agreement on 11 September 2026, according to the Norwegian Communications Authority (nkom.no). Products supplied on the EU market can still be covered."
+  },
+  "maxAgeDays": 90,
+  "assessedActs": {
+   "32025R0327": "Read: Article 104 changes Articles 13(4), 31(3) and 32 for electronic health record systems only. The other wording used here is unchanged.",
+   "32024R2847R(01)": "Included in the consolidated version. No difference in the provisions used here.",
+   "32024R2847R(02)": "Included in the consolidated version. It corrects Article 64(10): the exemption covers paragraphs 2 to 9, not 3 to 9. Article 64 is therefore cited from the consolidated version.",
+   "32024R2847R(04)": "Included in the consolidated version. No difference in the provisions used here.",
+   "52026PC0590": "Proposal, not law. It would move the public procurement rule in Article 5 to another act."
+  },
+  "reuse": "EUR-Lex legal texts may be reused with acknowledgement of the source (Decision 2011/833/EU). Only the Official Journal version is authentic."
+ },
+ {
+  "id": "EU.CRA.CONS",
+  "title": "Cyber Resilience Act, consolidated version with corrigenda",
+  "kind": "legislation",
+  "jurisdiction": "EU",
+  "authority": "EU Publications Office",
+  "identifier": "02024R2847-20241120",
+  "officialUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R2847-20241120",
+  "retrievalUrl": "https://publications.europa.eu/resource/celex/02024R2847-20241120",
+  "language": "eng",
+  "provisions": [
+   "Art. 64"
+  ],
+  "eea": {
+   "status": "pending",
+   "note": "Not part of the EEA Agreement on 11 September 2026, according to the Norwegian Communications Authority (nkom.no). Products supplied on the EU market can still be covered."
+  },
+  "maxAgeDays": 90,
+  "assessedActs": {
+   "32025R0327": "Read: Article 104 changes Articles 13(4), 31(3) and 32 for electronic health record systems only. The other wording used here is unchanged.",
+   "32024R2847R(01)": "Included in the consolidated version. No difference in the provisions used here.",
+   "32024R2847R(02)": "Included in the consolidated version. It corrects Article 64(10): the exemption covers paragraphs 2 to 9, not 3 to 9. Article 64 is therefore cited from the consolidated version.",
+   "32024R2847R(04)": "Included in the consolidated version. No difference in the provisions used here.",
+   "52026PC0590": "Proposal, not law. It would move the public procurement rule in Article 5 to another act."
+  },
+  "reuse": "EUR-Lex legal texts may be reused with acknowledgement of the source (Decision 2011/833/EU). Only the Official Journal version is authentic. This is a consolidated version: a documentation tool without legal effect."
+ },
+ {
+  "id": "EU.CRA.GUIDE",
+  "title": "Commission guidance on the Cyber Resilience Act (C/2026/6013)",
+  "kind": "official_guidance",
+  "jurisdiction": "EU",
+  "authority": "European Commission",
+  "identifier": "52026XC06013",
+  "officialUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_202606013",
+  "retrievalUrl": "https://publications.europa.eu/resource/celex/52026XC06013",
+  "language": "eng",
+  "provisions": [
+   "Point 10",
+   "Point 14",
+   "Point 15",
+   "Point 20",
+   "Point 23",
+   "Point 40",
+   "Point 41",
+   "Point 209",
+   "Point 215"
+  ],
+  "eea": {
+   "status": "unknown",
+   "note": "Not binding."
+  },
+  "maxAgeDays": 90,
+  "reuse": "Commission documents may be reused with acknowledgement of the source (Decision 2011/833/EU)."
+ },
+ {
+  "id": "EU.AIA",
+  "title": "Regulation (EU) 2024/1689 (AI Act), consolidated version of 27 July 2026",
+  "kind": "legislation",
+  "jurisdiction": "EU",
+  "authority": "EU Publications Office",
+  "identifier": "02024R1689-20260727",
+  "officialUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727",
+  "retrievalUrl": "https://publications.europa.eu/resource/celex/02024R1689-20260727",
+  "language": "eng",
+  "provisions": [
+   "Art. 2",
+   "Art. 3",
+   "Art. 4",
+   "Art. 5",
+   "Art. 6",
+   "Art. 26",
+   "Art. 49",
+   "Art. 50",
+   "Art. 111",
+   "Art. 113",
+   "Annex III"
+  ],
+  "eea": {
+   "status": "unknown",
+   "note": "EEA incorporation has not been confirmed from an official source."
+  },
+  "maxAgeDays": 90,
+  "assessedActs": {
+   "32026R1744": "Included in this consolidated version. Read: it moves the high-risk duties to 2 December 2027 and 2 August 2028, adds prohibitions from 2 December 2026, and rewrites Article 4.",
+   "52025PC0836": "The proposal that became Regulation (EU) 2026/1744.",
+   "52025PC1023": "Proposal, not law. Medical devices.",
+   "52026PC1184": "Proposal, not law. Product compliance and market surveillance."
+  },
+  "reuse": "EUR-Lex legal texts may be reused with acknowledgement of the source (Decision 2011/833/EU). Only the Official Journal version is authentic. This is a consolidated version: a documentation tool without legal effect."
+ },
+ {
+  "id": "EU.GDPR",
+  "title": "Regulation (EU) 2016/679 (GDPR)",
+  "kind": "legislation",
+  "jurisdiction": "EU",
+  "authority": "European Parliament and Council",
+  "identifier": "32016R0679",
+  "officialUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+  "retrievalUrl": "https://publications.europa.eu/resource/celex/32016R0679",
+  "language": "eng",
+  "publicationDate": "2016-05-04",
+  "provisions": [
+   "Art. 2",
+   "Art. 3",
+   "Art. 5",
+   "Art. 6",
+   "Art. 13",
+   "Art. 24",
+   "Art. 25",
+   "Art. 28",
+   "Art. 30",
+   "Art. 32",
+   "Art. 33",
+   "Art. 35",
+   "Art. 99"
+  ],
+  "eea": {
+   "status": "incorporated",
+   "note": "Applies in Norway through § 1 of the Personal Data Act."
+  },
+  "maxAgeDays": 90,
+  "assessedActs": {
+   "32016R0679R(02)": "Compared with the consolidated version: no difference in the provisions used here.",
+   "32026R2835": "Published 29 December 2026, so it enters into force on 18 January 2027. Read: it changes who must keep records (Article 30(5)) and adds definitions. It is cited as a source of its own.",
+   "52025PC0501": "The proposal that became Regulation (EU) 2026/2835.",
+   "52025PC0837": "Proposal, not law (Digital Omnibus). It would change the GDPR further."
+  },
+  "reuse": "EUR-Lex legal texts may be reused with acknowledgement of the source (Decision 2011/833/EU). Only the Official Journal version is authentic."
+ },
+ {
+  "id": "EU.GDPR.2026",
+  "title": "Regulation (EU) 2026/2835, amending the GDPR",
+  "kind": "legislation",
+  "jurisdiction": "EU",
+  "authority": "European Parliament and Council",
+  "identifier": "32026R2835",
+  "officialUrl": "https://eur-lex.europa.eu/eli/reg/2026/2835/oj/eng",
+  "retrievalUrl": "https://publications.europa.eu/resource/celex/32026R2835",
+  "language": "eng",
+  "publicationDate": "2026-12-29",
+  "provisions": [
+   "Art. 1",
+   "Art. 8"
+  ],
+  "eea": {
+   "status": "unknown",
+   "note": "Marked as relevant to the EEA. Whether and when it applies in Norway has not been confirmed."
+  },
+  "maxAgeDays": 90,
+  "reuse": "EUR-Lex legal texts may be reused with acknowledgement of the source (Decision 2011/833/EU). Only the Official Journal version is authentic."
+ },
+ {
+  "id": "NO.POPPLYL",
+  "title": "Personopplysningsloven (Norwegian Personal Data Act)",
+  "kind": "national_law",
+  "jurisdiction": "NO",
+  "authority": "Stortinget",
+  "identifier": "LOV-2018-06-15-38",
+  "officialUrl": "https://lovdata.no/dokument/NL/lov/2018-06-15-38",
+  "retrievalUrl": "https://lovdata.no/dokument/NL/lov/2018-06-15-38/*",
+  "language": "nob",
+  "provisions": [
+   "§ 1",
+   "§ 2",
+   "§ 4",
+   "§ 5",
+   "§ 26",
+   "§ 32"
+  ],
+  "eea": {
+   "status": "national_law",
+   "note": "Norwegian law."
+  },
+  "maxAgeDays": 90,
+  "reuse": "Norwegian statutes are not protected by copyright (Copyright Act § 14). Retrieved one act at a time from the public page; Lovdata is the publisher."
+ },
+ {
+  "id": "NO.EKOML",
+  "title": "Ekomloven (Norwegian Electronic Communications Act)",
+  "kind": "national_law",
+  "jurisdiction": "NO",
+  "authority": "Stortinget",
+  "identifier": "LOV-2024-12-13-76",
+  "officialUrl": "https://lovdata.no/dokument/NL/lov/2024-12-13-76",
+  "retrievalUrl": "https://lovdata.no/dokument/NL/lov/2024-12-13-76/*",
+  "language": "nob",
+  "provisions": [
+   "§ 3-15",
+   "§ 18-1"
+  ],
+  "eea": {
+   "status": "national_law",
+   "note": "Norwegian law."
+  },
+  "maxAgeDays": 90,
+  "reuse": "Norwegian statutes are not protected by copyright (Copyright Act § 14). Retrieved one act at a time from the public page; Lovdata is the publisher."
+ }
+]

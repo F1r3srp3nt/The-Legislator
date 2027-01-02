@@ -1,0 +1,240 @@
+{
+ "schemaVersion": "legislator.source-snapshot/v1",
+ "sourceId": "EU.CRA.CONS",
+ "identifier": "02024R2847-20241120",
+ "url": "https://publications.europa.eu/resource/cellar/343ab8c4-d80e-11ef-be2a-01aa75ed71a1.0001.02/DOC_3",
+ "retrievedAt": "2027-01-01T23:52:47.818Z",
+ "contentSha256": "55e0efc4c6451553c7d440d45691bf49fbd2ea57406c88fb631ec84a88e4b8c3",
+ "bytes": 381402,
+ "language": "eng",
+ "versionLabel": "Consolidated version of 20241120, retrieved 2027-01-01",
+ "provisions": [
+  {
+   "ref": "Art. 64",
+   "heading": "Article 64 — Penalties",
+   "text": "Article 64\nPenalties\n1.\nMember States shall lay down the rules on penalties applicable to infringements of this Regulation and shall take all measures necessary to ensure that they are implemented. The penalties provided for shall be effective, proportionate and dissuasive. Member States shall, without delay, notify the Commission of those rules and measures and shall notify it, without delay, of any subsequent amendment affecting them.\n2.\nNon-compliance with the essential cybersecurity requirements set out in Annex I and the obligations set out in Articles 13 and 14 shall be subject to administrative fines of up to EUR 15 000 000 or, if the offender is an undertaking, up to 2,5 % of the its total worldwide annual turnover for the preceding financial year, whichever is higher.\n3.\nNon-compliance with the obligations set out in Articles 18 to 23, Article 28, Article 30(1) to (4), Article 31(1) to (4), Article 32(1), (2) and (3), Article 33(5), and Articles 39, 41, 47, 49 and 53 shall be subject to administrative fines of up to EUR 10 000 000 or, if the offender is an undertaking, up to 2 % of its total worldwide annual turnover for the preceding financial year, whichever is higher.\n4.\nThe supply of incorrect, incomplete or misleading information to notified bodies and market surveillance authorities in reply to a request shall be subject to administrative fines of up to EUR 5 000 000 or, if the offender is an undertaking, up to 1 % of its total worldwide annual turnover for the preceding financial year, whichever is higher.\n5.\nWhen deciding on the amount of the administrative fine in each individual case, all relevant circumstances of the specific situation shall be taken into account and due regard shall be given to the following:\n(a)\nthe nature, gravity and duration of the infringement and of its consequences;\n(b)\nwhether administrative fines have been already applied by the same or other market surveillance authorities to the same economic operator for a similar infringement;\n(c)\nthe size, in particular with regard to microenterprises and small and medium sized-enterprises, including start-ups, and the market share of the economic operator committing the infringement.\n6.\nMarket surveillance authorities that apply administrative fines shall communicate that application to the market surveillance authorities of other Member States through the information and communication system referred to in Article 34 of Regulation (EU) 2019/1020.\n7.\nEach Member State shall lay down rules on whether and to what extent administrative fines may be imposed on public authorities and public bodies established in that Member State.\n8.\nDepending on the legal system of the Member States, the rules on administrative fines may be applied in such a manner that the fines are imposed by competent national courts or other bodies according to the competences established at national level in those Member States. The application of such rules in those Member States shall have an equivalent effect.\n9.\nAdministrative fines may be imposed, depending on the circumstances of each individual case, in addition to any other corrective or restrictive measures applied by the market surveillance authorities for the same infringement.\n10.\nBy way of derogation from paragraphs 2 to 9, the administrative fines referred to in those paragraphs shall not apply to the following:\n(a)\nmanufacturers that qualify as microenterprises or small enterprises with regard to any failure to meet the deadline referred to in Article 14(2), point (a), or Article 14(4), point (a);\n(b)\nany infringement of this Regulation by open-source software stewards.",
+   "sha256": "e061e8088ad46caf7a9b9a26852c02ba14801aefa5e558d8b2fc5bb80f52fee4"
+  }
+ ],
+ "currency": {
+  "checkedAt": "2027-01-01T23:52:47.818Z",
+  "method": "EU Publications Office register (SPARQL)",
+  "related": [
+   {
+    "identifier": "32025R0327",
+    "relation": "amends",
+    "date": "2025-02-11",
+    "title": "Regulation (EU) 2025/327 of the European Parliament and of the Council of 11 February 2025 on the European Health Data Space and amending Directive 2011/24/EU and Regulation (EU) 2024/2847 (Text with EEA relevance)",
+    "languages": [
+     "bul",
+     "ces",
+     "dan",
+     "deu",
+     "ell",
+     "eng",
+     "est",
+     "fin",
+     "fra",
+     "gle",
+     "hrv",
+     "hun",
+     "ita",
+     "lav",
+     "lit",
+     "mlt",
+     "nld",
+     "pol",
+     "por",
+     "ron",
+     "slk",
+     "slv",
+     "spa",
+     "swe"
+    ]
+   },
+   {
+    "identifier": "02024R2847-20241120",
+    "relation": "consolidates",
+    "date": "2024-11-20",
+    "title": "Regulation (EU) 2024/2847 of the European Parliament and of the Council of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements and amending Regulations (EU) No 168/2013 and (EU) 2019/1020 and Directive (EU) 2020/1828 (Cyber Resilience Act) (Text with EEA relevance)",
+    "languages": [
+     "bul",
+     "ces",
+     "dan",
+     "deu",
+     "ell",
+     "eng",
+     "est",
+     "fin",
+     "fra",
+     "gle",
+     "hrv",
+     "hun",
+     "ita",
+     "lav",
+     "lit",
+     "mlt",
+     "nld",
+     "pol",
+     "por",
+     "ron",
+     "slk",
+     "slv",
+     "spa",
+     "swe"
+    ]
+   },
+   {
+    "identifier": "32024R2847R(01)",
+    "relation": "corrects",
+    "date": "2024-12-05",
+    "title": "Corrigendum to Regulation (EU) 2024/2847 of the European Parliament and of the Council of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements and amending Regulations (EU) No 168/2013 and (EU) 2019/1020 and Directive (EU) 2020/1828 (Cyber Resilience Act) (OJ L, 2024/2847, 23.10.2024)",
+    "languages": [
+     "eng"
+    ]
+   },
+   {
+    "identifier": "32024R2847R(02)",
+    "relation": "corrects",
+    "date": "2025-07-02",
+    "title": "Corrigendum to Regulation (EU) 2024/2847 of the European Parliament and of the Council of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements and amending Regulations (EU) No 168/2013 and (EU) 2019/1020 and Directive (EU) 2020/1828 (Cyber Resilience Act) (OJ L, 2024/2847, 20.11.2024)",
+    "languages": [
+     "bul",
+     "ces",
+     "dan",
+     "deu",
+     "ell",
+     "eng",
+     "est",
+     "fin",
+     "fra",
+     "gle",
+     "hrv",
+     "hun",
+     "ita",
+     "lav",
+     "lit",
+     "mlt",
+     "nld",
+     "pol",
+     "por",
+     "ron",
+     "slk",
+     "slv",
+     "spa",
+     "swe"
+    ]
+   },
+   {
+    "identifier": "32024R2847R(03)",
+    "relation": "corrects",
+    "date": "2025-10-03",
+    "title": "",
+    "languages": [
+     "fra",
+     "hun"
+    ]
+   },
+   {
+    "identifier": "32024R2847R(04)",
+    "relation": "corrects",
+    "date": "2025-10-17",
+    "title": "Corrigendum to Regulation (EU) 2024/2847 of the European Parliament and of the Council of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements and amending Regulations (EU) No 168/2013 and (EU) 2019/1020 and Directive (EU) 2020/1828 (Cyber Resilience Act) (OJ L, 2024/2847, 20.11.2024)",
+    "languages": [
+     "bul",
+     "ces",
+     "dan",
+     "deu",
+     "ell",
+     "eng",
+     "est",
+     "fin",
+     "fra",
+     "gle",
+     "hrv",
+     "hun",
+     "ita",
+     "lav",
+     "lit",
+     "mlt",
+     "nld",
+     "pol",
+     "por",
+     "ron",
+     "slk",
+     "slv",
+     "spa",
+     "swe"
+    ]
+   },
+   {
+    "identifier": "32024R2847R(05)",
+    "relation": "corrects",
+    "date": "2026-02-23",
+    "title": "",
+    "languages": [
+     "slk"
+    ]
+   },
+   {
+    "identifier": "32024R2847R(06)",
+    "relation": "corrects",
+    "date": "2026-03-25",
+    "title": "",
+    "languages": [
+     "fra"
+    ]
+   },
+   {
+    "identifier": "32024R2847R(07)",
+    "relation": "corrects",
+    "date": "2026-08-06",
+    "title": "",
+    "languages": [
+     "deu"
+    ]
+   },
+   {
+    "identifier": "32024R2847R(08)",
+    "relation": "corrects",
+    "date": "2026-10-09",
+    "title": "",
+    "languages": [
+     "slv"
+    ]
+   },
+   {
+    "identifier": "52026PC0590",
+    "relation": "proposes_to_amend",
+    "date": "2026-09-09",
+    "title": "Proposal for a REGULATION OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL on public contracts and concessions, repealing Directives 2014/23/EU, 2014/24/EU and 2014/25/EU, and amending Regulations (EC) No 1370/2007, (EU) 2023/1542, (EU) 2024/1157, (EU) 2024/1252, (EU) 2024/1735, (EU) 2024/1781, (EU) 2024/2847, (EU) 2024/3110 and (EU) 2025/40, and Directives 2008/98/EC, (EU) 2019/882, (EU) 2022/2381, ",
+    "languages": [
+     "bul",
+     "ces",
+     "dan",
+     "deu",
+     "ell",
+     "eng",
+     "est",
+     "fin",
+     "fra",
+     "gle",
+     "hrv",
+     "hun",
+     "ita",
+     "lav",
+     "lit",
+     "mlt",
+     "nld",
+     "pol",
+     "por",
+     "ron",
+     "slk",
+     "slv",
+     "spa",
+     "swe"
+    ]
+   }
+  ]
+ }
+}

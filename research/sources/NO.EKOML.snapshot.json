@@ -1,0 +1,30 @@
+{
+ "schemaVersion": "legislator.source-snapshot/v1",
+ "sourceId": "NO.EKOML",
+ "identifier": "LOV-2024-12-13-76",
+ "url": "https://lovdata.no/dokument/NL/lov/2024-12-13-76/*",
+ "retrievedAt": "2027-01-01T23:54:25.031Z",
+ "contentSha256": "dbcfad546b482cdb0af2641938344958fc7bba76d4915dd8adaadb84c8d3e12c",
+ "bytes": 479072,
+ "language": "nob",
+ "versionLabel": "Consolidated text, retrieved 2027-01-01",
+ "provisions": [
+  {
+   "ref": "§ 3-15",
+   "heading": "§ 3-15.Bruk av informasjonskapsler mv. — Det er ikke tillatt å lagre eller å skaffe seg tilgang til opplysninger i sluttbrukers eller brukers kommunikasjonsutstyr uten at den aktuelle sluttbrukeren el",
+   "text": "§ 3-15.Bruk av informasjonskapsler mv.\nDet er ikke tillatt å lagre eller å skaffe seg tilgang til opplysninger i sluttbrukers eller brukers kommunikasjonsutstyr uten at den aktuelle sluttbrukeren eller brukeren er informert om blant annet hvilke opplysninger som behandles, formålet med behandlingen og hvem som behandler opplysningene, og uten at den aktuelle sluttbrukeren eller brukeren har gitt samtykke. Samtykke skal oppfylle kravene til samtykke i personvernforordningen.\nFørste ledd gjelder ikke for teknisk lagring av eller adgang til opplysninger\na. utelukkende for det formål å overføre kommunikasjon i et elektronisk kommunikasjonsnett, eller\nb. som er strengt nødvendig for å levere en informasjonssamfunnstjeneste etter den aktuelle sluttbrukerens eller brukerens uttrykkelige forespørsel.\nDepartementet kan gi forskrift om plikten etter første ledd, herunder om bruken av informasjonskapsler. Departementet kan gi forskrift om unntak etter andre ledd.",
+   "sha256": "a6fc37c91942b8aca878e10a3ab549cdd80f76b065dcd22845555814f348949d"
+  },
+  {
+   "ref": "§ 18-1",
+   "heading": "§ 18-1.Ikrafttredelse — Loven gjelder fra den tid​1 Kongen bestemmer. Kongen kan sette i kraft de enkelte bestemmelsene til ulik tid.",
+   "text": "§ 18-1.Ikrafttredelse\nLoven gjelder fra den tid​1 Kongen bestemmer. Kongen kan sette i kraft de enkelte bestemmelsene til ulik tid.\nFra den tid loven trer i kraft, oppheves lov 4. juli 2003 nr. 83 om elektronisk kommunikasjon.\n1 Fra 1. januar 2025 iflg. res. 13 des 2024 nr. 3095.",
+   "sha256": "f8d818e9c24e813802e20c43a8cc195802e5f16238ac956954f92f8d8a0038f7"
+  }
+ ],
+ "currency": {
+  "checkedAt": "2027-01-01T23:54:25.031Z",
+  "method": "Consolidated text published by the national register",
+  "related": []
+ }
+}

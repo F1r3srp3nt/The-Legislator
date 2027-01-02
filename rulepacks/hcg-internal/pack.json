@@ -1,0 +1,274 @@
+{
+  "schemaVersion": "legislator.rulepack/v1",
+  "id": "hcg-internal",
+  "version": "2026.12.1",
+  "title": "HCG internal policies (proposed)",
+  "jurisdiction": "HCG",
+  "description": "Internal Hakmi Capital Group policies and recommended practices. All entries are drafts pending HCG approval.",
+  "rules": [
+    {
+      "version": 2,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
+        }
+      ],
+      "id": "HCG.PRIV.LINK-EVERY-PAGE",
+      "title": "Privacy link on every page",
+      "summary": "Every public page links to the privacy notice in the footer.",
+      "category": "internal_policy",
+      "jurisdiction": "HCG",
+      "checkFamily": "F01-privacy-information",
+      "status": "draft",
+      "statusNote": "Proposed HCG baseline; requires approval by the HCG policy owner before activation.",
+      "source": {
+        "amendments": [],
+        "title": "HCG baseline policy (proposed)",
+        "authority": "Hakmi Capital Group",
+        "url": "urn:hcg:policy:hcg.priv.link-every-page",
+        "provision": "HCG.PRIV.LINK-EVERY-PAGE"
+      },
+      "applicability": {
+        "when": {
+          "fact": "productTypes",
+          "includesAny": [
+            "website",
+            "web_app"
+          ]
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.privacy.link-coverage"
+        ]
+      },
+      "remediation": {
+        "guidance": "Every public page links to the privacy notice in the footer.",
+        "verificationSteps": [
+          "Re-run the assessment."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator (proposal)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Internal proposal; not an external legal source.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
+      }
+    },
+    {
+      "version": 2,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
+        }
+      ],
+      "id": "HCG.SEC.NO-PUBLIC-SECRETS",
+      "title": "No secrets or backups publicly served",
+      "summary": "No configuration, source-control or backup files are publicly reachable; storage visibility is declared for every bucket.",
+      "category": "internal_policy",
+      "jurisdiction": "HCG",
+      "checkFamily": "F06-storage-exposure",
+      "status": "draft",
+      "statusNote": "Proposed HCG baseline; requires approval by the HCG policy owner before activation.",
+      "source": {
+        "amendments": [],
+        "title": "HCG baseline policy (proposed)",
+        "authority": "Hakmi Capital Group",
+        "url": "urn:hcg:policy:hcg.sec.no-public-secrets",
+        "provision": "HCG.SEC.NO-PUBLIC-SECRETS"
+      },
+      "applicability": {
+        "when": {
+          "always": true
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.exposure.sensitive-paths",
+          "storage.anonymous-access"
+        ]
+      },
+      "remediation": {
+        "guidance": "No configuration, source-control or backup files are publicly reachable; storage visibility is declared for every bucket.",
+        "verificationSteps": [
+          "Re-run the assessment."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator (proposal)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Internal proposal; not an external legal source.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
+      }
+    },
+    {
+      "version": 2,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
+        }
+      ],
+      "id": "HCG.AI.CRISIS-PROTOCOL",
+      "title": "AI chat crisis protocol for all HCG chat products",
+      "summary": "All HCG conversational AI products maintain a tested self-harm crisis protocol regardless of jurisdiction.",
+      "category": "internal_policy",
+      "jurisdiction": "HCG",
+      "checkFamily": "F10-ai-safety",
+      "status": "draft",
+      "statusNote": "Proposed HCG baseline; requires approval by the HCG policy owner before activation.",
+      "source": {
+        "amendments": [],
+        "title": "HCG baseline policy (proposed)",
+        "authority": "Hakmi Capital Group",
+        "url": "urn:hcg:policy:hcg.ai.crisis-protocol",
+        "provision": "HCG.AI.CRISIS-PROTOCOL"
+      },
+      "applicability": {
+        "when": {
+          "fact": "ai.chatbot",
+          "is": "yes"
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "manual.ai-safety.scenarios"
+        ]
+      },
+      "remediation": {
+        "guidance": "All HCG conversational AI products maintain a tested self-harm crisis protocol regardless of jurisdiction.",
+        "verificationSteps": [
+          "Re-run the assessment."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator (proposal)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Internal proposal; not an external legal source.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
+      }
+    },
+    {
+      "version": 2,
+      "lastReviewed": "2026-12-02",
+      "automationLimitations": [],
+      "consequences": [],
+      "revisionHistory": [
+        {
+          "version": 1,
+          "date": "2026-12-02",
+          "change": "Initial rule authored for milestone 1.",
+          "author": "The Legislator research (M1)"
+        },
+        {
+          "version": 2,
+          "date": "2026-12-02",
+          "change": "Recorded source-verification level (search excerpt); consequence amounts marked as excerpt-sourced.",
+          "author": "The Legislator research (M2)"
+        }
+      ],
+      "id": "HCG.SUBS.CANCEL-PARITY",
+      "title": "Cancellation parity",
+      "summary": "Cancelling a subscription takes no more steps than signing up, on every billing provider.",
+      "category": "internal_policy",
+      "jurisdiction": "HCG",
+      "checkFamily": "F08-cancellation",
+      "status": "draft",
+      "statusNote": "Proposed HCG baseline; requires approval by the HCG policy owner before activation.",
+      "source": {
+        "amendments": [],
+        "title": "HCG baseline policy (proposed)",
+        "authority": "Hakmi Capital Group",
+        "url": "urn:hcg:policy:hcg.subs.cancel-parity",
+        "provision": "HCG.SUBS.CANCEL-PARITY"
+      },
+      "applicability": {
+        "when": {
+          "fact": "commerce.subscriptions",
+          "is": "yes"
+        }
+      },
+      "evaluation": {
+        "method": "hybrid",
+        "checks": [
+          "web.subscription.cancellation-info",
+          "manual.cancellation.journey"
+        ]
+      },
+      "remediation": {
+        "guidance": "Cancelling a subscription takes no more steps than signing up, on every billing provider.",
+        "verificationSteps": [
+          "Re-run the assessment."
+        ]
+      },
+      "provenance": {
+        "authoredBy": "The Legislator (proposal)",
+        "method": "manual_research",
+        "researchedAt": "2026-12-02",
+        "sourcesVerified": false,
+        "notes": "Internal proposal; not an external legal source.",
+        "sourceVerification": {
+          "level": "none",
+          "provisionsChecked": [],
+          "notes": "Source not confirmed."
+        }
+      }
+    }
+  ]
+}

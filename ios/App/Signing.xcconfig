@@ -1,0 +1,9 @@
+// Signing settings for the App target. No Apple team is assigned yet, so none is set here.
+// To build for your own iPhone, create Signing.local.xcconfig next to this file (git-ignored):
+//
+//   DEVELOPMENT_TEAM = <your 10-character team ID>
+//   PRODUCT_BUNDLE_IDENTIFIER = <only if the default below is not available to that team>
+//
+// See docs/PLATFORMS.md, "Physical iPhone".
+PRODUCT_BUNDLE_IDENTIFIER = com.hakmicapitalgroup.legislator
+#include? "Signing.local.xcconfig"

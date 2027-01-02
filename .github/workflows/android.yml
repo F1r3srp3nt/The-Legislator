@@ -1,0 +1,80 @@
+# Android app: Capacitor sync, Gradle debug + unsigned release builds, and the end-to-end workflow
+# on an Android emulator (KVM-accelerated) against a local Legislator server.
+name: android
+on:
+  # Heavy native jobs run once per change: on pull requests, and on main after merge.
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: false # queue new runs; never discard a native test run midway
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1' # the mobile jobs do not need the Electron binary
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24 # the Capacitor 9 CLI requires Node 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - run: npm run build:mobile
+      - run: npx cap sync android
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: End-to-end workflow on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: APK=android/app/build/outputs/apk/debug/app-debug.apk node --disable-warning=ExperimentalWarning e2e/android.e2e.ts
+      - name: Build unsigned release APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleRelease
+      - name: Release APK does not enable WebView debugging; debug APK does
+        run: |
+          AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          DBG=android/app/build/outputs/apk/debug/app-debug.apk
+          REL=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          "$AAPT2" dump badging "$DBG" | grep -q "application-debuggable" || { echo "control failed: debug APK not debuggable"; exit 1; }
+          if "$AAPT2" dump badging "$REL" | grep -q "application-debuggable"; then echo "release APK is debuggable"; exit 1; fi
+          unzip -p "$REL" assets/capacitor.config.json | node -e 'const c=JSON.parse(require("fs").readFileSync(0));if(c.android&&c.android.webContentsDebuggingEnabled===true){console.error("release config enables WebView debugging");process.exit(1)}'
+          echo "ok: release APK is not debuggable and does not override android.webContentsDebuggingEnabled (Capacitor default = debuggable builds only)"
+      - name: Record tested commit
+        if: always()
+        run: mkdir -p out/e2e && echo "head ${{ github.event.pull_request.head.sha || github.sha }} (workflow ref ${GITHUB_SHA})" > out/e2e/TESTED_COMMIT.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-screenshots
+          path: out/e2e/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-apks
+          path: android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: warn
+          retention-days: 7

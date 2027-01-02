@@ -1,0 +1,54 @@
+{
+ "schemaVersion": "legislator.source-snapshot/v1",
+ "sourceId": "NO.POPPLYL",
+ "identifier": "LOV-2018-06-15-38",
+ "url": "https://lovdata.no/dokument/NL/lov/2018-06-15-38/*",
+ "retrievedAt": "2027-01-01T23:52:51.697Z",
+ "contentSha256": "f131cef7c2fbadb5da3b55664cf33bb25a6221101e9ab194d47844d18a2fd47a",
+ "bytes": 866835,
+ "language": "nob",
+ "versionLabel": "Consolidated text, retrieved 2027-01-01",
+ "provisions": [
+  {
+   "ref": "§ 1",
+   "heading": "§ 1.Gjennomføring av personvernforordningen — EØS-avtalen vedlegg XI nr. 5e (forordning (EU) 2016/679) om vern av fysiske personer i forbindelse med behandling av personopplysninger og om fri utveksli",
+   "text": "§ 1.Gjennomføring av personvernforordningen\nEØS-avtalen vedlegg XI nr. 5e (forordning (EU) 2016/679) om vern av fysiske personer i forbindelse med behandling av personopplysninger og om fri utveksling av slike opplysninger samt om oppheving av direktiv 95/46/EF (generell personvernforordning) gjelder som lov med de tilpasningene som følger av vedlegg XI, protokoll 1 og avtalen for øvrig.",
+   "sha256": "a946f16392326680bbd790fb9618c872cdbf47e49d5b8ea37d424aa75be8b251"
+  },
+  {
+   "ref": "§ 2",
+   "heading": "§ 2.Saklig virkeområde og forholdet til andre lover — Loven og personvernforordningen gjelder ved helt eller delvis automatisert behandling av personopplysninger og ved ikke-automatisert behandling av",
+   "text": "§ 2.Saklig virkeområde og forholdet til andre lover\nLoven og personvernforordningen gjelder ved helt eller delvis automatisert behandling av personopplysninger og ved ikke-automatisert behandling av personopplysninger som inngår i eller skal inngå i et register. Loven og personvernforordningen gjelder ikke når annet er bestemt i eller med hjemmel i lov.\nLoven og personvernforordningen gjelder ikke\na. ved behandling av personopplysninger som utføres av en fysisk person som ledd i rent personlige eller familiemessige aktiviteter\nb. for saker som behandles eller avgjøres i medhold av rettspleielovene (domstolloven, straffeprosessloven, tvisteloven og tvangsfullbyrdelsesloven mv.).\nPersonvernforordningen artikkel 56 og kapittel VII gjelder bare innenfor EØS-avtalens virkeområde.\nBestemmelsene i personvernforordningen går i tilfelle konflikt foran bestemmelser i annen lov som regulerer samme forhold, jf. EØS-loven § 2.\nKongen kan gi forskrift om at loven eller deler av den ikke skal gjelde for bestemte institusjoner og saksområder.",
+   "sha256": "103fbb0b1585ad56b4766433dff2816a3367a8dffad88306c3f01e94dc59ef81"
+  },
+  {
+   "ref": "§ 4",
+   "heading": "§ 4.Geografisk virkeområde — Loven og personvernforordningen gjelder for behandling av personopplysninger som utføres i forbindelse med aktivitetene ved virksomheten til en behandlingsansvarlig eller ",
+   "text": "§ 4.Geografisk virkeområde\nLoven og personvernforordningen gjelder for behandling av personopplysninger som utføres i forbindelse med aktivitetene ved virksomheten til en behandlingsansvarlig eller en databehandler i Norge, uavhengig av om behandlingen finner sted i EØS eller ikke.\nLoven og personvernforordningen gjelder for behandling av personopplysninger om registrerte som befinner seg i Norge, og som utføres av en behandlingsansvarlig eller databehandler som ikke er etablert i EØS, dersom behandlingen er knyttet til\na. tilbud av varer eller tjenester til slike registrerte i Norge, uavhengig av om det kreves betaling fra den registrerte eller ikke, eller\nb. monitorering av deres atferd, i den grad deres atferd finner sted i Norge.\nLoven og personvernforordningen gjelder også for behandling av personopplysninger som utføres av en behandlingsansvarlig som ikke er etablert i Norge, men på et sted der norsk rett får anvendelse i henhold til folkeretten.\nKongen kan i forskrift bestemme at loven og personvernforordningen helt eller delvis skal gjelde for Svalbard og Jan Mayen, og fastsette særlige regler om behandling av personopplysninger for disse områdene.",
+   "sha256": "df699ba188e03bd6de53cd562acc0e16380cbbc2b1be664784e8b83541b9fd85"
+  },
+  {
+   "ref": "§ 5",
+   "heading": "§ 5.Barns samtykke i forbindelse med informasjonssamfunnstjenester — Aldersgrensen er 13 år for samtykke etter personvernforordningen artikkel 6 nr. 1 bokstav a i forbindelse med formål som nevnt i pe",
+   "text": "§ 5.Barns samtykke i forbindelse med informasjonssamfunnstjenester\nAldersgrensen er 13 år for samtykke etter personvernforordningen artikkel 6 nr. 1 bokstav a i forbindelse med formål som nevnt i personvernforordningen artikkel 8 nr. 1.",
+   "sha256": "98fb21799fc1a52817f3ead2a33d09ab1f935b361a6f7b290ae0b060629855d3"
+  },
+  {
+   "ref": "§ 26",
+   "heading": "§ 26.Overtredelsesgebyr — Personvernforordningen artikkel 83 nr. 4 gjelder tilsvarende for overtredelser av personvernforordningen artikkel 10 og artikkel 24.",
+   "text": "§ 26.Overtredelsesgebyr\nPersonvernforordningen artikkel 83 nr. 4 gjelder tilsvarende for overtredelser av personvernforordningen artikkel 10 og artikkel 24.\nDatatilsynet kan ilegge offentlige myndigheter og organer overtredelsesgebyr etter reglene i personvernforordningen artikkel 83, jf. artikkel 83 nr. 7.",
+   "sha256": "f0418aea944b0a0219360fdad20cc05f0fbabe9195ca591d6986028ab8412208"
+  },
+  {
+   "ref": "§ 32",
+   "heading": "§ 32.Ikrafttredelse — Loven trer i kraft fra den tiden​1 Kongen bestemmer. Fra samme tidspunkt oppheves lov 14. april 2000 nr. 31 om behandling av personopplysninger.",
+   "text": "§ 32.Ikrafttredelse\nLoven trer i kraft fra den tiden​1 Kongen bestemmer. Fra samme tidspunkt oppheves lov 14. april 2000 nr. 31 om behandling av personopplysninger.\nDe ulike bestemmelsene kan settes i kraft og oppheves til ulik tid.\n1 Fra 20 juli 2018 iflg. meddelelse 17 juli 2018 nr. 1195, jf. res. 15 juni 2018 nr. 875.",
+   "sha256": "c1fb186013fe5058448c9d597c6d2c742a820a2a0ec2a423c6eba4f795abaaac"
+  }
+ ],
+ "currency": {
+  "checkedAt": "2027-01-01T23:52:51.697Z",
+  "method": "Consolidated text published by the national register",
+  "related": []
+ }
+}

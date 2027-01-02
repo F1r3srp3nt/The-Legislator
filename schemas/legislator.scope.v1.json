@@ -1,0 +1,199 @@
+{
+  "$id": "https://schemas.legislator.hcg.invalid/legislator.scope.v1.json",
+  "title": "legislator.scope.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "legislator.scope/v1",
+      "type": "string",
+      "const": "legislator.scope/v1"
+    },
+    "environment": {
+      "default": "test",
+      "type": "string",
+      "enum": [
+        "production",
+        "staging",
+        "test",
+        "development"
+      ]
+    },
+    "website": {
+      "type": "object",
+      "properties": {
+        "startUrls": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "allowedHosts": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "respectRobots": {
+          "default": true,
+          "type": "boolean"
+        },
+        "exposureProbes": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "startUrls"
+      ]
+    },
+    "repository": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "path"
+      ]
+    },
+    "storage": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "endpoint": {
+            "type": "string",
+            "format": "uri"
+          },
+          "intendedVisibility": {
+            "default": "unknown",
+            "type": "string",
+            "enum": [
+              "public",
+              "private",
+              "unknown"
+            ]
+          },
+          "expectedPublicContent": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "protectedKeys": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "endpoint"
+        ]
+      }
+    },
+    "allowPrivateNetwork": {
+      "default": false,
+      "type": "boolean"
+    },
+    "budget": {
+      "default": {
+        "maxPages": 25,
+        "maxDepth": 3,
+        "maxBytesPerResponse": 2097152,
+        "maxTotalBytes": 26214400,
+        "requestTimeoutMs": 10000,
+        "maxDurationMs": 120000,
+        "maxRepoFiles": 5000,
+        "maxRepoFileBytes": 1048576
+      },
+      "type": "object",
+      "properties": {
+        "maxPages": {
+          "default": 25,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "maxDepth": {
+          "default": 3,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "maxBytesPerResponse": {
+          "default": 2097152,
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 10485760
+        },
+        "maxTotalBytes": {
+          "default": 26214400,
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 209715200
+        },
+        "requestTimeoutMs": {
+          "default": 10000,
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 60000
+        },
+        "maxDurationMs": {
+          "default": 120000,
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 1800000
+        },
+        "maxRepoFiles": {
+          "default": 5000,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "maxRepoFileBytes": {
+          "default": 1048576,
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 10485760
+        }
+      }
+    },
+    "build": {
+      "default": {
+        "ref": "",
+        "commit": "",
+        "artifact": ""
+      },
+      "type": "object",
+      "properties": {
+        "ref": {
+          "default": "",
+          "type": "string"
+        },
+        "commit": {
+          "default": "",
+          "type": "string"
+        },
+        "artifact": {
+          "default": "",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,581 @@
+{
+  "$id": "https://schemas.legislator.hcg.invalid/legislator.instrument.v1.json",
+  "title": "legislator.instrument.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "legislator.instrument/v1"
+    },
+    "id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "sourceId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "standing": {
+      "type": "string",
+      "const": "draft_interpretation"
+    },
+    "depth": {
+      "type": "string",
+      "enum": [
+        "detailed",
+        "preliminary"
+      ]
+    },
+    "preparedOn": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "method": {
+      "type": "string"
+    },
+    "factQuestions": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "milestones": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "claims": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "citation": {
+                  "type": "object",
+                  "properties": {
+                    "sourceId": {
+                      "type": "string"
+                    },
+                    "ref": {
+                      "type": "string"
+                    },
+                    "point": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "quote": {
+                      "type": "string",
+                      "minLength": 12
+                    }
+                  },
+                  "required": [
+                    "sourceId",
+                    "ref",
+                    "quote"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "citation"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "claims"
+        ]
+      }
+    },
+    "requirements": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9._-]+$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "legal_text",
+              "interpretation",
+              "proposed_legislation"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "citations": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "string"
+                },
+                "ref": {
+                  "type": "string"
+                },
+                "point": {
+                  "default": "",
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 12
+                }
+              },
+              "required": [
+                "sourceId",
+                "ref",
+                "quote"
+              ]
+            }
+          },
+          "appliesFrom": {
+            "type": "string",
+            "description": "Milestone id"
+          },
+          "applicability": {
+            "type": "object",
+            "properties": {
+              "when": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "reasoning": {
+                "type": "string"
+              },
+              "exceptions": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "when": {
+                      "$ref": "#/$defs/__schema0"
+                    },
+                    "citation": {
+                      "type": "object",
+                      "properties": {
+                        "sourceId": {
+                          "type": "string"
+                        },
+                        "ref": {
+                          "type": "string"
+                        },
+                        "point": {
+                          "default": "",
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string",
+                          "minLength": 12
+                        }
+                      },
+                      "required": [
+                        "sourceId",
+                        "ref",
+                        "quote"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "description"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "when",
+              "reasoning"
+            ]
+          },
+          "expectedEvidence": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "probes": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "looksFor": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "string"
+                },
+                "strength": {
+                  "default": "lead",
+                  "type": "string",
+                  "enum": [
+                    "direct",
+                    "lead"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "looksFor",
+                "path"
+              ]
+            }
+          },
+          "openQuestions": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "action": {
+            "type": "object",
+            "properties": {
+              "task": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "engineering",
+                  "documentation",
+                  "administrative",
+                  "legal_decision"
+                ]
+              },
+              "risk": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              "riskRationale": {
+                "type": "string"
+              },
+              "responsible": {
+                "type": "string"
+              },
+              "dependsOn": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "acceptanceCriteria": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "requiredEvidence": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "verification": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rollback": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "permissions": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "separateAuthorization": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "task",
+              "description",
+              "kind",
+              "risk",
+              "riskRationale",
+              "responsible",
+              "acceptanceCriteria",
+              "requiredEvidence",
+              "verification",
+              "rollback"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "nature",
+          "summary",
+          "citations",
+          "appliesFrom",
+          "applicability",
+          "expectedEvidence"
+        ]
+      }
+    },
+    "consequences": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string"
+          },
+          "citations": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "string"
+                },
+                "ref": {
+                  "type": "string"
+                },
+                "point": {
+                  "default": "",
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 12
+                }
+              },
+              "required": [
+                "sourceId",
+                "ref",
+                "quote"
+              ]
+            }
+          }
+        },
+        "required": [
+          "summary",
+          "citations"
+        ]
+      }
+    },
+    "limitations": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "sourceId",
+    "title",
+    "standing",
+    "depth",
+    "preparedOn",
+    "method",
+    "milestones",
+    "requirements"
+  ],
+  "$defs": {
+    "__schema0": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "all": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            }
+          },
+          "required": [
+            "all"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "any": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            }
+          },
+          "required": [
+            "any"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "required": [
+            "not"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "market": {
+              "type": "string",
+              "pattern": "^(EU|EEA|INTL|HCG|PLATFORM|[A-Z]{2}(-[A-Z0-9]{1,3})?)$"
+            }
+          },
+          "required": [
+            "market"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "establishedIn": {
+              "type": "string",
+              "pattern": "^(EU|EEA|INTL|HCG|PLATFORM|[A-Z]{2}(-[A-Z0-9]{1,3})?)$"
+            }
+          },
+          "required": [
+            "establishedIn"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "fact": {
+              "type": "string"
+            },
+            "is": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "fact",
+            "is"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "fact": {
+              "type": "string"
+            },
+            "includesAny": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "fact",
+            "includesAny"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "always": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "always"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}
